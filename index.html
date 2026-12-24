@@ -2117,6 +2117,328 @@
       margin-top: 3px;
       opacity: 0.88;
     }
+
+    /* JX2 STORY TRACKER & NEW EXPANSION WINDOWS */
+    .story-panel {
+      width: 196px;
+      padding: 7px 9px;
+      margin-top: 4px;
+      cursor: pointer;
+      border-color: rgba(245, 205, 106, 0.65);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+      user-select: none;
+    }
+    .story-panel:hover {
+      border-color: #fde047;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.30);
+      transform: translateY(-1px);
+    }
+    .story-panel.ready-claim {
+      border-color: #4ade80;
+      box-shadow: 0 0 14px rgba(74, 222, 128, 0.32);
+    }
+    .story-chapter-tag {
+      font-size: 9.5px;
+      color: #fde047;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .story-obj-line {
+      font-size: 10.5px;
+      color: #f3ead8;
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+    .story-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #d97706, #fde047);
+      transition: width 0.22s ease;
+    }
+    .hero-title-badge {
+      font-size: 9.5px;
+      color: #fbbf24;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+    .resource-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      color: #e6d7bd;
+      padding: 6px 9px;
+      background: rgba(14, 17, 24, 0.82);
+      border: 1px solid rgba(196, 155, 76, 0.32);
+      border-radius: 4px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .resource-strip strong {
+      color: #fde047;
+    }
+
+    /* WORLD MAP & STORY MODALS */
+    #win-worldmap {
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(680px, calc(100vw - 24px));
+      max-height: min(82vh, 660px);
+    }
+    #win-story {
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(640px, calc(100vw - 24px));
+      max-height: min(84vh, 680px);
+    }
+    .map-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    @media (max-width: 680px) {
+      .map-cards-grid { grid-template-columns: 1fr; }
+    }
+    .map-card {
+      background: rgba(16, 18, 25, 0.90);
+      border: 1px solid rgba(196, 155, 76, 0.36);
+      border-radius: 5px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.16s ease, transform 0.14s ease;
+    }
+    .map-card:hover {
+      border-color: #f5cd6a;
+      transform: translateY(-1px);
+    }
+    .map-card.current-map {
+      border-color: #4ade80;
+      box-shadow: inset 0 0 18px rgba(74, 222, 128, 0.12);
+    }
+    .map-card-thumb {
+      width: 100%;
+      height: 78px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      object-fit: cover;
+      background: #14181f;
+    }
+    .map-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f5cd6a;
+      line-height: 1.25;
+    }
+    .map-card-meta {
+      font-size: 11px;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+    .map-card-drops {
+      font-size: 10.5px;
+      color: #93c5fd;
+      line-height: 1.35;
+    }
+    .map-card-btn {
+      margin-top: auto;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid rgba(212, 175, 95, 0.55);
+      background: linear-gradient(180deg, #52341b, #2c1a0d);
+      color: #fde68a;
+      transition: filter 0.15s ease;
+    }
+    .map-card-btn:hover:not(:disabled) { filter: brightness(1.18); }
+    .map-card-btn:disabled {
+      opacity: 0.65;
+      cursor: default;
+      border-color: rgba(74, 222, 128, 0.45);
+      background: rgba(20, 50, 34, 0.72);
+      color: #86efac;
+    }
+
+    /* STORY MODAL */
+    .story-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      background: rgba(18, 16, 22, 0.88);
+      border: 1px solid rgba(196, 155, 76, 0.35);
+      border-radius: 4px;
+      font-size: 11.5px;
+      color: #efe5cf;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .story-chapter-card {
+      background: rgba(15, 17, 23, 0.88);
+      border: 1px solid rgba(196, 155, 76, 0.30);
+      border-radius: 5px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .story-chapter-card.active {
+      border-color: #f5cd6a;
+      background: rgba(34, 25, 15, 0.90);
+    }
+    .story-chapter-card.done {
+      border-color: rgba(74, 222, 128, 0.38);
+      opacity: 0.82;
+    }
+    .story-ch-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .story-ch-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fde047;
+    }
+    .story-ch-status {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+    .story-ch-lore {
+      font-size: 11.5px;
+      color: #d6c8b0;
+      line-height: 1.45;
+      font-style: italic;
+      margin: 4px 0 6px;
+    }
+    .story-ch-req {
+      font-size: 11.5px;
+      color: #f8fafc;
+      line-height: 1.4;
+    }
+    .story-ch-rew {
+      font-size: 11px;
+      color: #fbbf24;
+      margin-top: 5px;
+    }
+    .story-ch-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* FORGE TABS & SOCKET UI */
+    .forge-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .forge-tab-btn {
+      flex: 1;
+      padding: 6px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 4px;
+      border: 1px solid rgba(196, 155, 76, 0.36);
+      background: rgba(18, 20, 28, 0.86);
+      color: #cbd5e1;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .forge-tab-btn.active {
+      border-color: #f5cd6a;
+      background: linear-gradient(180deg, #54351b, #2c1a0e);
+      color: #fde68a;
+    }
+    .gem-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .gem-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      background: rgba(14, 18, 26, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 4px;
+      font-size: 11px;
+    }
+    .gem-chip.selected-gem {
+      border-color: #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.28);
+    }
+    .socket-tag-tt {
+      margin-top: 5px;
+      padding-top: 5px;
+      border-top: 1px dashed rgba(56, 189, 248, 0.32);
+      color: #67e8f9;
+      font-size: 11px;
+      line-height: 1.38;
+    }
+    .refine-bonus-tt {
+      color: #fbbf24;
+      font-size: 11px;
+      margin-top: 3px;
+    }
+
+    /* JX2 SECRET MANUAL (MẬT TỊCH) INSIDE SKILL WINDOW */
+    .manual-box {
+      background: rgba(24, 17, 12, 0.90);
+      border: 1px solid rgba(245, 205, 106, 0.45);
+      border-radius: 5px;
+      padding: 10px 11px;
+      margin-bottom: 10px;
+    }
+    .manual-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .manual-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fde047;
+    }
+    .manual-precept-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .precept-btn {
+      padding: 6px 6px;
+      border-radius: 4px;
+      border: 1px solid rgba(196, 155, 76, 0.34);
+      background: rgba(15, 18, 25, 0.85);
+      color: #d6c8b0;
+      font-size: 10.5px;
+      text-align: left;
+      cursor: pointer;
+      line-height: 1.32;
+    }
+    .precept-btn strong {
+      display: block;
+      color: #f5cd6a;
+      font-size: 11px;
+      margin-bottom: 2px;
+    }
+    .precept-btn.active {
+      border-color: #fb923c;
+      background: rgba(94, 38, 12, 0.72);
+      color: #fff7ed;
+    }
   </style>
 </head>
 <body>
@@ -2132,6 +2454,7 @@
       <div class="hud-stats-col">
         <div class="hud-name-row">
           <span class="hero-name jx-title-font" style="font-size:13px;">Phần Thiên Kiếm Khách</span>
+          <span id="hud-hero-title" class="hero-title-badge">· Tân Thủ Giang Hồ</span>
         </div>
         <div class="bar-track" style="height:14px;" title="Huyết Khí (HP)">
           <div id="hp-fill" class="bar-fill hp" style="width: 100%"></div>
@@ -2166,16 +2489,28 @@
         <canvas id="minimap-canvas" width="184" height="124" title="Click để di chuyển nhanh trên bản đồ 60x60"></canvas>
       </div>
       <div class="top-util-row">
-        <button id="btn-town-return" class="util-btn" type="button" title="Hồi thành về Mộc Khê Trấn (Khu An Toàn)">Về Thành</button>
+        <button id="btn-worldmap" class="util-btn" type="button" title="Mở Bản Đồ Thế Giới & Xa Phu Dịch Chuyển (Phím M)">Bản Đồ</button>
+        <button id="btn-town-return" class="util-btn" type="button" title="Hồi thành về Khu An Toàn của bản đồ hiện tại">Về Thành</button>
         <div class="audio-ctrl-box" title="Bật/tắt âm thanh & chỉnh âm lượng chung">
           <button id="btn-sound" class="audio-mute-btn" type="button" aria-label="Bật hoặc tắt âm thanh">🔊</button>
           <input id="audio-volume" class="audio-vol-slider" type="range" min="0" max="100" value="75" aria-label="Âm lượng chung" />
         </div>
         <button id="btn-export-html" class="util-btn" type="button" title="Tải file HTML thuần chạy trực tiếp trên trình duyệt">.HTML</button>
       </div>
+      <div id="story-panel" class="jx-frame story-panel" role="button" tabindex="0" title="Click để mở Cốt Truyện Sơn Hà Xã Tắc (Phím J) hoặc dẫn đường nhiệm vụ">
+        <div class="bounty-head">
+          <span class="bounty-title jx-title-font">Cốt Truyện Chính Tuyến</span>
+          <span id="story-ch-badge" class="story-chapter-tag tabular">Hồi 1/6</span>
+        </div>
+        <div id="story-obj-text" class="story-obj-line">Diệt Thích Đồn Thú (0/5)</div>
+        <div class="bounty-bar-track" style="margin-top:4px;">
+          <div id="story-bar-fill" class="story-bar-fill" style="width: 0%"></div>
+        </div>
+        <div id="story-hint-text" class="bounty-hint">▸ Click mở Cốt Truyện (J) · Tự dẫn đường</div>
+      </div>
       <div id="bounty-panel" class="jx-frame bounty-panel" role="button" tabindex="0" title="Click để tự động dẫn đường đến bãi quái nhiệm vụ">
         <div class="bounty-head">
-          <span class="bounty-title jx-title-font">📜 Nhiệm Vụ Treo Thưởng</span>
+          <span class="bounty-title jx-title-font">Nhiệm Vụ Treo Thưởng</span>
           <span id="bounty-round" class="bounty-round tabular">Vòng 1</span>
         </div>
         <div class="bounty-task">
@@ -2185,7 +2520,7 @@
         <div class="bounty-bar-track">
           <div id="bounty-bar-fill" class="bounty-bar-fill" style="width: 0%"></div>
         </div>
-        <div id="bounty-reward-text" class="bounty-reward">Thưởng: EXP · Bạc · Thuốc · Trang bị Lam+</div>
+        <div id="bounty-reward-text" class="bounty-reward">Thưởng: EXP · Bạc · Thiên Thạch · Đồ Lam+</div>
         <div class="bounty-hint">▸ Click để tự động đi tới mục tiêu</div>
       </div>
     </div>
@@ -2378,13 +2713,22 @@
           </select>
         </div>
 
+        <div class="resource-strip">
+          <span>Thiên Thạch: <strong id="inv-tianshi" class="tabular">6</strong></span>
+          <span>·</span>
+          <span>Linh Thạch: <strong id="inv-lingshi" class="tabular">1</strong></span>
+          <span>·</span>
+          <span>Mảnh Sơn Hà: <strong id="inv-fragments" class="tabular">0/3</strong></span>
+        </div>
+
         <div class="inv-actions">
           <button id="btn-buy-hp" class="mini-btn" type="button">Huyết Đan (30B)</button>
           <button id="btn-buy-mp" class="mini-btn" type="button">Linh Đan (25B)</button>
           <button id="btn-buy-rejuv" class="mini-btn" type="button">Tử Hà Lộ (50B)</button>
           <button id="btn-buy-pill" class="mini-btn" type="button">Kim Đan (80B)</button>
           <button id="btn-sell-mode" class="mini-btn" type="button">Bán từng món: Tắt</button>
-          <button id="btn-sell-white" class="mini-btn" type="button">Bán ngay đồ phẩm thấp</button>
+          <button id="btn-sell-white" class="mini-btn" type="button">Bán đồ phẩm thấp</button>
+          <button id="btn-salvage-low" class="mini-btn" type="button" title="Phân giải trang bị phẩm thấp lấy Thiên Thạch cường hóa">Phân giải → Thiên Thạch</button>
         </div>
       </div>
     </div>
@@ -2488,6 +2832,7 @@
           <span>Môn phái: <strong style="color:#fb923c;">Phần Thiên Các</strong></span>
           <span>Điểm Võ Học: <span id="skill-points-left" class="sk-pts tabular">2</span></span>
         </div>
+        <div id="manual-panel" class="manual-box"></div>
         <div id="skill-book-list" style="display:flex; flex-direction:column; gap:11px;"></div>
       </div>
     </div>
@@ -2495,7 +2840,7 @@
     <!-- NPC SHOP: CHỦ TIỆM THUỐC -->
     <div id="win-shop" class="jx-frame jx-window">
       <div class="win-header">
-        <span class="win-title jx-title-font">Chủ Tiệm Thuốc · Dược Phẩm Mộc Khê</span>
+        <span class="win-title jx-title-font">Chủ Tiệm Thuốc · Dược Phẩm Giang Hồ</span>
         <button id="close-shop" class="win-close" type="button" aria-label="Đóng Tiệm Thuốc">×</button>
       </div>
       <div class="win-body">
@@ -2507,21 +2852,59 @@
       </div>
     </div>
 
-    <!-- NPC BLACKSMITH: THỢ RÈN (CƯỜNG HÓA & ĐÚC ĐỒ) -->
+    <!-- NPC BLACKSMITH: THỢ RÈN (CƯỜNG HÓA +12 · KHẢM LINH THẠCH · ĐÚC ĐỒ) -->
     <div id="win-forge" class="jx-frame jx-window">
       <div class="win-header">
-        <span class="win-title jx-title-font">Thợ Rèn · Cường Hóa &amp; Đúc Trang Bị</span>
+        <span class="win-title jx-title-font">Thợ Rèn · Cường Hóa Thiên Thạch &amp; Khảm Linh Thạch</span>
         <button id="close-forge" class="win-close" type="button" aria-label="Đóng Lò Rèn">×</button>
       </div>
       <div class="win-body">
         <div class="npc-subbar">
-          <span>Lò Rèn Mộc Khê — Rèn trang bị &amp; cường hóa binh khí</span>
-          <strong id="forge-silver" class="tabular" style="color:#f5cd6a;">150 Bạc</strong>
+          <span>Bạc: <strong id="forge-silver" class="tabular" style="color:#f5cd6a;">150 Bạc</strong> · Thiên Thạch: <strong id="forge-tianshi" class="tabular" style="color:#38bdf8;">6</strong></span>
+          <span style="font-size:10.5px; color:#cbd5e1;">+7/+10 mở Dòng Ẩn &amp; Hào Quang</span>
         </div>
-        <div class="npc-section-head">Đúc Trang Bị Mới</div>
-        <div id="forge-craft-list" class="npc-item-list" style="max-height:none; margin-bottom:10px;"></div>
-        <div class="npc-section-head">Cường Hóa Nhanh Trang Bị Đang Mặc (60 Bạc / +1)</div>
-        <div id="forge-refine-list" class="npc-item-list" style="max-height:30vh;"></div>
+        <div class="forge-tabs">
+          <button id="tab-forge-refine" class="forge-tab-btn active" type="button">Cường Hóa (+12)</button>
+          <button id="tab-forge-socket" class="forge-tab-btn" type="button">Khảm Linh Thạch</button>
+          <button id="tab-forge-craft" class="forge-tab-btn" type="button">Đúc Đồ &amp; Mua Đá</button>
+        </div>
+        <div id="forge-pane-refine">
+          <div id="forge-refine-list" class="npc-item-list" style="max-height:46vh;"></div>
+        </div>
+        <div id="forge-pane-socket" style="display:none;">
+          <div id="forge-gem-bar" class="gem-bar"></div>
+          <div id="forge-socket-list" class="npc-item-list" style="max-height:36vh;"></div>
+        </div>
+        <div id="forge-pane-craft" style="display:none;">
+          <div id="forge-craft-list" class="npc-item-list" style="max-height:46vh;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WORLD MAP & XA PHU TELEPORT WINDOW (M) -->
+    <div id="win-worldmap" class="jx-frame jx-window">
+      <div class="win-header">
+        <span class="win-title jx-title-font">Xa Phu Dịch Chuyển · Bản Đồ Võ Lâm (M)</span>
+        <button id="close-worldmap" class="win-close" type="button" aria-label="Đóng Bản Đồ">×</button>
+      </div>
+      <div class="win-body">
+        <div class="npc-subbar">
+          <span>Chọn bản đồ luyện công &amp; săn Boss phù hợp với cấp độ và lực chiến</span>
+          <strong id="worldmap-cur-loc" style="color:#86efac;">Mộc Khê Trấn</strong>
+        </div>
+        <div id="worldmap-cards" class="map-cards-grid"></div>
+      </div>
+    </div>
+
+    <!-- MAIN STORYLINE QUESTS WINDOW (J) — MẢNH SƠN HÀ XÃ TẮC -->
+    <div id="win-story" class="jx-frame jx-window">
+      <div class="win-header">
+        <span class="win-title jx-title-font">Cốt Truyện · Mảnh Sơn Hà Xã Tắc (J)</span>
+        <button id="close-story" class="win-close" type="button" aria-label="Đóng Cốt Truyện">×</button>
+      </div>
+      <div class="win-body">
+        <div id="story-summary-bar" class="story-summary-bar"></div>
+        <div id="story-chapter-list" style="max-height:58vh; overflow-y:auto; padding-right:2px;"></div>
       </div>
     </div>
 
@@ -2551,8 +2934,71 @@
       const HALF_W = TILE_W / 2;
       const HALF_H = TILE_H / 2;
       const SAVE_KEY = 'xichtran_kiemluc_save_v2';
+      const WORLD_MAPS = {
+        moc_khe: {
+          id: 'moc_khe',
+          name: 'Mộc Khê Trấn & Hắc Phong Trại',
+          shortName: 'Mộc Khê Trấn',
+          recLevel: 'Cấp 1 – 9',
+          minRecLv: 1,
+          safeName: 'Mộc Khê Trấn',
+          midName: 'Đồng Cỏ Hoang',
+          bossName: 'Hắc Phong Trại',
+          townCenter: { wx: 20, wy: 49 },
+          campCenter: { wx: 44, wy: 11 },
+          baseBg: '#2d4426',
+          thumb: '/assets/tile_grass.png',
+          desc: 'Trấn nhỏ ven rừng yên bình, bãi luyện tân thủ và sào huyệt Hắc Phong Đạo Phỉ.',
+          monstersText: 'Thích Đồn Thú (1) · Thiết Nha Trư (3) · Đạo Phỉ (6) · Boss Thủ Lĩnh (8)',
+          dropsText: 'Trang bị Bậc 1–3 · Thiên Thạch · Mật Thư Hắc Phong · Mảnh Sơn Hà I'
+        },
+        xich_diem: {
+          id: 'xich_diem',
+          name: 'Xích Diệm Cốc (Bãi Train Mới)',
+          shortName: 'Xích Diệm Cốc',
+          recLevel: 'Cấp 8 – 18',
+          minRecLv: 8,
+          safeName: 'Doanh Trại Xích Diệm',
+          midName: 'Thung Lũng Dung Nham',
+          bossName: 'Hỏa Long Đàn',
+          townCenter: { wx: 18, wy: 48 },
+          campCenter: { wx: 45, wy: 12 },
+          baseBg: '#261b18',
+          thumb: '/src/assets/images/tile_volcanic_canyon_1798108550337.jpg',
+          desc: 'Hẻm núi dung nham rực lửa — bãi luyện công trung cao cấp chuẩn VLTK2, rớt nhiều Thiên Thạch & Linh Thạch.',
+          monstersText: 'Xích Hỏa Yêu Lang (10) · Viêm Giáp Ma Tướng (13) · Huyết Ảnh Kiếm Khách (15) · Boss Cổ Long Viêm Đế (18)',
+          dropsText: 'Trang bị Bậc 4–6 · Thiên Thạch x2 · Linh Thạch Khảm · Bộ Tàng Kiếm'
+        },
+        tang_kiem: {
+          id: 'tang_kiem',
+          name: 'Tàng Kiếm Sơn Trang (Bí Cảnh)',
+          shortName: 'Tàng Kiếm Sơn Trang',
+          recLevel: 'Cấp 15 – 25',
+          minRecLv: 15,
+          safeName: 'Tiền Sảnh Tàng Kiếm',
+          midName: 'Kiếm Các Lá Đỏ',
+          bossName: 'Kiếm Trì Trung Tâm',
+          townCenter: { wx: 19, wy: 48 },
+          campCenter: { wx: 44, wy: 12 },
+          baseBg: '#2d2b24',
+          thumb: '/src/assets/images/tile_tangkiem_courtyard_1798108551443.jpg',
+          desc: 'Bí cảnh Tàng Kiếm Sơn Trang kinh điển của VLTK2, nơi quy tụ Cơ Quan Nhân và Tàng Kiếm Trang Chủ.',
+          monstersText: 'Tàng Kiếm Hộ Vệ (16) · Kim Giáp Cơ Quan Nhân (19) · Boss Tàng Kiếm Trang Chủ (22)',
+          dropsText: 'Trang bị Bậc 6–7 · Chắc chắn Truyền Thế Tàng Kiếm · Linh Thạch Cao Cấp'
+        }
+      };
+
+      let activeMapId = 'moc_khe';
       const TOWN_CENTER = { wx: 20, wy: 49 };
       const CAMP_CENTER = { wx: 44, wy: 11 };
+
+      function getCurrentMapDef() {
+        return WORLD_MAPS[activeMapId] || WORLD_MAPS.moc_khe;
+      }
+
+      function getExpNext(lv) {
+        return Math.round(120 * Math.pow(1.24, Math.max(0, lv - 1)) + Math.max(0, lv - 1) * 85);
+      }
 
       function isSafeZone(wx, wy) {
         return Math.hypot(wx - TOWN_CENTER.wx, wy - TOWN_CENTER.wy) <= 9.4;
@@ -2563,9 +3009,10 @@
       }
 
       function getRegionInfo(wx, wy) {
-        if (isSafeZone(wx, wy)) return { name: 'Mộc Khê Trấn', color: '#86efac', safe: true };
-        if (isCampZone(wx, wy)) return { name: 'Hắc Phong Trại', color: '#fca5a5', safe: false };
-        return { name: 'Đồng Cỏ Hoang', color: '#fde68a', safe: false };
+        const md = getCurrentMapDef();
+        if (isSafeZone(wx, wy)) return { name: md.safeName, color: '#86efac', safe: true };
+        if (isCampZone(wx, wy)) return { name: md.bossName, color: '#fca5a5', safe: false };
+        return { name: md.midName, color: '#fde68a', safe: false };
       }
 
       const canvas = document.getElementById('game-canvas');
@@ -3080,9 +3527,25 @@
           id: 'npc_blacksmith',
           kind: 'blacksmith',
           name: 'Thợ Rèn',
-          title: 'Cường Hóa · Đúc Trang Bị',
+          title: 'Cường Hóa +12 · Khảm Linh Thạch',
           wx: 22.8,
           wy: 46.8
+        },
+        {
+          id: 'npc_xaphu',
+          kind: 'xaphu',
+          name: 'Xa Phu Dịch Chuyển',
+          title: 'Chuyển Map Luyện Công (M)',
+          wx: 23.6,
+          wy: 50.8
+        },
+        {
+          id: 'npc_elder',
+          kind: 'story_elder',
+          name: 'Lý Trưởng Lão',
+          title: 'Sứ Giả Sơn Hà · Cốt Truyện (J)',
+          wx: 16.6,
+          wy: 51.0
         }
       ];
 
@@ -3107,6 +3570,25 @@
       }
 
       function generateMap() {
+        const md = getCurrentMapDef();
+        TOWN_CENTER.wx = md.townCenter.wx;
+        TOWN_CENTER.wy = md.townCenter.wy;
+        CAMP_CENTER.wx = md.campCenter.wx;
+        CAMP_CENTER.wy = md.campCenter.wy;
+
+        // Position safe-zone NPCs cleanly around the current map's safe town plaza
+        const npcOffsets = {
+          apothecary: [-2.6, -2.2],
+          blacksmith: [2.8, -2.2],
+          xaphu: [3.6, 1.8],
+          story_elder: [-3.4, 2.0]
+        };
+        for (const npc of npcs) {
+          const off = npcOffsets[npc.kind] || [0, 0];
+          npc.wx = TOWN_CENTER.wx + off[0];
+          npc.wy = TOWN_CENTER.wy + off[1];
+        }
+
         tiles.length = 0;
         props.length = 0;
 
@@ -3119,10 +3601,8 @@
             let type = (seed % 3 === 0) ? 1 : 0;
 
             if (dTown <= 7.8) {
-              // Mộc Khê Trấn light stone-paved safe square
               type = 3;
             } else if (dCamp <= 10.6) {
-              // Hắc Phong Trại dark charcoal earth (with dirt path entry)
               type = (dCamp > 6.8 && isDirtPath(x, y)) ? 2 : 4;
             } else if (isDirtPath(x, y)) {
               type = 2;
@@ -3141,91 +3621,111 @@
           return true;
         };
 
-        // 1. MỘC KHÊ TRẤN (Khu An Toàn - Tây Nam): Wooden fences, lanterns, ancient trees & signpost
+        // 1. SAFE TOWN / OUTPOST: Wooden fences, lanterns, workshops & signpost
         for (let i = 0; i < 24; i++) {
           const ang = (i / 24) * Math.PI * 2;
           const fx = TOWN_CENTER.wx + Math.cos(ang) * 8.4;
           const fy = TOWN_CENTER.wy + Math.sin(ang) * 8.4;
-          // Leave a wide open gate on the NE road heading toward Đồng Cỏ Hoang
-          if (distToSeg(fx, fy, 20, 49, 27, 37) < 2.4) continue;
+          if (distToSeg(fx, fy, TOWN_CENTER.wx, TOWN_CENTER.wy, 27, 37) < 2.5) continue;
           if (fx > 1.5 && fy > 1.5 && fx < MAP_SIZE - 1.5 && fy < MAP_SIZE - 1.5) {
             props.push({ kind: 'fence', wx: fx, wy: fy, angle: ang + Math.PI * 0.5, radius: 0.42 });
           }
         }
-        // Town stone lanterns (square + gate)
         [
-          [15.0, 44.4], [25.0, 48.0], [16.2, 52.2], [23.8, 52.2],
-          [22.4, 42.1], [25.9, 44.3]
-        ].forEach(([wx, wy], i) => {
-          props.push({ kind: 'lantern', wx, wy, phase: i * 1.3, radius: 0.35 });
+          [-5.0, -4.6], [5.0, -1.0], [-3.8, 3.2], [3.8, 3.2],
+          [2.4, -6.9], [5.9, -4.7]
+        ].forEach(([dx, dy], i) => {
+          props.push({
+            kind: 'lantern',
+            wx: TOWN_CENTER.wx + dx,
+            wy: TOWN_CENTER.wy + dy,
+            phase: i * 1.3,
+            fire: activeMapId === 'xich_diem',
+            radius: 0.35
+          });
         });
-        // Safe-Zone Landmark Workshops beside Chủ Tiệm Thuốc & Thợ Rèn
-        props.push({ kind: 'apothecaryStall', wx: 15.4, wy: 47.0, radius: 1.25 });
-        props.push({ kind: 'forgeStation', wx: 24.1, wy: 44.6, radius: 1.25 });
-        // Scenic ancient trees framing Mộc Khê Trấn
-        [
-          [13.4, 45.2, 1.15], [14.2, 54.4, 1.12], [26.8, 53.6, 1.18],
-          [26.2, 41.2, 1.05], [11.0, 49.6, 1.2], [20.5, 56.8, 1.1]
-        ].forEach(([wx, wy, scale], idx) => {
-          props.push({ kind: 'tree', wx, wy, scale, phase: idx * 0.9, radius: 0.72 });
-        });
-        props.push({ kind: 'stele', wx: 22.8, wy: 43.2, label: 'Mộc Khê Trấn', radius: 0.4 });
+        // Landmark Workshops beside Chủ Tiệm Thuốc & Thợ Rèn in every map's safe camp
+        props.push({ kind: 'apothecaryStall', wx: TOWN_CENTER.wx - 4.6, wy: TOWN_CENTER.wy - 2.0, radius: 1.25 });
+        props.push({ kind: 'forgeStation', wx: TOWN_CENTER.wx + 4.1, wy: TOWN_CENTER.wy - 4.4, radius: 1.25 });
 
-        // 2. ĐỒNG CỎ HOANG (Khu Vực Giữa): Curated scenic trees, rocks, crossroad lanterns & signpost
-        const meadowTrees = [
+        if (activeMapId === 'moc_khe') {
+          [
+            [13.4, 45.2, 1.15], [14.2, 54.4, 1.12], [26.8, 53.6, 1.18],
+            [26.2, 41.2, 1.05], [11.0, 49.6, 1.2], [20.5, 56.8, 1.1]
+          ].forEach(([wx, wy, scale], idx) => {
+            props.push({ kind: 'tree', wx, wy, scale, phase: idx * 0.9, radius: 0.72 });
+          });
+        } else if (activeMapId === 'xich_diem') {
+          [
+            [11.2, 44.5, 1.22], [11.8, 53.5, 1.18], [25.6, 52.8, 1.24],
+            [24.5, 41.0, 1.15]
+          ].forEach(([wx, wy, scale]) => {
+            props.push({ kind: 'cliff', wx, wy, scale, radius: 0.85 });
+          });
+        } else {
+          [
+            [12.4, 44.4, 1.14], [26.0, 52.8, 1.12], [13.2, 54.2, 1.1]
+          ].forEach(([wx, wy, scale], idx) => {
+            props.push({ kind: 'tree', wx, wy, scale, phase: idx * 1.1, radius: 0.72 });
+          });
+        }
+        props.push({ kind: 'stele', wx: TOWN_CENTER.wx + 2.8, wy: TOWN_CENTER.wy - 5.8, label: md.safeName, radius: 0.4 });
+
+        // 2. MID TRAINING ZONE PROPS (Map-specific scenery: Lush Meadow / Volcanic Crags / Tàng Kiếm Courtyard)
+        const midSpots = [
           [11.2, 36.4, 1.14], [14.5, 24.8, 1.18], [9.4, 28.2, 1.12], [19.2, 18.6, 1.15],
           [23.5, 29.4, 1.02], [24.8, 15.2, 1.16], [30.8, 19.6, 1.05], [36.2, 27.4, 1.08],
           [42.5, 25.8, 1.16], [46.2, 31.5, 1.2], [44.8, 42.4, 1.12], [35.4, 44.8, 1.15],
           [29.2, 42.6, 1.04], [18.5, 38.8, 1.06], [10.8, 17.5, 1.2], [31.5, 9.8, 1.12],
           [49.5, 39.2, 1.18], [39.2, 49.8, 1.14], [52.2, 26.8, 1.15], [13.5, 12.4, 1.1]
         ];
-        meadowTrees.forEach(([wx, wy, scale], idx) => {
-          if (isClearForProp(wx, wy, 1.8)) {
+        midSpots.forEach(([wx, wy, scale], idx) => {
+          if (!isClearForProp(wx, wy, 1.8)) return;
+          if (activeMapId === 'xich_diem') {
+            if (idx % 3 === 0) props.push({ kind: 'lantern', wx, wy, phase: idx * 1.2, fire: true, radius: 0.35 });
+            else props.push({ kind: 'cliff', wx, wy, scale: scale * 1.05, radius: 0.82 });
+          } else if (activeMapId === 'tang_kiem') {
+            if (idx % 3 === 0) props.push({ kind: 'lantern', wx, wy, phase: idx * 1.1, fire: false, radius: 0.35 });
+            else if (idx % 3 === 1) props.push({ kind: 'tree', wx, wy, scale, phase: idx * 1.15, radius: 0.72 });
+            else props.push({ kind: 'rock', wx, wy, scale: scale * 0.95, radius: 0.55 });
+          } else {
             props.push({ kind: 'tree', wx, wy, scale, phase: idx * 1.15 + 0.4, radius: 0.72 });
           }
         });
+
         const meadowRocks = [
           [17.4, 34.2, 0.95], [25.6, 26.2, 0.9], [34.4, 32.8, 1.05],
           [38.5, 23.4, 1.0], [21.8, 21.4, 0.92], [32.2, 38.6, 0.95],
           [13.8, 29.6, 1.0], [44.2, 35.4, 1.08]
         ];
         meadowRocks.forEach(([wx, wy, scale]) => {
-          props.push({ kind: 'rock', wx, wy, scale, radius: 0.55 });
+          props.push({ kind: activeMapId === 'xich_diem' ? 'cliff' : 'rock', wx, wy, scale, radius: 0.55 });
         });
         [[28.2, 28.2], [31.8, 31.8]].forEach(([wx, wy], i) => {
-          props.push({ kind: 'lantern', wx, wy, phase: i * 1.9, radius: 0.35 });
+          props.push({ kind: 'lantern', wx, wy, phase: i * 1.9, fire: activeMapId === 'xich_diem', radius: 0.35 });
         });
-        props.push({ kind: 'stele', wx: 28.4, wy: 31.6, label: 'Đồng Cỏ Hoang', radius: 0.4 });
+        props.push({ kind: 'stele', wx: 28.4, wy: 31.6, label: md.midName, radius: 0.4 });
 
-        // 3. HẮC PHONG TRẠI (Khu Vực Sâu - Đông Bắc): Encircling dark cliffs, dense trees, crimson braziers & Boss Arena
+        // 3. BOSS ARENA (NE): Encircling dark cliffs, fiery braziers & Boss Stele
         for (let i = 0; i < 26; i++) {
           const ang = (i / 26) * Math.PI * 2;
           const rx = CAMP_CENTER.wx + Math.cos(ang) * 11.4;
           const ry = CAMP_CENTER.wy + Math.sin(ang) * 11.4;
-          // Open entrance facing southwest road toward Đồng Cỏ Hoang
-          if (distToSeg(rx, ry, 36, 21, 44, 11) < 2.8) continue;
+          if (distToSeg(rx, ry, 36, 21, CAMP_CENTER.wx, CAMP_CENTER.wy) < 2.8) continue;
           if (rx > 1.8 && ry > 1.8 && rx < MAP_SIZE - 1.8 && ry < MAP_SIZE - 1.8) {
-            if (i % 2 === 0) {
+            if (activeMapId === 'xich_diem' || i % 2 === 0) {
               props.push({ kind: 'cliff', wx: rx, wy: ry, scale: 1.15 + (i % 3) * 0.16, radius: 0.85 });
             } else {
               props.push({ kind: 'tree', wx: rx, wy: ry, scale: 1.12 + (i % 3) * 0.1, phase: i * 0.7, radius: 0.72 });
             }
           }
         }
-        // Dense dark trees & crags around Hắc Phong outskirts
         [
-          [32.5, 6.2, 1.2], [53.2, 4.8, 1.24], [55.4, 15.8, 1.2], [53.8, 22.4, 1.15],
-          [38.2, 3.6, 1.16], [49.4, 24.5, 1.12], [29.4, 13.8, 1.14]
-        ].forEach(([wx, wy, scale], idx) => {
-          props.push({ kind: 'tree', wx, wy, scale, phase: idx * 1.3, radius: 0.72 });
+          [-4.2, 2.4], [-1.4, 5.2], [-2.8, -2.8], [3.2, -2.8], [3.2, 3.2], [-5.8, 6.6]
+        ].forEach(([dx, dy], i) => {
+          props.push({ kind: 'lantern', wx: CAMP_CENTER.wx + dx, wy: CAMP_CENTER.wy + dy, phase: i * 1.6, fire: true, radius: 0.35 });
         });
-        // Fiery crimson stronghold braziers around Boss arena & gate
-        [
-          [39.8, 13.4], [42.6, 16.2], [41.2, 8.2], [47.2, 8.2], [47.2, 14.2], [38.2, 17.6]
-        ].forEach(([wx, wy], i) => {
-          props.push({ kind: 'lantern', wx, wy, phase: i * 1.6, fire: true, radius: 0.35 });
-        });
-        props.push({ kind: 'stele', wx: 38.6, wy: 16.4, label: 'Hắc Phong Trại', radius: 0.4 });
+        props.push({ kind: 'stele', wx: CAMP_CENTER.wx - 5.4, wy: CAMP_CENTER.wy + 5.4, label: md.bossName, radius: 0.4 });
       }
 
       // Ultra-fast 60 FPS tile sprite cache (5 terrain types x 4 variants) + cached Minimap terrain
@@ -3348,13 +3848,13 @@
           }
         }
 
-        // Pre-bake 60x60 static terrain minimap cache (runs once at startup)
+        // Pre-bake 60x60 static terrain minimap cache (regenerated cleanly when switching maps)
         const mw = minimapCanvas.width;
         const mh = minimapCanvas.height;
         minimapTerrainCache.width = mw;
         minimapTerrainCache.height = mh;
         const mtc = minimapTerrainCache.getContext('2d');
-        mtc.fillStyle = '#111810';
+        mtc.fillStyle = activeMapId === 'xich_diem' ? '#18100f' : (activeMapId === 'tang_kiem' ? '#1a1814' : '#111810');
         mtc.fillRect(0, 0, mw, mh);
 
         const toMini = (wx, wy) => ({
@@ -3366,9 +3866,15 @@
           for (let x = 0; x < MAP_SIZE; x++) {
             const t = tiles[y][x].type;
             const p = toMini(x, y);
-            mtc.fillStyle = t === 3
-              ? '#b9ae95'
-              : (t === 4 ? '#342c33' : (t === 2 ? '#8f7048' : (t === 1 ? '#294223' : '#33522b')));
+            if (activeMapId === 'xich_diem') {
+              mtc.fillStyle = t === 3 ? '#b5a28c' : (t === 4 ? '#5c1d18' : (t === 2 ? '#6e4730' : (t === 1 ? '#2e201d' : '#3b2822')));
+            } else if (activeMapId === 'tang_kiem') {
+              mtc.fillStyle = t === 3 ? '#c2b69b' : (t === 4 ? '#4d3326' : (t === 2 ? '#8f7b58' : (t === 1 ? '#575245' : '#6b6250')));
+            } else {
+              mtc.fillStyle = t === 3
+                ? '#b9ae95'
+                : (t === 4 ? '#342c33' : (t === 2 ? '#8f7048' : (t === 1 ? '#294223' : '#33522b')));
+            }
             mtc.fillRect(p.x - 1.6, p.y - 1.1, 3.4, 2.3);
           }
         }
@@ -3383,12 +3889,13 @@
         mtc.stroke();
       }
 
-      // Seamless Hand-Painted Isometric Ground Patterns (tile_grass.png, tile_town.png, tile_boss.png)
-      // + Pre-baked Soft Feathered Regional Blending Patches (zero grid lines, locked 60 FPS!)
+      // Seamless Hand-Painted Isometric Ground Patterns for all 3 Maps
       const groundTex = {
-        grass: { ready: false, tileCanvas: null, pattern: null },
-        town:  { ready: false, tileCanvas: null, patchCanvas: null, halfW: 0, halfH: 0 },
-        boss:  { ready: false, tileCanvas: null, patchCanvas: null, halfW: 0, halfH: 0 }
+        grass:    { ready: false, tileCanvas: null, pattern: null },
+        volcanic: { ready: false, tileCanvas: null, pattern: null },
+        tangkiem: { ready: false, tileCanvas: null, pattern: null },
+        town:     { ready: false, tileCanvas: null, patchCanvas: null, halfW: 0, halfH: 0 },
+        boss:     { ready: false, tileCanvas: null, patchCanvas: null, halfW: 0, halfH: 0 }
       };
 
       function buildFeatheredIsoRegionPatch(tileCanvas, centerWorld, outerRadiusTiles, innerRatio, seedOffset) {
@@ -3405,7 +3912,6 @@
         c.height = ch;
         const g = c.getContext('2d');
 
-        // 1. Tile the seamless texture aligned cleanly in world iso space
         const pat = g.createPattern(tileCanvas, 'repeat');
         const cIso = isoToScreen(centerWorld.wx, centerWorld.wy);
         const patOffX = -((cIso.x - cx) % tileCanvas.width);
@@ -3416,13 +3922,11 @@
         g.fillRect(-patOffX, -patOffY, cw, ch);
         g.restore();
 
-        // 2. Soft organic feathered mask (destination-in) for seamless hand-painted transition into grass
         const mask = document.createElement('canvas');
         mask.width = cw;
         mask.height = ch;
         const m = mask.getContext('2d');
 
-        // Main smooth 2:1 isometric radial feather
         m.save();
         m.translate(cx, cy);
         m.scale(1, ry / rx);
@@ -3436,7 +3940,6 @@
         m.arc(0, 0, rx, 0, Math.PI * 2);
         m.fill();
 
-        // Subtle organic feathered edge lobes so border looks naturally hand-brushed, never geometric
         const lobeCount = 14;
         for (let i = 0; i < lobeCount; i++) {
           const ang = (i / lobeCount) * Math.PI * 2 + seedOffset;
@@ -3480,6 +3983,12 @@
 
       loadSeamlessGroundTexture('grass', '/assets/tile_grass.png', 384, 304, (tc) => {
         groundTex.grass.pattern = ctx.createPattern(tc, 'repeat');
+      });
+      loadSeamlessGroundTexture('volcanic', '/src/assets/images/tile_volcanic_canyon_1798108550337.jpg', 420, 315, (tc) => {
+        groundTex.volcanic.pattern = ctx.createPattern(tc, 'repeat');
+      });
+      loadSeamlessGroundTexture('tangkiem', '/src/assets/images/tile_tangkiem_courtyard_1798108551443.jpg', 420, 315, (tc) => {
+        groundTex.tangkiem.pattern = ctx.createPattern(tc, 'repeat');
       });
       loadSeamlessGroundTexture('town', '/assets/tile_town.png', 340, 266, (tc) => {
         const patch = buildFeatheredIsoRegionPatch(tc, TOWN_CENTER, 9.8, 0.64, 0.3);
@@ -3606,8 +4115,56 @@
             { slot: 'seal',  slotLabel: 'Ấn ký',   name: 'Bất Hoại Hộ Ấn',      baseStat: 'def', baseLabel: 'Hộ Giáp cơ bản', baseVal: 16 },
             { slot: 'horse', slotLabel: 'Tọa kỵ',  name: 'Hắc Phong Thiết Kỵ',  baseStat: 'moveSpeedPct', baseLabel: 'Khinh Thân cơ bản', baseVal: 20 }
           ]
+        },
+        tang_kiem: {
+          id: 'tang_kiem',
+          name: 'Bộ Tàng Kiếm Kim Giáp',
+          shortName: 'Tàng Kiếm',
+          lore: 'Tuyệt phẩm đúc tại Kiếm Trì của Tàng Kiếm Sơn Trang, sắc bén phá mọi phòng ngự.',
+          bonuses: [
+            { req: 2, text: '(2 món) +15% Võ Lực · +10% Bạo Kích' },
+            { req: 4, text: '(4 món) +16% Xuyên Giáp · +24% Bạo Thương' },
+            { req: 6, text: '(6 món) 22% phóng Kiếm Ảnh Tàng Kiếm (140% Võ Lực diện rộng & hồi 4% HP/MP)' }
+          ],
+          pieces: [
+            { slot: 'weapon',  slotLabel: 'Binh khí',  name: 'Tàng Kiếm Long Tuyền', baseStat: 'atk', baseLabel: 'Võ Lực cơ bản', baseVal: 48 },
+            { slot: 'armor',   slotLabel: 'Chiến y',   name: 'Tàng Kiếm Kim Giáp',  baseStat: 'def', baseLabel: 'Hộ Giáp cơ bản', baseVal: 28 },
+            { slot: 'helm',    slotLabel: 'Nón',       name: 'Tàng Kiếm Tử Kim Quan', baseStat: 'maxHp', baseLabel: 'Huyết Khí cơ bản', baseVal: 92 },
+            { slot: 'pendant', slotLabel: 'Ngọc bội',  name: 'Tàng Kiếm Lệnh Bội',  baseStat: 'fireDmg', baseLabel: 'Diễm Sát cơ bản', baseVal: 32 },
+            { slot: 'ring',    slotLabel: 'Nhẫn',      name: 'Tàng Kiếm Kim Giới',  baseStat: 'critPct', baseLabel: 'Bạo Kích cơ bản', baseVal: 10 },
+            { slot: 'cape',    slotLabel: 'Phi phong', name: 'Tàng Kiếm Liệt Phong', baseStat: 'def', baseLabel: 'Hộ Giáp cơ bản', baseVal: 22 }
+          ]
         }
       };
+
+      // JX2 LINH THẠCH (4 SOCKET GEMS) & THIÊN THẠCH (+1 -> +12 REFINING)
+      const LING_SHI_DEFS = {
+        fire: { id: 'fire', name: 'Hỏa Long Thạch', color: '#fb923c', desc: '+18 Diễm Sát · +4% Bạo Kích', stats: { fireDmg: 18, critPct: 4 } },
+        iron: { id: 'iron', name: 'Huyền Thiết Thạch', color: '#93c5fd', desc: '+180 Huyết Khí · +20 Hộ Giáp', stats: { maxHp: 180, def: 20 } },
+        wind: { id: 'wind', name: 'Thanh Phong Thạch', color: '#6ee7b7', desc: '+10% Xuất Chiêu · +8% Khinh Thân', stats: { atkSpeedPct: 10, moveSpeedPct: 8 } },
+        pen:  { id: 'pen',  name: 'Phá Giáp Thạch', color: '#f472b6', desc: '+10% Xuyên Giáp · +16% Bạo Thương', stats: { armorPenPct: 10, critDmgPct: 16 } }
+      };
+
+      const MAX_REFINE_LV = 12;
+      function getRefineStepConfig(currentLv) {
+        const next = (currentLv || 0) + 1;
+        const rates = [100, 100, 100, 100, 85, 75, 65, 55, 45, 38, 30, 22];
+        const stones = [1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 5, 6];
+        const silver = [55, 70, 90, 115, 145, 180, 225, 280, 350, 440, 560, 720];
+        const idx = clamp(next - 1, 0, MAX_REFINE_LV - 1);
+        return { next, nextLv: next, rate: rates[idx], baseRate: rates[idx], stones: stones[idx], tianShi: stones[idx], silver: silver[idx] };
+      }
+
+      // JX2 SECRET MANUAL (MẬT TỊCH PHẦN THIÊN CHÂN KINH & 3 YẾU QUYẾT)
+      const SECRET_MANUAL_PRECEPTS = {
+        q: { id: 'q', name: 'Xích Tinh Quyết', desc: 'Chiêu Q +22% sát thương & đàn rồng bay nhanh hơn 15%.' },
+        w: { id: 'w', name: 'Phần Long Quyết', desc: 'Giảm 0.6s hồi chiêu W & tăng 20% bán kính nổ diện rộng.' },
+        e: { id: 'e', name: 'Liên Diễm Quyết', desc: 'Dùng chiêu E hồi ngay 10% Huyết Khí & tăng Hộ Thuẫn.' }
+      };
+
+      function getManualExpNext(lv) {
+        return Math.round(140 * Math.pow(1.45, Math.max(0, lv - 1)));
+      }
 
       const ITEM_TEMPLATES = {
         weapon: {
@@ -3884,10 +4441,15 @@
             worldV3Migrated: true,
             level: 1,
             exp: 0,
-            expNext: 100,
+            expNext: getExpNext(1),
             hp: 180,
             mp: 120,
-            silver: 150,
+            silver: 220,
+            tianShi: 6,
+            lingShi: { fire: 1, iron: 0, wind: 0, pen: 0 },
+            secretBook: { level: 1, exp: 0, maxLevel: 10, precept: 'q' },
+            story: { chapter: 0, killsA: 0, killsB: 0, scrolls: 0, refined3: false, completed: false, fragments: 0 },
+            currentMap: 'moc_khe',
             hpPotions: 8,
             mpPotions: 8,
             rejuvPotions: 4,
@@ -3914,6 +4476,8 @@
           autoTrain: false,
           activeSkill: 'q',
           sellMode: false,
+          forgeTab: 'refine',
+          selectedGemId: 'fire',
           selectedBagIndex: null,
           selectedPdSlot: null,
           pdUnequipMode: false,
@@ -3929,6 +4493,15 @@
 
       let state = createDefaultState();
 
+      function getHeroTitle() {
+        const st = state.hero.story || {};
+        if (st.completed || (st.fragments || 0) >= 3) return 'Võ Lâm Minh Chủ';
+        if ((st.fragments || 0) >= 2) return 'Xích Diệm Chiến Thần';
+        if ((st.fragments || 0) >= 1) return 'Phá Trại Tiên Phong';
+        if (state.hero.level >= 5) return 'Xích Diễm Thiếu Hiệp';
+        return 'Tân Thủ Giang Hồ';
+      }
+
       // Count active set pieces across all 15 equipped slots
       function getEquippedSetCounts() {
         const counts = {};
@@ -3942,16 +4515,16 @@
         return counts;
       }
 
-      // Derived stats calculator (base + level + potential + equipped gear + 2/4/6 Set Bonuses)
+      // Derived stats calculator (base + level + potential + equipped gear + +7/+10 Refine + Linh Thạch + Mật Tịch + 2/4/6 Set Bonuses)
       function getDerivedStats() {
         const h = state.hero;
         const p = h.potential;
         const s = {
-          maxHp: 130 + (h.level - 1) * 32 + p.vit * 5,
-          maxMp: 85 + (h.level - 1) * 18 + p.ene * 4,
-          atk: 15 + (h.level - 1) * 4 + Math.floor(p.str * 1.4),
-          fireDmg: 8 + (h.level - 1) * 3 + Math.floor(p.ene * 1.1),
-          def: 5 + (h.level - 1) * 2 + Math.floor(p.vit * 0.5),
+          maxHp: 150 + (h.level - 1) * 42 + p.vit * 6,
+          maxMp: 95 + (h.level - 1) * 20 + p.ene * 4,
+          atk: 16 + (h.level - 1) * 5 + Math.floor(p.str * 1.6),
+          fireDmg: 10 + (h.level - 1) * 4 + Math.floor(p.ene * 1.25),
+          def: 6 + (h.level - 1) * 3 + Math.floor(p.vit * 0.65),
           atkSpeedPct: Math.floor(p.dex * 0.6),
           critPct: 8 + Math.floor(p.dex * 0.5),
           critDmgPct: 160,
@@ -3961,12 +4534,15 @@
           lifeStealPct: 0,
           manaStealPct: 0,
           moveSpeedPct: 0,
+          weaponRefine: 0,
           setCounts: getEquippedSetCounts()
         };
 
+        let refineAtkPct = 0;
         for (const slotKey of Object.keys(h.equipped)) {
           const item = h.equipped[slotKey];
           if (!item) continue;
+          if (slotKey === 'weapon') s.weaponRefine = item.refine || 0;
           if (s[item.baseStat] !== undefined) {
             s[item.baseStat] += item.baseValue;
           }
@@ -3975,7 +4551,39 @@
               s[af.key] += af.value;
             }
           }
+          // JX2 +7 / +10 hidden refine threshold bonuses
+          if ((item.refine || 0) >= 7) {
+            refineAtkPct += 4;
+            s.maxHp += 70;
+          }
+          if ((item.refine || 0) >= 10) {
+            s.critDmgPct += 8;
+            s.armorPenPct += 4;
+          }
+          // JX2 Socketed Linh Thạch bonuses
+          if (item.socketGem && LING_SHI_DEFS[item.socketGem]) {
+            const gStats = LING_SHI_DEFS[item.socketGem].stats;
+            for (const gk of Object.keys(gStats)) {
+              if (s[gk] !== undefined) s[gk] += gStats[gk];
+            }
+          }
         }
+
+        if (refineAtkPct > 0) {
+          s.atk = Math.round(s.atk * (1 + refineAtkPct / 100));
+          s.fireDmg = Math.round(s.fireDmg * (1 + refineAtkPct / 100));
+        }
+
+        // JX2 Secret Manual (Mật Tịch: Phần Thiên Chân Kinh) permanent mastery scaling
+        const mb = h.secretBook || { level: 1, exp: 0, maxLevel: 10, precept: 'q' };
+        const mbLv = clamp(mb.level || 1, 1, 10);
+        const mbPct = (mbLv - 1) * 0.035;
+        if (mbPct > 0) {
+          s.atk = Math.round(s.atk * (1 + mbPct));
+          s.fireDmg = Math.round(s.fireDmg * (1 + mbPct));
+        }
+        s.maxHp += (mbLv - 1) * 35;
+        s.cdrPct += (mbLv - 1);
 
         // Apply active 2 / 4 / 6 Set Synergy stat bonuses
         const sc = s.setCounts;
@@ -4002,13 +4610,21 @@
           s.lifeStealPct += 5;
           s.elemResPct += 15;
         }
+        if ((sc.tang_kiem || 0) >= 2) {
+          s.atk = Math.round(s.atk * 1.15);
+          s.critPct += 10;
+        }
+        if ((sc.tang_kiem || 0) >= 4) {
+          s.armorPenPct += 16;
+          s.critDmgPct += 24;
+        }
 
         // Phần Thiên Các passive: Hỏa Mạch Phần Tâm (+10% Xuyên Giáp khi HP < 50%)
         if (h.hp < s.maxHp * 0.5) {
           s.armorPenPct += 10;
         }
 
-        // Active Buffs (F: Hỏa Mạch Phần Tâm, G: Xích Diệm Hộ Thể)
+        // Active Buffs (F: Hỏa Mạch Phần Tâm, G: Xích Diệm Hộ Thể, Kim Đan)
         const slv = h.skillLevels || { q: 1, w: 1, e: 1, r: 1, f: 1, g: 1 };
         if (h.buffs && h.buffs.f > 0) {
           const lvF = slv.f || 1;
@@ -4029,15 +4645,15 @@
           s.def = Math.round(s.def * 1.18);
         }
 
-        s.moveSpeed = 3.9 * (1 + clamp(s.moveSpeedPct, 0, 75) / 100);
-        s.attackInterval = Math.max(0.26, 0.72 / (1 + clamp(s.atkSpeedPct, 0, 130) / 100));
-        s.critPct = clamp(s.critPct, 0, 80);
-        s.critDmgPct = clamp(s.critDmgPct, 160, 280);
-        s.armorPenPct = clamp(s.armorPenPct, 0, 65);
-        s.cdrPct = clamp(s.cdrPct, 0, 40);
-        s.elemResPct = clamp(s.elemResPct, 0, 55);
-        s.lifeStealPct = clamp(s.lifeStealPct, 0, 35);
-        s.manaStealPct = clamp(s.manaStealPct, 0, 30);
+        s.moveSpeed = 3.95 * (1 + clamp(s.moveSpeedPct, 0, 80) / 100);
+        s.attackInterval = Math.max(0.24, 0.70 / (1 + clamp(s.atkSpeedPct, 0, 140) / 100));
+        s.critPct = clamp(s.critPct, 0, 82);
+        s.critDmgPct = clamp(s.critDmgPct, 160, 320);
+        s.armorPenPct = clamp(s.armorPenPct, 0, 72);
+        s.cdrPct = clamp(s.cdrPct, 0, 45);
+        s.elemResPct = clamp(s.elemResPct, 0, 60);
+        s.lifeStealPct = clamp(s.lifeStealPct, 0, 38);
+        s.manaStealPct = clamp(s.manaStealPct, 0, 32);
 
         s.combatPower = Math.round(
           (s.atk + s.fireDmg) * 6.5 +
@@ -4056,70 +4672,63 @@
          6. MONSTERS, PROJECTILES, LOOT, PARTICLES & FLOATING TEXTS
       ========================================================================= */
       const MONSTER_TYPES = [
+        // MAP 1: Mộc Khê Trấn & Hắc Phong Trại (Cấp 1–9)
         {
-          kind: 'hedgehog',
-          name: 'Thích Đồn Thú',
-          element: 'Mộc Linh',
-          level: 1,
-          tier: 1,
-          maxHp: 720,
-          atk: 28,
-          armor: 35,
-          exp: 48,
-          speed: 1.55,
-          aggroRange: 3.4,
-          attackRange: 1.05,
-          attackCd: 1.35,
-          dropChance: 0.80
+          kind: 'hedgehog', name: 'Thích Đồn Thú', element: 'Mộc Linh', spriteKey: 'bandit',
+          level: 1, tier: 1, maxHp: 680, atk: 24, armor: 30, exp: 58,
+          speed: 1.55, aggroRange: 3.4, attackRange: 1.05, attackCd: 1.35, dropChance: 0.78
         },
         {
-          kind: 'boar',
-          name: 'Thiết Nha Trư',
-          element: 'Hàn Thiết',
-          level: 3,
-          tier: 2,
-          maxHp: 1650,
-          atk: 46,
-          armor: 62,
-          exp: 98,
-          speed: 1.8,
-          aggroRange: 3.9,
-          attackRange: 1.15,
-          attackCd: 1.25,
-          dropChance: 0.86
+          kind: 'boar', name: 'Thiết Nha Trư', element: 'Hàn Thiết', spriteKey: 'boar',
+          level: 3, tier: 2, maxHp: 1500, atk: 42, armor: 58, exp: 118,
+          speed: 1.8, aggroRange: 3.9, attackRange: 1.15, attackCd: 1.25, dropChance: 0.84
         },
         {
-          kind: 'bandit',
-          name: 'Hắc Phong Đạo Phỉ',
-          element: 'U Ảnh',
-          level: 5,
-          tier: 3,
-          maxHp: 3400,
-          atk: 78,
-          armor: 98,
-          exp: 185,
-          speed: 2.05,
-          aggroRange: 4.5,
-          attackRange: 1.28,
-          attackCd: 1.15,
-          dropChance: 0.92
+          kind: 'bandit', name: 'Hắc Phong Đạo Phỉ', element: 'U Ảnh', spriteKey: 'assassin',
+          level: 6, tier: 3, maxHp: 3200, atk: 74, armor: 92, exp: 235,
+          speed: 2.05, aggroRange: 4.5, attackRange: 1.28, attackCd: 1.15, dropChance: 0.90
         },
         {
-          kind: 'boss',
-          name: 'Thủ Lĩnh Hắc Phong',
-          isBoss: true,
-          element: 'Hàn Thiết',
-          level: 8,
-          tier: 4,
-          maxHp: 16800,
-          atk: 132,
-          armor: 155,
-          exp: 820,
-          speed: 1.85,
-          aggroRange: 4.8,
-          attackRange: 1.65,
-          attackCd: 1.32,
-          dropChance: 1.0
+          kind: 'boss', name: 'Thủ Lĩnh Hắc Phong', isBoss: true, element: 'Hàn Thiết', spriteKey: 'boss',
+          level: 8, tier: 4, maxHp: 15500, atk: 128, armor: 145, exp: 1050,
+          speed: 1.85, aggroRange: 4.8, attackRange: 1.65, attackCd: 1.32, dropChance: 1.0
+        },
+        // MAP 2: Xích Diệm Cốc (Bãi Train Mới · Cấp 8–18)
+        {
+          kind: 'flame_wolf', name: 'Xích Hỏa Yêu Lang', element: 'Mộc Linh', spriteKey: 'flameWolf',
+          level: 10, tier: 4, maxHp: 5800, atk: 105, armor: 115, exp: 450,
+          speed: 2.35, aggroRange: 4.8, attackRange: 1.25, attackCd: 1.08, dropChance: 0.90
+        },
+        {
+          kind: 'molten_guard', name: 'Viêm Giáp Ma Tướng', element: 'Hàn Thiết', spriteKey: 'moltenGuard',
+          level: 13, tier: 5, maxHp: 9600, atk: 148, armor: 168, exp: 740,
+          speed: 1.9, aggroRange: 4.6, attackRange: 1.4, attackCd: 1.25, dropChance: 0.93
+        },
+        {
+          kind: 'blood_blade', name: 'Huyết Ảnh Kiếm Khách', element: 'U Ảnh', spriteKey: 'assassin', tint: 'crimson',
+          level: 15, tier: 6, maxHp: 12800, atk: 182, armor: 185, exp: 1020,
+          speed: 2.3, aggroRange: 5.0, attackRange: 1.38, attackCd: 1.05, dropChance: 0.95
+        },
+        {
+          kind: 'boss_flame', name: 'Cổ Long Viêm Đế', isBoss: true, element: 'Hàn Thiết', spriteKey: 'flameEmperor',
+          level: 18, tier: 7, maxHp: 42000, atk: 245, armor: 240, exp: 3600,
+          speed: 2.0, aggroRange: 5.4, attackRange: 1.85, attackCd: 1.26, dropChance: 1.0
+        },
+        // MAP 3: Tàng Kiếm Sơn Trang (Bí Cảnh VLTK2 · Cấp 15–25)
+        {
+          kind: 'tk_guard', name: 'Tàng Kiếm Hộ Vệ', element: 'Hàn Thiết', spriteKey: 'assassin', tint: 'gold',
+          level: 16, tier: 6, maxHp: 15500, atk: 205, armor: 215, exp: 1320,
+          speed: 2.25, aggroRange: 5.0, attackRange: 1.4, attackCd: 1.08, dropChance: 0.95
+        },
+        {
+          kind: 'tk_golem', name: 'Kim Giáp Cơ Quan Nhân', element: 'Hàn Thiết', spriteKey: 'moltenGuard', tint: 'gold',
+          level: 19, tier: 6, maxHp: 23500, atk: 255, armor: 270, exp: 1950,
+          speed: 1.85, aggroRange: 4.8, attackRange: 1.5, attackCd: 1.24, dropChance: 0.97
+        },
+        {
+          kind: 'boss_tk', name: 'Tàng Kiếm Trang Chủ', isBoss: true, element: 'Hàn Thiết', spriteKey: 'flameEmperor', tint: 'gold',
+          level: 22, tier: 7, maxHp: 78000, atk: 330, armor: 320, exp: 7200,
+          speed: 2.1, aggroRange: 5.6, attackRange: 1.9, attackCd: 1.20, dropChance: 1.0
         }
       ];
 
@@ -4133,6 +4742,7 @@
       const vfxEffects = [];
 
       function spawnMonsters() {
+        monsters.length = 0;
         const spawns = [];
         const addPack = (cx, cy, count, typeIdx, spread = 2.1) => {
           for (let i = 0; i < count; i++) {
@@ -4146,26 +4756,57 @@
           }
         };
 
-        // ZONE 2 (ĐỒNG CỎ HOANG - Vòng Ngoài): Cụm 3-4 con Thích Đồn Thú (Lv.1 - bandit.png)
-        addPack(21.5, 36.2, 3, 0, 1.9);
-        addPack(15.2, 31.8, 4, 0, 2.2);
-        addPack(27.8, 35.8, 4, 0, 2.1);
-        addPack(18.6, 24.5, 3, 0, 1.9);
+        if (activeMapId === 'xich_diem') {
+          // MAP 2: Xích Diệm Cốc — Xích Hỏa Yêu Lang (4), Viêm Giáp Ma Tướng (5), Huyết Ảnh Kiếm Khách (6), Boss Cổ Long Viêm Đế (7)
+          addPack(21.5, 36.2, 4, 4, 2.0);
+          addPack(15.2, 31.4, 4, 4, 2.2);
+          addPack(28.0, 35.4, 4, 4, 2.1);
+          addPack(18.6, 24.5, 3, 4, 1.9);
 
-        // ZONE 2 (ĐỒNG CỎ HOANG - Giữa & Đông Nam): Cụm 3-4 con Thiết Nha Trư (Lv.3 - boar.png)
-        addPack(33.6, 27.2, 4, 1, 2.2);
-        addPack(26.4, 21.8, 4, 1, 2.2);
-        addPack(38.8, 33.4, 4, 1, 2.3);
-        addPack(34.5, 40.6, 3, 1, 2.0);
+          addPack(33.6, 27.2, 4, 5, 2.2);
+          addPack(26.4, 21.8, 4, 5, 2.2);
+          addPack(38.8, 33.4, 4, 5, 2.3);
+          addPack(34.5, 40.6, 3, 5, 2.0);
 
-        // ZONE 3 (HẮC PHONG TRẠI - Góc Đông Bắc): Cụm 3-4 con Hắc Phong Đạo Phỉ (Lv.5 - assassin.png)
-        addPack(37.4, 16.2, 3, 2, 1.9);
-        addPack(37.8, 9.4, 4, 2, 2.0);
-        addPack(49.2, 15.6, 4, 2, 2.1);
-        addPack(47.6, 7.8, 3, 2, 1.9);
+          addPack(37.4, 16.2, 3, 6, 1.9);
+          addPack(37.8, 9.4, 4, 6, 2.0);
+          addPack(49.2, 15.6, 4, 6, 2.1);
+          addPack(47.6, 7.8, 3, 6, 1.9);
 
-        // TRUNG TÂM HẮC PHONG TRẠI: Boss Thủ Lĩnh Hắc Phong (Lv.8 - boss.png, 1.4x scale, 60s respawn)
-        spawns.push([CAMP_CENTER.wx, CAMP_CENTER.wy, 3]);
+          spawns.push([CAMP_CENTER.wx, CAMP_CENTER.wy, 7]);
+        } else if (activeMapId === 'tang_kiem') {
+          // MAP 3: Tàng Kiếm Sơn Trang — Tàng Kiếm Hộ Vệ (8), Kim Giáp Cơ Quan Nhân (9), Boss Tàng Kiếm Trang Chủ (10)
+          addPack(21.5, 35.8, 4, 8, 2.0);
+          addPack(15.5, 31.0, 4, 8, 2.2);
+          addPack(28.2, 35.2, 4, 8, 2.1);
+          addPack(19.0, 24.2, 4, 8, 2.0);
+
+          addPack(33.4, 27.0, 4, 9, 2.2);
+          addPack(26.8, 21.6, 4, 9, 2.2);
+          addPack(38.6, 33.0, 4, 9, 2.3);
+          addPack(37.6, 15.8, 3, 9, 2.0);
+          addPack(48.8, 15.6, 3, 9, 2.0);
+
+          spawns.push([CAMP_CENTER.wx, CAMP_CENTER.wy, 10]);
+        } else {
+          // MAP 1: Mộc Khê Trấn & Hắc Phong Trại
+          addPack(21.5, 36.2, 3, 0, 1.9);
+          addPack(15.2, 31.8, 4, 0, 2.2);
+          addPack(27.8, 35.8, 4, 0, 2.1);
+          addPack(18.6, 24.5, 3, 0, 1.9);
+
+          addPack(33.6, 27.2, 4, 1, 2.2);
+          addPack(26.4, 21.8, 4, 1, 2.2);
+          addPack(38.8, 33.4, 4, 1, 2.3);
+          addPack(34.5, 40.6, 3, 1, 2.0);
+
+          addPack(37.4, 16.2, 3, 2, 1.9);
+          addPack(37.8, 9.4, 4, 2, 2.0);
+          addPack(49.2, 15.6, 4, 2, 2.1);
+          addPack(47.6, 7.8, 3, 2, 1.9);
+
+          spawns.push([CAMP_CENTER.wx, CAMP_CENTER.wy, 3]);
+        }
 
         spawns.forEach(([sx, sy, typeIdx]) => {
           const tpl = MONSTER_TYPES[typeIdx];
@@ -4175,6 +4816,8 @@
             name: tpl.name,
             isBoss: !!tpl.isBoss,
             element: tpl.element,
+            spriteKey: tpl.spriteKey || 'bandit',
+            tint: tpl.tint || '',
             level: tpl.level,
             tier: tpl.tier,
             homeX: sx,
@@ -4205,6 +4848,72 @@
             aggro: false
           });
         });
+      }
+
+      function switchMap(mapId, opts = {}) {
+        if (!WORLD_MAPS[mapId]) return false;
+        const changing = activeMapId !== mapId;
+        activeMapId = mapId;
+        state.hero.currentMap = mapId;
+        const md = getCurrentMapDef();
+
+        generateMap();
+        buildTerrainCache();
+        if (groundTex.town.ready && groundTex.town.tileCanvas) {
+          const patch = buildFeatheredIsoRegionPatch(groundTex.town.tileCanvas, TOWN_CENTER, 9.8, 0.64, 0.3);
+          groundTex.town.patchCanvas = patch.canvas;
+          groundTex.town.halfW = patch.halfW;
+          groundTex.town.halfH = patch.halfH;
+        }
+        if (groundTex.boss.ready && groundTex.boss.tileCanvas) {
+          const patch = buildFeatheredIsoRegionPatch(groundTex.boss.tileCanvas, CAMP_CENTER, 12.6, 0.62, 1.1);
+          groundTex.boss.patchCanvas = patch.canvas;
+          groundTex.boss.halfW = patch.halfW;
+          groundTex.boss.halfH = patch.halfH;
+        }
+
+        groundLoots.length = 0;
+        projectiles.length = 0;
+        particles.length = 0;
+        shockwaves.length = 0;
+        vfxEffects.length = 0;
+        clickIndicators.length = 0;
+        state.moveTarget = null;
+        state.targetMonsterId = null;
+        state.targetLootId = null;
+        state.targetNpcId = null;
+
+        spawnMonsters();
+
+        if (!opts.keepPos) {
+          state.hero.wx = TOWN_CENTER.wx;
+          state.hero.wy = TOWN_CENTER.wy;
+        }
+        snapCameraToHero();
+
+        // Sync bounty index safely for the new map
+        if (state.hero.bounty) {
+          state.hero.bounty.idx = 0;
+          state.hero.bounty.kills = 0;
+        }
+
+        if (!opts.silent) {
+          Sound.buff();
+          shockwaves.push({ wx: state.hero.wx, wy: state.hero.wy, radius: 0.25, maxRadius: 2.8, color: '#fde047', life: 0.62, maxLife: 0.62 });
+          spawnBurstParticles(state.hero.wx, state.hero.wy, 22, '#fde047', 22, 85);
+          if (changing) {
+            pushLog(`Đã dịch chuyển tới [${md.name}] (${md.recLevel})!`, 'hoangkim');
+            if (state.hero.level < md.minRecLv) {
+              pushLog(`Lưu ý: Cấp đề nghị của bản đồ này là ${md.recLevel} — hãy cẩn trọng và mang đủ thuốc!`, 'warn');
+            }
+          }
+        }
+        renderBountyPanel();
+        renderStoryTracker();
+        renderWorldMapModal();
+        updateHUD();
+        saveGame();
+        return true;
       }
 
       /* =========================================================================
@@ -4273,79 +4982,320 @@
       /* =========================================================================
          7B. NHIỆM VỤ TREO THƯỞNG (CYCLIC BOUNTY QUEST SYSTEM)
       ========================================================================= */
-      const BOUNTY_STAGES = [
+      /* =========================================================================
+         7B. JX2 MAIN STORYLINE (MẢNH SƠN HÀ XÃ TẮC · 6 HỒI) & MAP BOUNTIES
+      ========================================================================= */
+      const STORY_CHAPTERS = [
         {
-          kind: 'boar',
-          name: 'Thiết Nha Trư',
-          goal: 6,
-          wx: 33.6,
-          wy: 27.2,
-          exp: 240,
-          silver: 95,
-          tier: 1,
-          minRarity: 'blue',
-          potKind: 'hp',
-          potQty: 3
+          id: 0,
+          title: 'Hồi 1: Khởi Đầu Giang Hồ',
+          mapId: 'moc_khe',
+          lore: 'Lý Trưởng Lão truyền tin: Tàn dư Hắc Phong Trại đang quấy nhiễu vùng ven Mộc Khê Trấn, truy tìm Mảnh Sơn Hà Xã Tắc thất lạc.',
+          kindA: 'hedgehog', nameA: 'Thích Đồn Thú', goalA: 5, wx: 21.5, wy: 36.2,
+          rewardText: '+300 EXP · +180 Bạc · +3 Thiên Thạch',
+          exp: 300, silver: 180, tianShi: 3
         },
         {
-          kind: 'hedgehog',
-          name: 'Thích Đồn Thú',
-          goal: 6,
-          wx: 21.5,
-          wy: 36.2,
-          exp: 320,
-          silver: 120,
-          tier: 2,
-          minRarity: 'blue',
-          potKind: 'mp',
-          potQty: 3
+          id: 1,
+          title: 'Hồi 2: Lửa Dữ Rừng Sâu',
+          mapId: 'moc_khe',
+          lore: 'Đàn Thiết Nha Trư đột biến do tà khí tràn ra Đồng Cỏ Hoang. Hãy dẹp yên bầy thú dữ và rèn binh khí đạt ít nhất +3 tại Thợ Rèn.',
+          kindA: 'boar', nameA: 'Thiết Nha Trư', goalA: 6, needRefine3: true, wx: 33.6, wy: 27.2,
+          rewardText: '+580 EXP · +320 Bạc · +5 Thiên Thạch · 1 Hỏa Long Thạch',
+          exp: 580, silver: 320, tianShi: 5, gem: 'fire'
         },
         {
-          kind: 'bandit',
-          name: 'Hắc Phong Đạo Phỉ',
-          goal: 6,
-          wx: 37.8,
-          wy: 9.4,
-          exp: 520,
-          silver: 185,
-          tier: 3,
-          minRarity: 'purple',
-          potKind: 'rejuv',
-          potQty: 2
+          id: 2,
+          title: 'Hồi 3: Đột Kích Hắc Phong Trại',
+          mapId: 'moc_khe',
+          lore: 'Đạo phỉ Hắc Phong mang theo Mật Thư ghi lại vị trí Xích Diệm Cốc. Hãy tiêu diệt đạo phỉ và thu hồi 3 phong Mật Thư.',
+          kindA: 'bandit', nameA: 'Hắc Phong Đạo Phỉ', goalA: 8, needScrolls: 3, wx: 37.8, wy: 9.4,
+          rewardText: '+1.050 EXP · +520 Bạc · +6 Thiên Thạch · 1 Trang bị Linh Phẩm',
+          exp: 1050, silver: 520, tianShi: 6, equipRarity: 'purple', equipTier: 3
         },
         {
-          kind: 'boss',
-          name: 'Thủ Lĩnh Hắc Phong',
-          goal: 1,
-          wx: CAMP_CENTER.wx,
-          wy: CAMP_CENTER.wy,
-          exp: 1100,
-          silver: 360,
-          tier: 3,
-          minRarity: 'gold',
-          potKind: 'pill',
-          potQty: 2
+          id: 3,
+          title: 'Hồi 4: Trảm Thủ Lĩnh Hắc Phong',
+          mapId: 'moc_khe',
+          lore: 'Thủ Lĩnh Hắc Phong đích thân giữ Mảnh Sơn Hà I tại trung tâm trại. Đánh bại hắn để đoạt lại bảo đồ và tiến quân vào Xích Diệm Cốc!',
+          kindA: 'boss', nameA: 'Thủ Lĩnh Hắc Phong', goalA: 1, wx: 44, wy: 11,
+          rewardText: 'Mảnh Sơn Hà I · +2.000 EXP · +900 Bạc · +8 Thiên Thạch · 1 Phá Giáp Thạch',
+          exp: 2000, silver: 900, tianShi: 8, gem: 'pen', fragment: 1
+        },
+        {
+          id: 4,
+          title: 'Hồi 5: Thâm Nhập Xích Diệm Cốc',
+          mapId: 'xich_diem',
+          lore: 'Theo chỉ dẫn từ Mảnh Sơn Hà I, Xích Diệm Cốc đang bị yêu lang và ma tướng dung nham chiếm giữ. Hãy mở đường máu qua thung lũng lửa!',
+          kindA: 'flame_wolf', nameA: 'Xích Hỏa Yêu Lang', goalA: 8,
+          kindB: 'molten_guard', nameB: 'Viêm Giáp Ma Tướng', goalB: 6, wx: 28.0, wy: 35.4,
+          rewardText: 'Mảnh Sơn Hà II · +3.600 EXP · +1.500 Bạc · +10 Thiên Thạch · 1 Huyền Thiết Thạch',
+          exp: 3600, silver: 1500, tianShi: 10, gem: 'iron', fragment: 2
+        },
+        {
+          id: 5,
+          title: 'Hồi 6: Quyết Chiến Cổ Long Viêm Đế',
+          mapId: 'xich_diem',
+          lore: 'Cổ Long Viêm Đế tại Hỏa Long Đàn nắm giữ Mảnh Sơn Hà cuối cùng cùng chìa khóa Tàng Kiếm Sơn Trang. Hãy hạ gục ma tôn để xưng danh Võ Lâm Minh Chủ!',
+          kindA: 'boss_flame', nameA: 'Cổ Long Viêm Đế', goalA: 1, wx: 45, wy: 12,
+          rewardText: 'Mảnh Sơn Hà III · Danh hiệu Võ Lâm Minh Chủ · +6.800 EXP · +2.600 Bạc · +15 Thiên Thạch · Truyền Thế Tàng Kiếm',
+          exp: 6800, silver: 2600, tianShi: 15, setReward: 'tang_kiem', fragment: 3
         }
       ];
 
+      function ensureHeroStory() {
+        if (!state.hero.story || typeof state.hero.story.chapter !== 'number') {
+          state.hero.story = { chapter: 0, killsA: 0, killsB: 0, scrolls: 0, refined3: false, completed: false, fragments: 0 };
+        }
+        return state.hero.story;
+      }
+
+      function hasAnyRefined3() {
+        const eq = state.hero.equipped || {};
+        return Object.keys(eq).some(k => eq[k] && (eq[k].refine || 0) >= 3);
+      }
+
+      function getStoryChapterStatus(chIdx) {
+        const st = ensureHeroStory();
+        const ch = STORY_CHAPTERS[chIdx];
+        if (!ch) return { done: true, pct: 100, text: 'Đã hoàn thành toàn bộ Cốt Truyện Sơn Hà Xã Tắc!' };
+        const aCur = Math.min(st.killsA || 0, ch.goalA);
+        let done = aCur >= ch.goalA;
+        const parts = [`${ch.nameA} ${aCur}/${ch.goalA}`];
+        let totalWeight = ch.goalA;
+        let curWeight = aCur;
+
+        if (ch.kindB) {
+          const bCur = Math.min(st.killsB || 0, ch.goalB);
+          parts.push(`${ch.nameB} ${bCur}/${ch.goalB}`);
+          totalWeight += ch.goalB;
+          curWeight += bCur;
+          if (bCur < ch.goalB) done = false;
+        }
+        if (ch.needRefine3) {
+          const ok = !!(st.refined3 || hasAnyRefined3());
+          if (ok) st.refined3 = true;
+          parts.push(`Cường hóa +3 (${ok ? 'Xong' : 'Chưa'})`);
+          totalWeight += 2;
+          curWeight += ok ? 2 : 0;
+          if (!ok) done = false;
+        }
+        if (ch.needScrolls) {
+          const sc = Math.min(st.scrolls || 0, ch.needScrolls);
+          parts.push(`Mật Thư ${sc}/${ch.needScrolls}`);
+          totalWeight += ch.needScrolls;
+          curWeight += sc;
+          if (sc < ch.needScrolls) done = false;
+        }
+        return {
+          done,
+          pct: clamp((curWeight / Math.max(1, totalWeight)) * 100, 0, 100),
+          text: parts.join(' · ')
+        };
+      }
+
+      function renderStoryTracker() {
+        const panel = document.getElementById('story-panel');
+        const badge = document.getElementById('story-ch-badge');
+        const objEl = document.getElementById('story-obj-text');
+        const fillEl = document.getElementById('story-bar-fill');
+        const hintEl = document.getElementById('story-hint-text');
+        if (!panel || !badge || !objEl || !fillEl || !hintEl) return;
+
+        const st = ensureHeroStory();
+        if (st.completed || st.chapter >= STORY_CHAPTERS.length) {
+          panel.classList.remove('ready-claim');
+          badge.textContent = 'Hoàn Thành';
+          objEl.textContent = 'Võ Lâm Minh Chủ · Thử thách Tàng Kiếm Sơn Trang';
+          fillEl.style.width = '100%';
+          hintEl.textContent = '▸ Click mở Cốt Truyện (J) / Bản Đồ (M)';
+          return;
+        }
+
+        const ch = STORY_CHAPTERS[st.chapter];
+        const info = getStoryChapterStatus(st.chapter);
+        badge.textContent = `Hồi ${st.chapter + 1}/${STORY_CHAPTERS.length}`;
+        objEl.textContent = info.text;
+        fillEl.style.width = `${info.pct}%`;
+        panel.classList.toggle('ready-claim', info.done);
+        hintEl.textContent = info.done
+          ? '★ Đã hoàn thành! Click để nhận thưởng ngay'
+          : `▸ Click mở Cốt Truyện (J) · Map: ${WORLD_MAPS[ch.mapId].shortName}`;
+      }
+
+      function recordStoryProgress(mob) {
+        const st = ensureHeroStory();
+        if (st.completed || st.chapter >= STORY_CHAPTERS.length) return;
+        const ch = STORY_CHAPTERS[st.chapter];
+        let changed = false;
+        if (mob.kind === ch.kindA && (st.killsA || 0) < ch.goalA) {
+          st.killsA = (st.killsA || 0) + 1;
+          changed = true;
+        }
+        if (ch.kindB && mob.kind === ch.kindB && (st.killsB || 0) < ch.goalB) {
+          st.killsB = (st.killsB || 0) + 1;
+          changed = true;
+        }
+        if (ch.needScrolls && mob.kind === ch.kindA && (st.scrolls || 0) < ch.needScrolls && Math.random() < 0.65) {
+          st.scrolls = (st.scrolls || 0) + 1;
+          addFloatingText(mob.wx, mob.wy, '+1 Mật Thư Hắc Phong', '#fde047', 1.02);
+          pushLog(`Thu được [Mật Thư Hắc Phong] (${st.scrolls}/${ch.needScrolls})!`, 'gold');
+          changed = true;
+        }
+        if (changed) {
+          const info = getStoryChapterStatus(st.chapter);
+          if (info.done) {
+            Sound.dropGold();
+            pushLog(`★ Hoàn thành mục tiêu [${ch.title}]! Mở Cốt Truyện (J) hoặc bấm khung bên phải để nhận thưởng!`, 'hoangkim');
+          }
+          renderStoryTracker();
+          renderStoryModal();
+          saveGame();
+        }
+      }
+
+      function claimStoryChapter() {
+        const st = ensureHeroStory();
+        if (st.completed || st.chapter >= STORY_CHAPTERS.length) return false;
+        const ch = STORY_CHAPTERS[st.chapter];
+        const info = getStoryChapterStatus(st.chapter);
+        if (!info.done) {
+          pushLog(`Chưa hoàn thành yêu cầu của [${ch.title}]!`, 'warn');
+          return false;
+        }
+        const h = state.hero;
+        h.silver += ch.silver || 0;
+        h.tianShi = (h.tianShi || 0) + (ch.tianShi || 0);
+        if (ch.gem) {
+          if (!h.lingShi) h.lingShi = { fire: 0, iron: 0, wind: 0, pen: 0 };
+          h.lingShi[ch.gem] = (h.lingShi[ch.gem] || 0) + 1;
+        }
+        if (ch.fragment) {
+          st.fragments = Math.max(st.fragments || 0, ch.fragment);
+        }
+        if (ch.equipRarity) {
+          const eq = generateEquipment(ch.equipTier || 3, ch.equipRarity);
+          if (h.bag.length < BAG_CAPACITY) h.bag.push(eq);
+          else h.silver += eq.price;
+        }
+        if (ch.setReward) {
+          const setIt = generateSetItem(ch.setReward, 6);
+          if (h.bag.length < BAG_CAPACITY) h.bag.push(setIt);
+          else h.silver += setIt.price;
+        }
+
+        Sound.levelUp();
+        shockwaves.push({ wx: h.wx, wy: h.wy, radius: 0.25, maxRadius: 3.4, color: '#fde047', life: 0.72, maxLife: 0.72 });
+        spawnBurstParticles(h.wx, h.wy, 26, '#fde047', 26, 110);
+        addFloatingText(h.wx, h.wy, `HOÀN THÀNH ${ch.title.split(':')[0].toUpperCase()}!`, '#fde047', 1.32, ch.rewardText);
+        pushLog(`★ Hoàn thành [${ch.title}] — Nhận ${ch.rewardText}!`, 'hoangkim');
+
+        grantExp(ch.exp || 0, h.wx, h.wy);
+
+        st.chapter++;
+        st.killsA = 0;
+        st.killsB = 0;
+        st.scrolls = 0;
+        if (st.chapter >= STORY_CHAPTERS.length) {
+          st.completed = true;
+          pushLog('★★★ Chúc mừng đạt danh hiệu [Võ Lâm Minh Chủ]! Bạn có thể chinh phục Bí Cảnh Tàng Kiếm Sơn Trang! ★★★', 'mythic');
+        }
+        renderStoryTracker();
+        renderStoryModal();
+        renderInventory();
+        renderForgeModal();
+        updateHUD();
+        saveGame();
+        return true;
+      }
+
+      function navigateToStoryObjective() {
+        const st = ensureHeroStory();
+        if (st.completed || st.chapter >= STORY_CHAPTERS.length) {
+          openWorldMapModal();
+          return;
+        }
+        const ch = STORY_CHAPTERS[st.chapter];
+        const info = getStoryChapterStatus(st.chapter);
+        if (info.done) {
+          claimStoryChapter();
+          return;
+        }
+        if (ch.needRefine3 && (st.killsA || 0) >= ch.goalA && !hasAnyRefined3()) {
+          openNpcWindow('blacksmith');
+          pushLog('Hãy cường hóa 1 món trang bị lên +3 tại Thợ Rèn để hoàn thành Hồi 2!', 'gold');
+          return;
+        }
+        if (activeMapId !== ch.mapId) {
+          switchMap(ch.mapId);
+        }
+        const targetKind = ((st.killsA || 0) < ch.goalA || (ch.needScrolls && (st.scrolls || 0) < ch.needScrolls))
+          ? ch.kindA
+          : (ch.kindB || ch.kindA);
+        let bestMob = null;
+        let bestD = Infinity;
+        for (const m of monsters) {
+          if (!m.alive || m.kind !== targetKind) continue;
+          const d = dist(state.hero.wx, state.hero.wy, m.wx, m.wy);
+          if (d < bestD) { bestD = d; bestMob = m; }
+        }
+        document.getElementById('win-story').classList.remove('open');
+        state.targetNpcId = null;
+        state.targetLootId = null;
+        if (bestMob) {
+          state.targetMonsterId = bestMob.id;
+          state.moveTarget = null;
+          pushLog(`Tự động dẫn đường tới mục tiêu cốt truyện [${bestMob.name}]!`, 'gold');
+        } else {
+          state.targetMonsterId = null;
+          state.moveTarget = { wx: ch.wx, wy: ch.wy };
+          clickIndicators.push({ wx: ch.wx, wy: ch.wy, life: 0.55, maxLife: 0.55 });
+        }
+      }
+
+      const BOUNTY_STAGES_BY_MAP = {
+        moc_khe: [
+          { kind: 'boar', name: 'Thiết Nha Trư', goal: 6, wx: 33.6, wy: 27.2, exp: 260, silver: 110, tianShi: 1, tier: 2, minRarity: 'blue', potKind: 'hp', potQty: 3 },
+          { kind: 'hedgehog', name: 'Thích Đồn Thú', goal: 6, wx: 21.5, wy: 36.2, exp: 220, silver: 95, tianShi: 1, tier: 1, minRarity: 'blue', potKind: 'mp', potQty: 3 },
+          { kind: 'bandit', name: 'Hắc Phong Đạo Phỉ', goal: 6, wx: 37.8, wy: 9.4, exp: 560, silver: 210, tianShi: 2, tier: 3, minRarity: 'purple', potKind: 'rejuv', potQty: 2 },
+          { kind: 'boss', name: 'Thủ Lĩnh Hắc Phong', goal: 1, wx: 44, wy: 11, exp: 1250, silver: 420, tianShi: 3, tier: 4, minRarity: 'gold', potKind: 'pill', potQty: 2 }
+        ],
+        xich_diem: [
+          { kind: 'flame_wolf', name: 'Xích Hỏa Yêu Lang', goal: 8, wx: 21.5, wy: 36.2, exp: 920, silver: 340, tianShi: 2, tier: 4, minRarity: 'purple', potKind: 'hp', potQty: 4 },
+          { kind: 'molten_guard', name: 'Viêm Giáp Ma Tướng', goal: 6, wx: 33.6, wy: 27.2, exp: 1380, silver: 480, tianShi: 3, tier: 5, minRarity: 'purple', potKind: 'rejuv', potQty: 3 },
+          { kind: 'blood_blade', name: 'Huyết Ảnh Kiếm Khách', goal: 6, wx: 37.8, wy: 9.4, exp: 1850, silver: 640, tianShi: 3, tier: 6, minRarity: 'gold', potKind: 'rejuv', potQty: 3 },
+          { kind: 'boss_flame', name: 'Cổ Long Viêm Đế', goal: 1, wx: 45, wy: 12, exp: 3800, silver: 1200, tianShi: 5, tier: 6, minRarity: 'gold', potKind: 'pill', potQty: 3 }
+        ],
+        tang_kiem: [
+          { kind: 'tk_guard', name: 'Tàng Kiếm Hộ Vệ', goal: 8, wx: 21.5, wy: 35.8, exp: 2400, silver: 780, tianShi: 3, tier: 6, minRarity: 'purple', potKind: 'rejuv', potQty: 4 },
+          { kind: 'tk_golem', name: 'Kim Giáp Cơ Quan Nhân', goal: 6, wx: 33.4, wy: 27.0, exp: 3400, silver: 1050, tianShi: 4, tier: 6, minRarity: 'gold', potKind: 'pill', potQty: 2 },
+          { kind: 'boss_tk', name: 'Tàng Kiếm Trang Chủ', goal: 1, wx: 44, wy: 12, exp: 7500, silver: 2200, tianShi: 6, tier: 7, minRarity: 'gold', potKind: 'pill', potQty: 4 }
+        ]
+      };
+
+      function getCurrentBountyList() {
+        return BOUNTY_STAGES_BY_MAP[activeMapId] || BOUNTY_STAGES_BY_MAP.moc_khe;
+      }
+
       function ensureHeroBounty() {
+        const list = getCurrentBountyList();
         if (!state.hero.bounty || typeof state.hero.bounty.idx !== 'number') {
           state.hero.bounty = { idx: 0, kills: 0, round: 1 };
         }
-        state.hero.bounty.idx = ((state.hero.bounty.idx % BOUNTY_STAGES.length) + BOUNTY_STAGES.length) % BOUNTY_STAGES.length;
+        state.hero.bounty.idx = ((state.hero.bounty.idx % list.length) + list.length) % list.length;
         if (!state.hero.bounty.round || state.hero.bounty.round < 1) state.hero.bounty.round = 1;
         return state.hero.bounty;
       }
 
       function renderBountyPanel() {
         const b = ensureHeroBounty();
-        const st = BOUNTY_STAGES[b.idx];
+        const st = getCurrentBountyList()[b.idx];
         const roundEl = document.getElementById('bounty-round');
         const nameEl = document.getElementById('bounty-target-name');
         const progEl = document.getElementById('bounty-progress-text');
         const barEl = document.getElementById('bounty-bar-fill');
         const rewEl = document.getElementById('bounty-reward-text');
-        if (!roundEl || !nameEl || !progEl || !barEl || !rewEl) return;
+        if (!roundEl || !nameEl || !progEl || !barEl || !rewEl || !st) return;
 
         const scale = 1 + (b.round - 1) * 0.2;
         const expVal = Math.round(st.exp * scale);
@@ -4356,12 +5306,13 @@
         nameEl.textContent = `Diệt ${st.name}`;
         progEl.textContent = `${Math.min(b.kills, st.goal)}/${st.goal}`;
         barEl.style.width = `${clamp((b.kills / st.goal) * 100, 0, 100)}%`;
-        rewEl.textContent = `Thưởng: +${expVal} EXP · +${silVal}B · Thuốc · ${rarLabel}`;
+        rewEl.textContent = `Thưởng: +${expVal} EXP · +${silVal}B · +${st.tianShi || 1} Thiên Thạch · ${rarLabel}`;
       }
 
       function recordBountyKill(mob) {
+        const list = getCurrentBountyList();
         const b = ensureHeroBounty();
-        const st = BOUNTY_STAGES[b.idx];
+        const st = list[b.idx];
         if (!st || mob.kind !== st.kind) return;
         b.kills = (b.kills || 0) + 1;
         if (b.kills >= st.goal) {
@@ -4369,16 +5320,17 @@
           const scale = 1 + (b.round - 1) * 0.2;
           const expReward = Math.round(st.exp * scale);
           const silverReward = Math.round(st.silver * scale);
+          const stoneReward = st.tianShi || 1;
 
           h.silver += silverReward;
+          h.tianShi = (h.tianShi || 0) + stoneReward;
           if (st.potKind === 'hp') h.hpPotions += st.potQty;
           else if (st.potKind === 'mp') h.mpPotions += st.potQty;
           else if (st.potKind === 'rejuv') h.rejuvPotions = (h.rejuvPotions || 0) + st.potQty;
           else if (st.potKind === 'pill') h.pillPotions = (h.pillPotions || 0) + st.potQty;
 
-          // Guaranteed Blue+ equipment reward (auto-sells if bag full)
           const rewardEq = st.minRarity === 'gold'
-            ? generateHoangKimWeapon(3)
+            ? generateHoangKimWeapon(st.tier)
             : generateEquipment(st.tier, st.minRarity);
           let eqMsg = '';
           if (h.bag.length < BAG_CAPACITY) {
@@ -4393,14 +5345,13 @@
           Sound.dropGold();
           shockwaves.push({ wx: h.wx, wy: h.wy, radius: 0.2, maxRadius: 2.6, color: '#facc15', life: 0.62, maxLife: 0.62 });
           spawnBurstParticles(h.wx, h.wy, 24, '#fde047', 18, 95);
-          addFloatingText(h.wx, h.wy, `HOÀN THÀNH TREO THƯỞNG!`, '#fde047', 1.22, `+${silverReward} Bạc · +${expReward} EXP`);
-          pushLog(`📜 Hoàn thành Treo Thưởng [${st.name}]! Nhận +${expReward} EXP, +${silverReward} Bạc, thuốc${eqMsg}.`, 'hoangkim');
+          addFloatingText(h.wx, h.wy, `HOÀN THÀNH TREO THƯỞNG!`, '#fde047', 1.22, `+${silverReward} Bạc · +${stoneReward} Thiên Thạch`);
+          pushLog(`Hoàn thành Treo Thưởng [${st.name}]! Nhận +${expReward} EXP, +${silverReward} Bạc, +${stoneReward} Thiên Thạch${eqMsg}.`, 'hoangkim');
 
           grantExp(expReward, h.wx, h.wy);
 
-          // Advance cyclically to next bounty stage
           b.kills = 0;
-          b.idx = (b.idx + 1) % BOUNTY_STAGES.length;
+          b.idx = (b.idx + 1) % list.length;
           if (b.idx === 0) b.round++;
         }
         renderBountyPanel();
@@ -4411,10 +5362,9 @@
         const h = state.hero;
         if (h.dead) return;
         const b = ensureHeroBounty();
-        const st = BOUNTY_STAGES[b.idx];
+        const st = getCurrentBountyList()[b.idx];
         if (!st) return;
 
-        // Pick nearest living mob of bounty kind if one exists, otherwise walk to spawn zone center
         let targetMob = null;
         let bestD = Infinity;
         for (const m of monsters) {
@@ -4430,12 +5380,12 @@
         if (targetMob) {
           state.targetMonsterId = targetMob.id;
           state.moveTarget = null;
-          pushLog(`📜 Tự động dẫn đường săn [${st.name}] (${b.kills}/${st.goal}).`, 'gold');
+          pushLog(`Tự động dẫn đường săn [${st.name}] (${b.kills}/${st.goal}).`, 'gold');
         } else {
           state.targetMonsterId = null;
           state.moveTarget = { wx: st.wx, wy: st.wy };
           clickIndicators.push({ wx: st.wx, wy: st.wy, life: 0.55, maxLife: 0.55 });
-          pushLog(`📜 Đang di chuyển tới bãi [${st.name}]...`, 'gold');
+          pushLog(`Đang di chuyển tới bãi [${st.name}]...`, 'gold');
         }
       }
 
@@ -4696,9 +5646,16 @@
         }
 
         if (skillKey === 'e') {
-          // Liên Diễm Bộc: Blooming 8-petal Fire Lotus on Isometric ground plane + lingering ash/embers (1.0s fade)
+          // Liên Diễm Bộc + JX2 Yếu Quyết E (hồi 10% Huyết Khí & tăng hộ thuẫn)
           setHeroCast('e', syncAttackDur(0.42, false), h.facing);
           Sound.lotus();
+          if (h.secretBook && h.secretBook.precept === 'e') {
+            const healAmt = Math.round(stats.maxHp * 0.10);
+            h.hp = Math.min(stats.maxHp, h.hp + healAmt);
+            h.shieldHp = Math.max(h.shieldHp || 0, Math.round(stats.maxHp * 0.14));
+            h.shieldTimer = Math.max(h.shieldTimer || 0, 4.5);
+            addFloatingText(h.wx, h.wy, `+${healAmt} HP`, '#86efac', 0.96, 'Liên Diễm Quyết');
+          }
           shockwaves.push({ wx: h.wx, wy: h.wy, radius: 0.3, maxRadius: 3.1, color: '#f97316', life: 0.48, maxLife: 0.48 });
           vfxEffects.push({ kind: 'lotus', wx: h.wx, wy: h.wy, radius: 3.1, life: 0.65, maxLife: 0.65 });
           vfxEffects.push({ kind: 'ash', wx: h.wx, wy: h.wy, radius: 3.05, seed: Math.random() * 100, life: 1.0, maxLife: 1.0 });
@@ -4791,6 +5748,7 @@
         const tipWy = h.wy + Math.sin(h.facing) * 0.48;
 
         if (skillKey === 'q') {
+          const isPreceptQ = !!(h.secretBook && h.secretBook.precept === 'q');
           setHeroCast('q', syncAttackDur(0.36, true), h.facing);
           vfxEffects.push({
             kind: 'slash',
@@ -4815,8 +5773,8 @@
             ty,
             dirX: Math.cos(h.facing),
             dirY: Math.sin(h.facing),
-            speed: 9.8,
-            dmgMult: effMult * lowMpPenalty,
+            speed: isPreceptQ ? 11.2 : 9.8,
+            dmgMult: effMult * lowMpPenalty * (isPreceptQ ? 1.22 : 1.0),
             life: 2.2,
             age: 0,
             impacted: false,
@@ -4826,6 +5784,10 @@
             trail: []
           });
         } else if (skillKey === 'w') {
+          const isPreceptW = !!(h.secretBook && h.secretBook.precept === 'w');
+          if (isPreceptW) {
+            state.skillCd.w = Math.max(0.5, state.skillCd.w - 0.6);
+          }
           setHeroCast('w', syncAttackDur(0.40, false), h.facing);
           // Rotating fire rune circle under target feet + ascending spiraling Fire Dragon column + 0.20s camera shake!
           triggerCameraShake(5.0, 0.20);
@@ -4876,21 +5838,42 @@
         return true;
       }
 
+      function grantManualExp(amt) {
+        const h = state.hero;
+        if (!h.secretBook) h.secretBook = { level: 1, exp: 0, maxLevel: 10, precept: 'q' };
+        const mb = h.secretBook;
+        if (mb.level >= (mb.maxLevel || 10)) return;
+        mb.exp = (mb.exp || 0) + amt;
+        let up = false;
+        while (mb.level < (mb.maxLevel || 10) && mb.exp >= getManualExpNext(mb.level)) {
+          mb.exp -= getManualExpNext(mb.level);
+          mb.level++;
+          up = true;
+        }
+        if (up) {
+          Sound.levelUp();
+          addFloatingText(h.wx, h.wy, `MẬT TỊCH ĐẠT THÀNH ${mb.level}!`, '#38bdf8', 1.24, '+3.5% Công · +35 HP · +1% Hồi Khí');
+          pushLog(`★ Lĩnh ngộ [Phần Thiên Chân Kinh] đạt Thành ${mb.level}/10!`, 'blue');
+          renderSkills();
+          renderAttributes();
+        }
+      }
+
       function applyDamageToMonster(mob, dmgMult, isAoE = false, fromSetProc = false) {
         if (!mob.alive) return;
         const h = state.hero;
         const stats = getDerivedStats();
 
-        // Balanced Wuxia attack power (prevents double-dipping exponential 1-shot scaling)
-        const rawBase = (stats.atk * 0.85 + stats.fireDmg * 0.72) * dmgMult;
+        // Balanced JX2 attack power with Ngũ Hành 5-element affinity
+        const rawBase = (stats.atk * 0.88 + stats.fireDmg * 0.76) * dmgMult;
         const variance = rand(0.92, 1.08);
-        const isCounter = mob.element === 'Hàn Thiết'; // Xích Diễm khắc Hàn Thiết (+15%)
-        const counterMult = isCounter ? 1.15 : 1.0;
+        const isCounter = mob.element === 'Hàn Thiết';
+        const isWood = mob.element === 'Mộc Linh';
+        const counterMult = isCounter ? 1.20 : (isWood ? 1.08 : 1.0);
 
-        // Tactical Xuyên Giáp: ignores a percentage of monster's Hộ Giáp (smooth 120 / (120 + effArmor) curve)
         const effArmor = Math.max(0, (mob.armor || 0) * (1 - stats.armorPenPct / 100));
-        const armorMit = 120 / (120 + effArmor);
-        const bossToughness = mob.isBoss ? 0.85 : 1.0;
+        const armorMit = 135 / (135 + effArmor);
+        const bossToughness = mob.isBoss ? 0.88 : 1.0;
 
         const isCrit = !fromSetProc && Math.random() * 100 < stats.critPct;
         const critMult = isCrit ? (stats.critDmgPct / 100) : 1.0;
@@ -4902,16 +5885,17 @@
 
         const showYellow = isCrit || isCounter;
         let subTag = '';
-        if (fromSetProc) subTag = 'Tàn Hỏa!';
-        else if (isCrit && isCounter) subTag = 'Bạo Kích · Khắc hệ!';
+        if (fromSetProc === 'tang_kiem') subTag = 'Kiếm Ảnh Tàng Kiếm!';
+        else if (fromSetProc) subTag = 'Tàn Hỏa!';
+        else if (isCrit && isCounter) subTag = 'Bạo Kích · Hỏa Khắc Kim!';
         else if (isCrit) subTag = 'Bạo Kích!';
-        else if (isCounter && Math.random() < 0.45) subTag = 'Xích Diễm khắc Hàn Thiết';
+        else if (isCounter && Math.random() < 0.45) subTag = 'Hỏa Khắc Kim (+20%)';
 
         addFloatingText(
           mob.wx,
           mob.wy,
           `-${finalDmg}`,
-          fromSetProc ? '#fb923c' : (showYellow ? '#fde047' : '#ffffff'),
+          fromSetProc === 'tang_kiem' ? '#fde047' : (fromSetProc ? '#fb923c' : (showYellow ? '#fde047' : '#ffffff')),
           isCrit ? 1.32 : (isCounter ? 1.12 : 1.0),
           subTag
         );
@@ -4919,13 +5903,13 @@
         Sound.hit(isCrit);
         spawnBurstParticles(mob.wx, mob.wy, 20, isCrit ? '#fde047' : '#f97316', isCrit ? 14 : 8, 70);
 
-        // Phần Thiên Chi Diệm (4pc): 25% chance to inflict Thiêu Đốt (4% maxHP/s for 3s)
+        // Phần Thiên Chi Diệm (4pc): 25% chance to inflict Thiêu Đốt
         if (!fromSetProc && (stats.setCounts.phan_thien || 0) >= 4 && Math.random() < 0.25) {
           mob.burnTimer = 3.0;
           mob.burnTick = 0.7;
         }
 
-        // Phần Thiên Chi Diệm (6pc): Crit reduces W/E/R cooldown by 1s & triggers Tàn Hỏa splash (85% Võ Lực)
+        // Phần Thiên Chi Diệm (6pc): Crit reduces W/E/R cooldown by 1s & triggers Tàn Hỏa splash
         if (isCrit && (stats.setCounts.phan_thien || 0) >= 6) {
           state.skillCd.w = Math.max(0, state.skillCd.w - 1.0);
           state.skillCd.e = Math.max(0, state.skillCd.e - 1.0);
@@ -4935,6 +5919,20 @@
             if (!other.alive || other.id === mob.id) continue;
             if (dist(mob.wx, mob.wy, other.wx, other.wy) <= 1.85) {
               applyDamageToMonster(other, 0.85, true, true);
+            }
+          }
+        }
+
+        // Tàng Kiếm Kim Giáp (6pc): 22% chance to unleash Kiếm Ảnh Tàng Kiếm (140% AoE + restore 4% HP/MP)
+        if (!fromSetProc && (stats.setCounts.tang_kiem || 0) >= 6 && Math.random() < 0.22) {
+          shockwaves.push({ wx: mob.wx, wy: mob.wy, radius: 0.2, maxRadius: 2.3, color: '#fde047', life: 0.42, maxLife: 0.42 });
+          spawnBurstParticles(mob.wx, mob.wy, 22, '#fde047', 16, 95);
+          h.hp = Math.min(stats.maxHp, h.hp + Math.round(stats.maxHp * 0.04));
+          h.mp = Math.min(stats.maxMp, h.mp + Math.round(stats.maxMp * 0.04));
+          for (const other of monsters) {
+            if (!other.alive || other.id === mob.id) continue;
+            if (dist(mob.wx, mob.wy, other.wx, other.wy) <= 2.3) {
+              applyDamageToMonster(other, 1.40, true, 'tang_kiem');
             }
           }
         }
@@ -4961,7 +5959,7 @@
 
       function handleMonsterDeath(mob) {
         mob.alive = false;
-        mob.respawnTimer = mob.isBoss ? 60.0 : 5.0; // Boss Thủ Lĩnh respawns every 60s; normal mobs 5s
+        mob.respawnTimer = mob.isBoss ? 55.0 : 5.0;
         mob.aggro = false;
         state.hero.kills++;
 
@@ -4974,14 +5972,16 @@
           shockwaves.push({ wx: mob.wx, wy: mob.wy, radius: 0.2, maxRadius: 2.8, color: '#ef4444', life: 0.62, maxLife: 0.62 });
           spawnBurstParticles(mob.wx, mob.wy, 28, '#ffd43b', 34, 130);
           spawnBurstParticles(mob.wx, mob.wy, 24, '#f97316', 24, 110);
-          addFloatingText(mob.wx, mob.wy, '★ ĐÁNH BẠI BOSS THỦ LĨNH! ★', '#ffd43b', 1.35, 'Hồi sinh sau 60 giây');
-          pushLog(`★ Chúc mừng! Đã hạ gục [BOSS ${mob.name}] tại Hắc Phong Trại (hồi sinh sau 60s) — bảo vật rơi đầy đất!`, 'hoangkim');
+          addFloatingText(mob.wx, mob.wy, `★ ĐÁNH BẠI ${mob.name.toUpperCase()}! ★`, '#ffd43b', 1.35, 'Hồi sinh sau 55 giây');
+          pushLog(`★ Chúc mừng! Đã hạ gục [BOSS ${mob.name}] tại ${getCurrentMapDef().bossName} — bảo vật rơi đầy đất!`, 'hoangkim');
         } else {
           spawnBurstParticles(mob.wx, mob.wy, 16, '#fbbf24', 18, 85);
         }
         grantExp(mob.exp, mob.wx, mob.wy);
+        grantManualExp(mob.isBoss ? 95 : (14 + mob.tier * 6));
         spawnMonsterLoot(mob);
         recordBountyKill(mob);
+        recordStoryProgress(mob);
         updateHUD();
         saveGame();
       }
@@ -4995,7 +5995,7 @@
         while (h.exp >= h.expNext) {
           h.exp -= h.expNext;
           h.level++;
-          h.expNext = Math.round(100 * Math.pow(1.42, h.level - 1));
+          h.expNext = getExpNext(h.level);
           h.statPoints += 5;
           h.skillPoints = (h.skillPoints || 0) + 1;
           leveled = true;
@@ -5012,15 +6012,16 @@
           pushLog(`Chúc mừng! Đạt Cấp ${h.level} — hồi đầy Huyết Khí, Linh Nguyên (+5 Tiềm Năng, +1 Điểm Võ Học).`, 'gold');
           renderAttributes();
           renderSkills();
+          renderWorldMapModal();
         }
       }
 
       function spawnMonsterLoot(mob) {
         const drops = [];
 
-        // 1. Silver (Ngân lượng)
-        if (mob.isBoss || Math.random() < 0.82) {
-          const amt = mob.isBoss ? randInt(125, 220) : randInt(12, 26) * mob.tier;
+        // 1. Silver (Ngân lượng) scaled cleanly with map tier
+        if (mob.isBoss || Math.random() < 0.84) {
+          const amt = mob.isBoss ? randInt(160, 260) * Math.max(1, Math.floor(mob.tier / 2)) : randInt(14, 28) * mob.tier;
           drops.push({
             id: 'loot_' + (nextEntityId++),
             kind: 'silver',
@@ -5030,31 +6031,54 @@
           });
         }
 
-        // 2. Potions (HP, MP, and Elite Rejuv / Golden Pill)
+        // 1B. JX2 Thiên Thạch (Refining Stone) drops
+        const stoneChance = mob.isBoss ? 1.0 : (0.14 + mob.tier * 0.03);
+        if (Math.random() < stoneChance) {
+          const qty = mob.isBoss ? (mob.tier >= 7 ? 4 : 2) : (mob.tier >= 5 && Math.random() < 0.35 ? 2 : 1);
+          drops.push({
+            id: 'loot_' + (nextEntityId++),
+            kind: 'tianshi',
+            amount: qty,
+            label: `◆ Thiên Thạch x${qty}`,
+            color: '#38bdf8',
+            isBlue: true,
+            isGold: false
+          });
+        }
+
+        // 1C. JX2 Linh Thạch (Socket Gem) drops on elites & bosses
+        const gemChance = mob.isBoss ? (mob.tier >= 7 ? 1.0 : 0.65) : (mob.tier >= 4 ? 0.075 : 0.025);
+        if (Math.random() < gemChance) {
+          const gKeys = Object.keys(LING_SHI_DEFS);
+          const gId = gKeys[randInt(0, gKeys.length - 1)];
+          const gDef = LING_SHI_DEFS[gId];
+          drops.push({
+            id: 'loot_' + (nextEntityId++),
+            kind: 'lingshi',
+            gemId: gId,
+            label: `◈ ${gDef.name}`,
+            color: gDef.color,
+            isBlue: false,
+            isGold: true
+          });
+          pushLog(`◈ Rơi Linh Thạch Khảm: [${gDef.name}] (${gDef.desc})!`, 'hoangkim');
+        }
+
+        // 2. Potions (HP, MP, Rejuv, Kim Đan)
         if (mob.isBoss) {
-          const isPill = Math.random() < 0.52;
+          const isPill = Math.random() < 0.55;
           drops.push({
             id: 'loot_' + (nextEntityId++),
             kind: isPill ? 'pot_pill' : 'pot_rejuv',
             label: isPill ? 'Kim Đan Dược' : 'Tử Hà Linh Lộ',
             color: isPill ? '#fde047' : '#e879f9'
           });
-        } else if (Math.random() < 0.48) {
+        } else if (Math.random() < 0.45) {
           const rPot = Math.random();
-          if (mob.tier >= 2 && rPot < 0.14) {
-            drops.push({
-              id: 'loot_' + (nextEntityId++),
-              kind: 'pot_pill',
-              label: 'Kim Đan Dược',
-              color: '#fde047'
-            });
-          } else if (mob.tier >= 2 && rPot < 0.34) {
-            drops.push({
-              id: 'loot_' + (nextEntityId++),
-              kind: 'pot_rejuv',
-              label: 'Tử Hà Linh Lộ',
-              color: '#e879f9'
-            });
+          if (mob.tier >= 3 && rPot < 0.16) {
+            drops.push({ id: 'loot_' + (nextEntityId++), kind: 'pot_pill', label: 'Kim Đan Dược', color: '#fde047' });
+          } else if (mob.tier >= 2 && rPot < 0.36) {
+            drops.push({ id: 'loot_' + (nextEntityId++), kind: 'pot_rejuv', label: 'Tử Hà Linh Lộ', color: '#e879f9' });
           } else {
             const isHp = Math.random() < 0.55;
             drops.push({
@@ -5066,11 +6090,14 @@
           }
         }
 
-        // 3. Equipment (Boss Thủ Lĩnh: guaranteed high-tier Mythic/Hoàng Kim + bonus Purple/Gold gear!)
+        // 3. Equipment (Tier-scaled across Maps 1–3; Tàng Kiếm Set drops in Xích Diệm Cốc & Tàng Kiếm Sơn Trang!)
+        const preferSet = activeMapId === 'tang_kiem'
+          ? 'tang_kiem'
+          : (activeMapId === 'xich_diem' && Math.random() < 0.55 ? 'tang_kiem' : null);
+
         if (mob.isBoss) {
-          // Drop #1: Guaranteed Truyền Thế Set (55%) or Tuyệt Phẩm Hoàng Kim (45%)
-          if (Math.random() < 0.55) {
-            const setIt = generateSetItem(null, 3);
+          if (activeMapId === 'tang_kiem' || Math.random() < 0.62) {
+            const setIt = generateSetItem(preferSet, mob.tier);
             drops.push({
               id: 'loot_' + (nextEntityId++),
               kind: 'equip',
@@ -5080,9 +6107,9 @@
               isBlue: false,
               isGold: true
             });
-            pushLog(`✦ [BOSS RỚT TRUYỀN THẾ] ${setIt.name} (${SET_DEFS[setIt.setId].shortName})!`, 'mythic');
+            pushLog(`✦ [BOSS RỚT TRUYỀN THẾ] ${setIt.name} (${SET_DEFS[setIt.setId].shortName} · Bậc ${setIt.tier})!`, 'mythic');
           } else {
-            const tp = generateHoangKimWeapon(3);
+            const tp = generateHoangKimWeapon(mob.tier);
             drops.push({
               id: 'loot_' + (nextEntityId++),
               kind: 'equip',
@@ -5092,13 +6119,12 @@
               isBlue: false,
               isGold: true
             });
-            pushLog(`★ [BOSS RỚT TUYỆT PHẨM] ${tp.name} (${tp.affixes.length} dòng)!`, 'hoangkim');
+            pushLog(`★ [BOSS RỚT TUYỆT PHẨM] ${tp.name} (Bậc ${tp.tier})!`, 'hoangkim');
           }
 
-          // Drop #2: Guaranteed high-quality bonus equipment (Tuyệt Phẩm / Linh Phẩm / Tinh Phẩm)
           const bRoll = Math.random();
-          if (bRoll < 0.32) {
-            const tp2 = generateHoangKimWeapon(3);
+          if (bRoll < 0.38) {
+            const tp2 = generateHoangKimWeapon(mob.tier);
             drops.push({
               id: 'loot_' + (nextEntityId++),
               kind: 'equip',
@@ -5109,8 +6135,8 @@
               isGold: true
             });
           } else {
-            const forceRarity = bRoll < 0.80 ? 'purple' : 'blue';
-            const eq2 = generateEquipment(3, forceRarity);
+            const forceRarity = bRoll < 0.85 ? 'purple' : 'blue';
+            const eq2 = generateEquipment(mob.tier, forceRarity);
             const rm2 = RARITY_META[eq2.rarity] || RARITY_META.purple;
             drops.push({
               id: 'loot_' + (nextEntityId++),
@@ -5124,14 +6150,13 @@
           }
           Sound.dropGold();
         } else {
-          // Normal monster drop table
-          const mythicChance = mob.tier >= 3 ? 0.10 : (mob.tier === 2 ? 0.06 : 0.03);
-          const goldChance = mob.tier >= 3 ? 0.11 : (mob.tier === 2 ? 0.07 : 0.04);
-          const pitySpecial = state.hero.kills > 0 && state.hero.kills % 8 === 0;
+          const mythicChance = mob.tier >= 5 ? 0.12 : (mob.tier >= 3 ? 0.08 : (mob.tier === 2 ? 0.05 : 0.025));
+          const goldChance = mob.tier >= 5 ? 0.13 : (mob.tier >= 3 ? 0.09 : (mob.tier === 2 ? 0.06 : 0.035));
+          const pitySpecial = state.hero.kills > 0 && state.hero.kills % 10 === 0;
           const specialRoll = Math.random();
 
           if (pitySpecial || specialRoll < mythicChance) {
-            const setIt = generateSetItem(null, mob.tier);
+            const setIt = generateSetItem(preferSet, mob.tier);
             drops.push({
               id: 'loot_' + (nextEntityId++),
               kind: 'equip',
@@ -5144,7 +6169,7 @@
             Sound.dropGold();
             shockwaves.push({ wx: mob.wx, wy: mob.wy, radius: 0.2, maxRadius: 2.7, color: '#fb7185', life: 0.65, maxLife: 0.65 });
             spawnBurstParticles(mob.wx, mob.wy, 22, '#fda4af', 24, 95);
-            pushLog(`✦ [TRUYỀN THẾ] Rơi bộ trang bị: ${setIt.name} (${SET_DEFS[setIt.setId].shortName})!`, 'mythic');
+            pushLog(`✦ [TRUYỀN THẾ] Rơi bộ trang bị: ${setIt.name} (${SET_DEFS[setIt.setId].shortName} · Bậc ${setIt.tier})!`, 'mythic');
           } else if (specialRoll < mythicChance + goldChance) {
             const tp = generateHoangKimWeapon(mob.tier);
             drops.push({
@@ -5159,7 +6184,7 @@
             Sound.dropGold();
             shockwaves.push({ wx: mob.wx, wy: mob.wy, radius: 0.2, maxRadius: 2.6, color: '#ffd43b', life: 0.65, maxLife: 0.65 });
             spawnBurstParticles(mob.wx, mob.wy, 22, '#fde047', 24, 95);
-            pushLog(`★ [TUYỆT PHẨM] Rơi thần binh: ${tp.name} (${tp.affixes.length} dòng)!`, 'hoangkim');
+            pushLog(`★ [TUYỆT PHẨM] Rơi thần binh: ${tp.name} (Bậc ${tp.tier})!`, 'hoangkim');
           } else if (Math.random() < mob.dropChance) {
             const eq = generateEquipment(mob.tier);
             const rm = RARITY_META[eq.rarity] || RARITY_META.white;
@@ -5174,22 +6199,21 @@
             });
             if (eq.rarity === 'purple') {
               Sound.dropBlue();
-              pushLog(`Rơi [Linh Phẩm]: ${eq.name} (${eq.affixes.length} dòng chiến thuật)!`, 'purple');
+              pushLog(`Rơi [Linh Phẩm]: ${eq.name} (Bậc ${eq.tier})!`, 'purple');
             } else if (eq.rarity === 'blue') {
               Sound.dropBlue();
-              pushLog(`Rơi [Tinh Phẩm]: ${eq.name} (${eq.affixes.length} dòng)!`, 'blue');
+              pushLog(`Rơi [Tinh Phẩm]: ${eq.name} (Bậc ${eq.tier})!`, 'blue');
             }
           }
         }
 
-        // Scatter generously around dead monster so ground loot stays clean & readable
         drops.forEach((d, idx) => {
           const ang = (idx / Math.max(1, drops.length)) * Math.PI * 2 + rand(-0.35, 0.35);
-          const rad = rand(0.55, 1.12);
+          const rad = rand(0.55, 1.15);
           d.wx = clamp(mob.wx + Math.cos(ang) * rad, 1.2, MAP_SIZE - 1.8);
           d.wy = clamp(mob.wy + Math.sin(ang) * rad, 1.2, MAP_SIZE - 1.8);
           d.age = 0;
-          d.ttl = d.isGold ? 180 : 50;
+          d.ttl = d.isGold ? 180 : 55;
           d.screenBox = null;
           groundLoots.push(d);
         });
@@ -5206,10 +6230,13 @@
           if (item.slot === 'ring') {
             if (!eq.ring || !eq.ring2) return false;
             const minRingRank = Math.min(RARITY_RANK[eq.ring.rarity] ?? 0, RARITY_RANK[eq.ring2.rarity] ?? 0);
-            return rank < minRingRank;
+            const minRingTier = Math.min(eq.ring.tier || 1, eq.ring2.tier || 1);
+            return rank < minRingRank && (item.tier || 1) <= minRingTier;
           }
           const cur = eq[item.slot];
           if (!cur) return false;
+          // Never auto-sell higher-tier upgrades from new training maps!
+          if ((item.tier || 1) > (cur.tier || 1) && rank >= 2) return false;
           return rank < (RARITY_RANK[cur.rarity] ?? 0);
         }
         if (mode === 'blue') return rank < 1;
@@ -5227,6 +6254,21 @@
           h.silver += loot.amount;
           Sound.coin();
           addFloatingText(h.wx, h.wy, `+${loot.amount} Bạc`, '#f5cd6a', 0.95);
+        } else if (loot.kind === 'tianshi') {
+          h.tianShi = (h.tianShi || 0) + (loot.amount || 1);
+          Sound.dropBlue();
+          addFloatingText(h.wx, h.wy, `+${loot.amount || 1} Thiên Thạch`, '#38bdf8', 1.0);
+          renderInventory();
+          renderForgeModal();
+        } else if (loot.kind === 'lingshi') {
+          if (!h.lingShi) h.lingShi = { fire: 0, iron: 0, wind: 0, pen: 0 };
+          h.lingShi[loot.gemId] = (h.lingShi[loot.gemId] || 0) + 1;
+          const gDef = LING_SHI_DEFS[loot.gemId] || { name: 'Linh Thạch', color: '#67e8f9' };
+          Sound.dropGold();
+          addFloatingText(h.wx, h.wy, `◈ +1 ${gDef.name}`, gDef.color, 1.08);
+          pushLog(`◈ Đã nhặt Linh Thạch [${gDef.name}] — tới Thợ Rèn để khảm lên trang bị!`, 'hoangkim');
+          renderInventory();
+          renderForgeModal();
         } else if (loot.kind === 'pot_hp') {
           h.hpPotions++;
           Sound.equip();
@@ -5245,7 +6287,6 @@
           addFloatingText(h.wx, h.wy, '+1 Kim Đan', '#fde047', 1.0);
         } else if (loot.kind === 'equip') {
           const rm = RARITY_META[loot.item.rarity] || RARITY_META.white;
-          // Auto-sell lower-quality gear immediately on pickup
           if (shouldAutoSellItem(loot.item)) {
             h.silver += loot.item.price;
             Sound.coin();
@@ -5253,7 +6294,7 @@
             pushLog(`Tự bán [${rm.name}] ${loot.item.name} → +${loot.item.price} Bạc.`, 'gold');
           } else {
             if (h.bag.length >= BAG_CAPACITY) {
-              pushLog(`Hành trang đã đầy (${BAG_CAPACITY}/${BAG_CAPACITY})! Hãy bán bớt đồ phẩm thấp.`, 'warn');
+              pushLog(`Hành trang đã đầy (${BAG_CAPACITY}/${BAG_CAPACITY})! Hãy bán hoặc phân giải bớt đồ.`, 'warn');
               return false;
             }
             h.bag.push(loot.item);
@@ -5542,7 +6583,7 @@
               if (mob.isBoss) {
                 shockwaves.push({ wx: mob.wx, wy: mob.wy, radius: 0.3, maxRadius: 3.4, color: '#ef4444', life: 0.75, maxLife: 0.75 });
                 spawnBurstParticles(mob.wx, mob.wy, 22, '#ffd43b', 22, 95);
-                pushLog('☠ [BOSS TÁI XUẤT] Thủ Lĩnh Hắc Phong đã hồi sinh tại trung tâm Hắc Phong Trại!', 'hoangkim');
+                pushLog(`☠ [BOSS TÁI XUẤT] ${mob.name} đã hồi sinh tại ${getCurrentMapDef().bossName}!`, 'hoangkim');
               } else {
                 spawnBurstParticles(mob.wx, mob.wy, 12, '#cbd5e1', 8, 45);
               }
@@ -5555,9 +6596,9 @@
           if (mob.cdTimer > 0) mob.cdTimer = Math.max(0, mob.cdTimer - dt);
           if ((mob.slowTimer || 0) > 0) mob.slowTimer = Math.max(0, mob.slowTimer - dt);
 
-          // Helper: apply monster melee/cleave hit to hero (shared by normal mobs & Boss cleave)
+          // Helper: apply monster melee/cleave hit to hero (balanced JX2 defense mitigation)
           const applyHitToHero = (isBossHeavy = false) => {
-            const heroMit = 100 / (100 + Math.max(0, stats.def * 1.15));
+            const heroMit = 140 / (140 + Math.max(0, stats.def * 1.15));
             const isBossCrit = isBossHeavy && Math.random() < 0.25;
             let rawHit = Math.max(
               3,
@@ -5819,8 +6860,10 @@
           if (freeHitMob || d < 0.40 || p.life <= 0) {
             const directMob = target || freeHitMob;
             if (p.kind === 'dragon') {
-              // Fire Dragon impact explosion + splash!
-              shockwaves.push({ wx: p.tx, wy: p.ty, radius: 0.2, maxRadius: 2.1, color: '#fde047', life: 0.36, maxLife: 0.36 });
+              // Fire Dragon impact explosion + splash! (Yếu Quyết W expands splash radius +20%)
+              const hasWPrecept = state.hero.secretBook && state.hero.secretBook.precept === 'w';
+              const wSplashR = hasWPrecept ? 2.58 : 2.15;
+              shockwaves.push({ wx: p.tx, wy: p.ty, radius: 0.2, maxRadius: hasWPrecept ? 2.55 : 2.1, color: '#fde047', life: 0.36, maxLife: 0.36 });
               spawnBurstParticles(p.tx, p.ty, 22, '#f97316', 22, 95);
               spawnBurstParticles(p.tx, p.ty, 24, '#fde047', 12, 85);
               for (const mob of monsters) {
@@ -5828,7 +6871,7 @@
                 const md = dist(p.tx, p.ty, mob.wx, mob.wy);
                 if (directMob && mob.id === directMob.id) {
                   applyDamageToMonster(mob, p.dmgMult, false);
-                } else if (md <= 2.15) {
+                } else if (md <= wSplashR) {
                   applyDamageToMonster(mob, p.dmgMult * 0.65, true);
                 }
               }
@@ -6082,23 +7125,30 @@
       }
 
       function renderVisibleTerrain() {
-        // Seamless Full-Viewport Terrain (Zero Grid Lines · Zero Black Edges · Soft Feathered Region Transitions)
-        if (groundTex.grass.ready && groundTex.grass.pattern) {
+        // Seamless Full-Viewport Terrain (Map-Aware: Mộc Khê / Xích Diệm Cốc / Tàng Kiếm Sơn Trang)
+        let activeBaseTex = groundTex.grass;
+        if (activeMapId === 'xich_diem' && groundTex.volcanic && groundTex.volcanic.ready && groundTex.volcanic.pattern) {
+          activeBaseTex = groundTex.volcanic;
+        } else if (activeMapId === 'tang_kiem' && groundTex.tangkiem && groundTex.tangkiem.ready && groundTex.tangkiem.pattern) {
+          activeBaseTex = groundTex.tangkiem;
+        }
+
+        if (activeBaseTex && activeBaseTex.ready && activeBaseTex.pattern) {
           const c0 = worldToCanvas(0, 0);
           const c1 = worldToCanvas(MAP_SIZE, 0);
           const c2 = worldToCanvas(MAP_SIZE, MAP_SIZE);
           const c3 = worldToCanvas(0, MAP_SIZE);
 
-          // 1. Edge-to-Edge Seamless Grass Base locked to world camera (guarantees zero black void even at map corners!)
+          // 1. Edge-to-Edge Seamless Map Ground Base locked to world camera
           const offX = viewW * 0.5 - camera.x + camera.shakeX;
           const offY = viewH * 0.5 - camera.y + camera.shakeY;
           ctx.save();
           ctx.translate(offX, offY);
-          ctx.fillStyle = groundTex.grass.pattern;
+          ctx.fillStyle = activeBaseTex.pattern;
           ctx.fillRect(-offX - 16, -offY - 16, viewW + 32, viewH + 32);
           ctx.restore();
 
-          // Soft natural woodland shade outside playable 60x60 border (never pitch black)
+          // Soft natural atmosphere shade outside playable 60x60 border
           ctx.save();
           ctx.beginPath();
           ctx.rect(0, 0, viewW, viewH);
@@ -6107,7 +7157,9 @@
           ctx.lineTo(c2.x, c2.y);
           ctx.lineTo(c1.x, c1.y);
           ctx.closePath();
-          ctx.fillStyle = 'rgba(20, 32, 18, 0.36)';
+          ctx.fillStyle = activeMapId === 'xich_diem'
+            ? 'rgba(38, 14, 10, 0.44)'
+            : (activeMapId === 'tang_kiem' ? 'rgba(20, 24, 34, 0.42)' : 'rgba(20, 32, 18, 0.36)');
           ctx.fill('evenodd');
           ctx.restore();
 
@@ -6505,20 +7557,28 @@
       function drawNpc(npc, time) {
         const p = worldToCanvas(npc.wx, npc.wy);
         const isApothecary = npc.kind === 'apothecary';
-        const sp = isApothecary ? npcSprites.apothecary : npcSprites.blacksmith;
-        const bob = Math.sin(time * 2.4 + (isApothecary ? 0 : 1.7)) * 1.1;
-        const breathe = Math.sin(time * 2.4 + (isApothecary ? 0 : 1.7)) * 0.013;
+        const isBlacksmith = npc.kind === 'blacksmith';
+        const isXaPhu = npc.kind === 'xaphu';
+        const isStoryElder = npc.kind === 'story_elder';
+        const sp = isApothecary ? npcSprites.apothecary : (isBlacksmith ? npcSprites.blacksmith : null);
+        const phaseOff = isApothecary ? 0 : (isBlacksmith ? 1.7 : (isXaPhu ? 3.1 : 4.5));
+        const bob = Math.sin(time * 2.4 + phaseOff) * 1.1;
+        const breathe = Math.sin(time * 2.4 + phaseOff) * 0.013;
         const pulse = 0.75 + Math.sin(time * 3.4) * 0.25;
-        const npcH = isApothecary ? 90 : 95;
+        const npcH = isApothecary ? 90 : (isBlacksmith ? 95 : 86);
 
         ctx.save();
         drawSoftShadow(p.x, p.y + 3, 24, 11, 0.52);
 
-        // Subtle interactive NPC jade-gold circle beneath feet
+        // Distinct interactive circle beneath feet per NPC role
         ctx.strokeStyle = isApothecary
           ? `rgba(52, 211, 153, ${0.42 + pulse * 0.35})`
-          : `rgba(251, 191, 36, ${0.42 + pulse * 0.35})`;
-        ctx.lineWidth = 1.7;
+          : (isXaPhu
+            ? `rgba(56, 189, 248, ${0.48 + pulse * 0.38})`
+            : (isStoryElder
+              ? `rgba(250, 204, 21, ${0.52 + pulse * 0.38})`
+              : `rgba(251, 191, 36, ${0.42 + pulse * 0.35})`));
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
         ctx.ellipse(p.x, p.y + 2, 22, 10.5, 0, 0, Math.PI * 2);
         ctx.stroke();
@@ -6549,8 +7609,107 @@
             ctx.fill();
             ctx.restore();
           }
+        } else if (isXaPhu) {
+          // Xa Phu Dịch Chuyển: Indigo-gold silk travel cloak, bamboo hat & travel lantern staff
+          ctx.save();
+          ctx.translate(p.x, p.y + bob * 0.7);
+          // Indigo travel cloak
+          const robeG = ctx.createLinearGradient(-14, -56, 14, 2);
+          robeG.addColorStop(0, '#1e3a8a');
+          robeG.addColorStop(1, '#0f172a');
+          ctx.fillStyle = robeG;
+          ctx.beginPath();
+          ctx.moveTo(-16, 2);
+          ctx.lineTo(-11, -44);
+          ctx.lineTo(11, -44);
+          ctx.lineTo(16, 2);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+          // Gold sash
+          ctx.fillStyle = '#eab308';
+          ctx.fillRect(-11, -26, 22, 5);
+          // Head
+          ctx.fillStyle = '#f3cba5';
+          ctx.beginPath();
+          ctx.arc(0, -52, 8.2, 0, Math.PI * 2);
+          ctx.fill();
+          // Classic Wuxia conical bamboo hat (Nón lá giang hồ)
+          ctx.fillStyle = '#b45309';
+          ctx.beginPath();
+          ctx.moveTo(-20, -54);
+          ctx.lineTo(0, -69);
+          ctx.lineTo(20, -54);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = '#fde68a';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+          // Travel signpost banner with cyan teleport lantern
+          ctx.strokeStyle = '#78350f';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(16, 2);
+          ctx.lineTo(18, -72);
+          ctx.stroke();
+          ctx.fillStyle = '#0284c7';
+          ctx.fillRect(18, -68, 16, 22);
+          ctx.strokeStyle = '#bae6fd';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(18, -68, 16, 22);
+          ctx.fillStyle = '#e0f2fe';
+          ctx.font = 'bold 9px "Segoe UI", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('DỊCH', 26, -54);
+          ctx.restore();
+        } else if (isStoryElder) {
+          // Lý Trưởng Lão (Sơn Hà Xã Tắc): Crimson-gold scholar robes, white beard & floating imperial scroll
+          ctx.save();
+          ctx.translate(p.x, p.y + bob * 0.7);
+          const elderG = ctx.createLinearGradient(-15, -58, 15, 2);
+          elderG.addColorStop(0, '#991b1b');
+          elderG.addColorStop(1, '#450a0a');
+          ctx.fillStyle = elderG;
+          ctx.beginPath();
+          ctx.moveTo(-17, 2);
+          ctx.lineTo(-12, -46);
+          ctx.lineTo(12, -46);
+          ctx.lineTo(17, 2);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          // Gold brocade center strip
+          ctx.fillStyle = '#f59e0b';
+          ctx.fillRect(-3, -44, 6, 44);
+          // Head & Topknot
+          ctx.fillStyle = '#f3cba5';
+          ctx.beginPath();
+          ctx.arc(0, -55, 8.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#e2e8f0';
+          ctx.beginPath();
+          ctx.arc(0, -64, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          // Long white martial sage beard
+          ctx.fillStyle = '#f8fafc';
+          ctx.beginPath();
+          ctx.moveTo(-5, -49);
+          ctx.lineTo(0, -34);
+          ctx.lineTo(5, -49);
+          ctx.closePath();
+          ctx.fill();
+          // Glowing Golden Scroll in hand
+          ctx.fillStyle = '#fde047';
+          ctx.fillRect(10, -40, 12, 16);
+          ctx.strokeStyle = '#b45309';
+          ctx.lineWidth = 1.2;
+          ctx.strokeRect(10, -40, 12, 16);
+          ctx.restore();
         } else if (isApothecary) {
-          // Instant fallback silhouette during ~15ms sprite decode
           ctx.fillStyle = '#0f4c45';
           ctx.beginPath();
           ctx.moveTo(p.x - 13, p.y + 1);
@@ -6578,6 +7737,25 @@
           ctx.fill();
         }
 
+        // Storyline Quest Marker (? when ready to claim, ! when chapter active) above Lý Trưởng Lão
+        if (isStoryElder) {
+          const st = ensureHeroStory();
+          if (!st.completed && st.chapter < STORY_CHAPTERS.length) {
+            const prog = getStoryChapterStatus(st.chapter);
+            const qMark = prog.done ? '?' : '!';
+            const qY = p.y - npcH - 42 + Math.sin(time * 5.2) * 3.5;
+            ctx.save();
+            ctx.font = 'bold 20px "Georgia", serif';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = prog.done ? '#4ade80' : '#fde047';
+            ctx.strokeStyle = 'rgba(0,0,0,0.85)';
+            ctx.lineWidth = 3;
+            ctx.strokeText(qMark, p.x, qY);
+            ctx.fillText(qMark, p.x, qY);
+            ctx.restore();
+          }
+        }
+
         // Crisp clickable NPC Nameplate raised cleanly above the 2D NPC sprite head
         const label = `[NPC] ${npc.name}`;
         ctx.font = 'bold 11.5px "Segoe UI", Tahoma, sans-serif';
@@ -6586,12 +7764,12 @@
         const by = p.y - npcH - 26 + bob * 0.4;
         ctx.fillStyle = 'rgba(12, 18, 22, 0.86)';
         ctx.fillRect(bx, by, tw + 14, 19);
-        ctx.strokeStyle = isApothecary ? '#34d399' : '#fbbf24';
+        ctx.strokeStyle = isApothecary ? '#34d399' : (isXaPhu ? '#38bdf8' : (isStoryElder ? '#facc15' : '#fbbf24'));
         ctx.lineWidth = 1.1;
         ctx.strokeRect(bx, by, tw + 14, 19);
 
         ctx.textAlign = 'center';
-        ctx.fillStyle = isApothecary ? '#6ee7b7' : '#fde047';
+        ctx.fillStyle = isApothecary ? '#6ee7b7' : (isXaPhu ? '#7dd3fc' : (isStoryElder ? '#fef08a' : '#fde047'));
         ctx.fillText(label, p.x, by + 13.5);
 
         ctx.font = '10px "Segoe UI", Tahoma, sans-serif';
@@ -6684,11 +7862,14 @@
       }
 
       const entitySprites = {
-        tree:     makeSpriteSlot(),
-        boar:     makeSpriteSlot(),
-        bandit:   makeSpriteSlot(),
-        assassin: makeSpriteSlot(),
-        boss:     bossPoses.idle
+        tree:         makeSpriteSlot(),
+        boar:         makeSpriteSlot(),
+        bandit:       makeSpriteSlot(),
+        assassin:     makeSpriteSlot(),
+        boss:         bossPoses.idle,
+        flameWolf:    makeSpriteSlot(),
+        moltenGuard:  makeSpriteSlot(),
+        flameEmperor: makeSpriteSlot()
       };
 
       const npcSprites = {
@@ -7144,6 +8325,22 @@
         maxDim: 512,
         removePureInteriorWhite: true
       });
+      // Map 2 (Xích Diệm Cốc) & Map 3 (Tàng Kiếm Sơn Trang) Monster & Boss Sprites
+      loadCleanSprite(entitySprites.flameWolf, '/src/assets/images/mob_flame_wolf_1798108551712.jpg', {
+        maxDim: 420,
+        keepFireGlow: true,
+        removePureInteriorWhite: true
+      });
+      loadCleanSprite(entitySprites.moltenGuard, '/src/assets/images/mob_molten_guardian_1798108552648.jpg', {
+        maxDim: 440,
+        keepFireGlow: true,
+        removePureInteriorWhite: true
+      });
+      loadCleanSprite(entitySprites.flameEmperor, '/src/assets/images/boss_flame_emperor_1798108552660.jpg', {
+        maxDim: 520,
+        keepFireGlow: true,
+        removePureInteriorWhite: true
+      });
 
       function drawHero(time) {
         const h = state.hero;
@@ -7172,28 +8369,44 @@
         // Grounded feathered oval drop shadow directly beneath hero's feet
         drawSoftShadow(p.x, p.y + 3, 24, 11.5, 0.56);
 
-        // Rotating golden aura ring beneath hero when wielding Tuyệt Phẩm or Truyền Thế weapon
-        const hasGoldWeapon = h.equipped.weapon && (h.equipped.weapon.rarity === 'gold' || h.equipped.weapon.rarity === 'mythic');
+        // Rotating golden aura ring beneath hero when wielding Tuyệt Phẩm/Truyền Thế OR JX2 Weapon Refine +7 / +10
+        const wRef = (h.equipped.weapon && h.equipped.weapon.refine) || 0;
+        const hasGoldWeapon = (h.equipped.weapon && (h.equipped.weapon.rarity === 'gold' || h.equipped.weapon.rarity === 'mythic')) || wRef >= 7;
         if (hasGoldWeapon) {
+          const isRef10 = wRef >= 10;
+          const isRef7 = wRef >= 7;
           ctx.save();
           ctx.translate(p.x, p.y + 2);
           ctx.scale(1, 0.5);
-          ctx.rotate(time * 1.9);
-          ctx.strokeStyle = 'rgba(255, 212, 59, 0.88)';
-          ctx.lineWidth = 2.6;
+          ctx.rotate(time * (isRef10 ? 2.7 : 1.9));
+          ctx.strokeStyle = isRef10 ? 'rgba(249, 115, 22, 0.96)' : 'rgba(255, 212, 59, 0.88)';
+          ctx.lineWidth = isRef10 ? 3.4 : (isRef7 ? 3.0 : 2.6);
           ctx.setLineDash([12, 7]);
           ctx.beginPath();
-          ctx.arc(0, 0, 28, 0, Math.PI * 2);
+          ctx.arc(0, 0, isRef10 ? 32 : 28, 0, Math.PI * 2);
           ctx.stroke();
           ctx.setLineDash([]);
-          for (let k = 0; k < 4; k++) {
-            const ang = (k * Math.PI) / 2;
-            ctx.fillStyle = '#fff3bf';
+          const nodeCount = isRef10 ? 6 : 4;
+          for (let k = 0; k < nodeCount; k++) {
+            const ang = (k * Math.PI * 2) / nodeCount;
+            ctx.fillStyle = isRef10 ? '#fde047' : '#fff3bf';
             ctx.beginPath();
-            ctx.arc(Math.cos(ang) * 28, Math.sin(ang) * 28, 3.2, 0, Math.PI * 2);
+            ctx.arc(Math.cos(ang) * (isRef10 ? 32 : 28), Math.sin(ang) * (isRef10 ? 32 : 28), isRef10 ? 3.8 : 3.2, 0, Math.PI * 2);
             ctx.fill();
           }
           ctx.restore();
+          if (isRef7) {
+            ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
+            const rGlow = ctx.createRadialGradient(p.x, p.y - 36, 4, p.x, p.y - 36, isRef10 ? 44 : 34);
+            rGlow.addColorStop(0, isRef10 ? 'rgba(251, 146, 60, 0.34)' : 'rgba(253, 224, 71, 0.24)');
+            rGlow.addColorStop(1, 'rgba(234, 88, 12, 0)');
+            ctx.fillStyle = rGlow;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y - 36, isRef10 ? 44 : 34, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
         }
 
         // Subtle Fire Element Aura Ring at feet when Auto-Train is ON or casting
@@ -7478,19 +8691,30 @@
         const atkProg = mob.attackAnim > 0 ? clamp(1 - mob.attackAnim / atkDur, 0, 1) : 0;
         const atkActive = mob.attackAnim > 0;
 
-        // Boss pose switching: slam (0.32s) -> run -> idle (silent fallback to boss.png)
+        // Sprite lookup by spriteKey across Maps 1-3 (with graceful fallback to Map 1 sprites)
         let sp;
-        if (isBoss) {
+        const skey = mob.spriteKey || mob.kind;
+        if (skey === 'flameEmperor') {
+          sp = entitySprites.flameEmperor.ready ? entitySprites.flameEmperor : bossPoses.idle;
+        } else if (isBoss) {
           if (atkActive && bossPoses.slam.ready) sp = bossPoses.slam;
           else if (isMoving && bossPoses.run.ready) sp = bossPoses.run;
           else sp = bossPoses.idle;
+        } else if (skey === 'flameWolf') {
+          sp = entitySprites.flameWolf.ready ? entitySprites.flameWolf : entitySprites.boar;
+        } else if (skey === 'moltenGuard') {
+          sp = entitySprites.moltenGuard.ready ? entitySprites.moltenGuard : entitySprites.bandit;
+        } else if (skey === 'assassin') {
+          sp = entitySprites.assassin;
+        } else if (skey === 'boar') {
+          sp = entitySprites.boar;
         } else {
-          sp = isAssassin ? entitySprites.assassin : (isBoar ? entitySprites.boar : entitySprites.bandit);
+          sp = entitySprites.bandit;
         }
 
         // Exact 1.4x Boss scale relative to Hero (90px * 1.4 = 126px)
-        const targetH = isBoss ? 126 : (isAssassin ? 82 : (isBoar ? 68 : 76));
-        const shRx = isBoss ? 36 : (isBoar ? 27 : (isAssassin ? 22 : 20));
+        const targetH = isBoss ? 128 : (skey === 'moltenGuard' ? 88 : (skey === 'flameWolf' ? 74 : (isAssassin ? 82 : (isBoar ? 68 : 76))));
+        const shRx = isBoss ? 36 : (skey === 'moltenGuard' ? 25 : (isBoar || skey === 'flameWolf' ? 27 : (isAssassin ? 22 : 20)));
         const shRy = shRx * 0.46;
 
         ctx.save();
@@ -7595,7 +8819,7 @@
           ctx.rotate(tilt);
           ctx.scale(sx, sy);
 
-          // 0.15s Crimson Red Hit Flash on impact!
+          // 0.15s Crimson Red Hit Flash or Status/Map Tint
           if (flash) {
             ctx.filter = 'sepia(1) saturate(6.5) hue-rotate(-52deg) brightness(1.38)';
           } else if (isTelegraphing) {
@@ -7604,6 +8828,10 @@
             ctx.filter = 'hue-rotate(155deg) saturate(1.15) brightness(1.05)';
           } else if (mob.burnTimer > 0) {
             ctx.filter = 'sepia(0.35) saturate(1.8) brightness(1.08)';
+          } else if (mob.tint === 'gold') {
+            ctx.filter = 'sepia(0.42) saturate(1.65) hue-rotate(8deg) brightness(1.10)';
+          } else if (mob.tint === 'crimson') {
+            ctx.filter = 'sepia(0.30) saturate(1.55) hue-rotate(-18deg) brightness(1.04)';
           }
 
           ctx.drawImage(
@@ -8464,8 +9692,8 @@
       function renderScene(time) {
         ctx.clearRect(0, 0, viewW, viewH);
 
-        // Warm deep meadow base (never pitch black even before pattern loads)
-        ctx.fillStyle = '#2d4426';
+        // Map-themed ground fallback base (never pitch black even before pattern loads)
+        ctx.fillStyle = getCurrentMapDef().baseBg || '#2d4426';
         ctx.fillRect(0, 0, viewW, viewH);
 
         // Seamless Edge-to-Edge Isometric Terrain (Zero Grid Lines · Zero Black Edges)
@@ -9307,6 +10535,21 @@
           `;
         }
 
+        // JX2 +7 / +10 Refine Hidden Attribute Unlocks & Socketed Linh Thạch
+        let refineBonusHtml = '';
+        const refLv = item.refine || 0;
+        if (refLv >= 7) {
+          refineBonusHtml += `<div class="refine-bonus-tt">★ Kích hoạt Cường Hóa +7: +4% Võ Lực · +70 Huyết Khí</div>`;
+        }
+        if (refLv >= 10) {
+          refineBonusHtml += `<div class="refine-bonus-tt" style="color:#fb923c;">✦ Kích hoạt Cường Hóa +10: +8% Bạo Thương · +4% Xuyên Giáp</div>`;
+        }
+        let socketHtml = '';
+        if (item.socketGem && LING_SHI_DEFS[item.socketGem]) {
+          const g = LING_SHI_DEFS[item.socketGem];
+          socketHtml = `<div class="socket-tag-tt">◆ Khảm Linh Thạch: <strong style="color:${g.color};">${g.name}</strong> (${g.desc})</div>`;
+        }
+
         const cardCls = `tt-card ${isEquippedCard ? 'equipped-card' : 'bag-card'} rarity-${item.rarity || 'white'}`;
 
         return `
@@ -9322,6 +10565,8 @@
               ${baseDeltaHtml}
             </div>
             ${magicHtml}
+            ${refineBonusHtml}
+            ${socketHtml}
             ${lostHtml}
             ${setHtml}
             <div class="tt-price"><span>Giá bán: ${item.price} Bạc</span></div>
@@ -9624,6 +10869,19 @@
         const bagGrid = document.getElementById('inv-grid');
         document.getElementById('bag-count').textContent = String(h.bag.length);
 
+        const elT = document.getElementById('inv-tianshi');
+        const elL = document.getElementById('inv-lingshi');
+        const elF = document.getElementById('inv-fragments');
+        if (elT) elT.textContent = String(h.tianShi || 0);
+        if (elL) {
+          const totalGems = Object.values(h.lingShi || {}).reduce((acc, v) => acc + (Number(v) || 0), 0);
+          elL.textContent = String(totalGems);
+        }
+        if (elF) {
+          const st = ensureHeroStory();
+          elF.textContent = `${st.fragments || 0}/3`;
+        }
+
         if (state.selectedBagIndex !== null && !h.bag[state.selectedBagIndex]) {
           state.selectedBagIndex = null;
         }
@@ -9824,6 +11082,50 @@
         const pts = h.skillPoints || 0;
         document.getElementById('skill-points-left').textContent = `${pts} điểm`;
 
+        // Render JX2 Mật Tịch & Yếu Quyết panel
+        const manualEl = document.getElementById('manual-panel');
+        if (manualEl) {
+          if (!h.secretBook) h.secretBook = { level: 1, exp: 0, precept: 'q' };
+          const sb = h.secretBook;
+          const mLv = clamp(sb.level || 1, 1, 10);
+          const mNext = getManualExpNext(mLv);
+          const mPct = mLv >= 10 ? 100 : clamp(((sb.exp || 0) / mNext) * 100, 0, 100);
+          const curP = sb.precept || 'q';
+          manualEl.innerHTML = `
+            <div class="manual-head">
+              <span class="manual-title">❖ Mật Tịch: Phần Thiên Chân Kinh · Thành ${mLv}/10</span>
+              <span class="tabular" style="font-size:11px; color:#93c5fd;">${mLv >= 10 ? 'Viên Mãn' : `${sb.exp || 0}/${mNext} Tu Luyện`}</span>
+            </div>
+            <div class="story-bar-track" style="height:6px; margin:4px 0 6px;">
+              <div class="story-bar-fill" style="width:${mPct.toFixed(1)}%;"></div>
+            </div>
+            <div style="font-size:11px; color:#e6d7bd;">
+              Nội công thụ động: <strong style="color:#f5cd6a;">+${mLv * 6} Võ Lực · +${mLv * 8} Diễm Sát · +${mLv * 35} Huyết Khí · +${mLv}% Bạo Kích</strong> (tự tăng khi đánh quái).
+            </div>
+            <div style="font-size:10.5px; color:#fbbf24; margin-top:6px; font-weight:700;">Yếu Quyết Đang Dán (chọn 1 trong 3):</div>
+            <div class="manual-precept-row">
+              ${Object.values(SECRET_MANUAL_PRECEPTS).map(pr => `
+                <button type="button" class="precept-btn ${curP === pr.id ? 'active' : ''}" data-precept="${pr.id}">
+                  <strong>${pr.name}</strong>
+                  <span>${pr.desc}</span>
+                </button>
+              `).join('')}
+            </div>
+          `;
+          manualEl.querySelectorAll('[data-precept]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const pk = btn.getAttribute('data-precept');
+              if (!SECRET_MANUAL_PRECEPTS[pk]) return;
+              h.secretBook.precept = pk;
+              Sound.equip();
+              pushLog(`❖ Đã dán Yếu Quyết [${SECRET_MANUAL_PRECEPTS[pk].name}] vào Mật Tịch!`, 'gold');
+              renderSkills();
+              renderAttributes();
+              saveGame();
+            });
+          });
+        }
+
         const sections = [
           { title: 'Chiêu Spam (Đánh liên tục)', sub: '0s hồi chiêu', keys: ['q'] },
           { title: 'Tuyệt Học Có Hồi Chiêu', sub: 'Sát thương mạnh · AoE', keys: ['w', 'e', 'r'] },
@@ -9905,6 +11207,8 @@
         const stats = getDerivedStats();
 
         document.getElementById('hud-level').textContent = `Cấp ${h.level}`;
+        const titleEl = document.getElementById('hud-hero-title');
+        if (titleEl) titleEl.textContent = `· ${getHeroTitle()}`;
         document.getElementById('hp-fill').style.width = `${clamp(h.hp / stats.maxHp * 100, 0, 100)}%`;
         document.getElementById('hp-text').textContent = `${Math.ceil(h.hp)} / ${stats.maxHp}`;
         document.getElementById('mp-fill').style.width = `${clamp(h.mp / stats.maxMp * 100, 0, 100)}%`;
@@ -10401,12 +11705,129 @@
         saveGame();
       });
 
-      // NPC SHOP (CHỦ TIỆM THUỐC) & BLACKSMITH FORGE (THỢ RÈN) MODALS
+      // NPC SHOP, BLACKSMITH FORGE (+12 THIÊN THẠCH & KHẢM LINH THẠCH), WORLD MAP (XA PHU) & STORYLINE MODALS
+      let activeForgeTab = 'refine';
+      let selectedSocketGemId = 'fire';
+
       function closeNpcWindows() {
-        const shopEl = document.getElementById('win-shop');
-        const forgeEl = document.getElementById('win-forge');
-        if (shopEl) shopEl.classList.remove('open');
-        if (forgeEl) forgeEl.classList.remove('open');
+        ['win-shop', 'win-forge', 'win-worldmap', 'win-story'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.remove('open');
+        });
+      }
+
+      function renderWorldMapModal() {
+        const locEl = document.getElementById('worldmap-cur-loc');
+        const gridEl = document.getElementById('worldmap-cards');
+        if (!gridEl) return;
+        const curDef = getCurrentMapDef();
+        if (locEl) locEl.textContent = `${curDef.name} (${curDef.recLevel})`;
+
+        gridEl.innerHTML = '';
+        for (const mapId of ['moc_khe', 'xich_diem', 'tang_kiem']) {
+          const m = WORLD_MAPS[mapId];
+          const isCur = activeMapId === mapId;
+          const travelCost = m.travelCost || 0;
+          const card = document.createElement('div');
+          card.className = 'map-card' + (isCur ? ' current-map' : '');
+          card.innerHTML = `
+            <img class="map-card-thumb" src="${m.thumb}" alt="${m.name}" />
+            <div class="map-card-title">${m.name}</div>
+            <div class="map-card-meta">
+              <strong style="color:#fde047;">${m.recLevel}</strong> · ${m.safeName}<br/>
+              ${m.desc}
+            </div>
+            <div class="map-card-drops">✦ Rơi: ${m.dropsText}</div>
+            <button type="button" class="map-card-btn" ${isCur ? 'disabled' : ''}>
+              ${isCur ? '✓ Đang ở bản đồ này' : `Xa Phu Dịch Chuyển (${travelCost > 0 ? travelCost + ' Bạc' : 'Miễn phí'})`}
+            </button>
+          `;
+          const btn = card.querySelector('button');
+          if (!isCur) {
+            btn.addEventListener('click', () => {
+              if (travelCost > 0 && state.hero.silver < travelCost) {
+                pushLog(`Cần ${travelCost} Bạc lộ phí Xa Phu tới ${m.name}!`, 'warn');
+                return;
+              }
+              if (travelCost > 0) state.hero.silver -= travelCost;
+              closeNpcWindows();
+              switchMap(mapId, { keepPos: false, silent: false });
+            });
+          }
+          gridEl.appendChild(card);
+        }
+      }
+
+      function openWorldMapModal() {
+        Sound.equip();
+        closeNpcWindows();
+        renderWorldMapModal();
+        const el = document.getElementById('win-worldmap');
+        if (el) el.classList.add('open');
+      }
+
+      function renderStoryModal() {
+        const sumEl = document.getElementById('story-summary-bar');
+        const listEl = document.getElementById('story-chapter-list');
+        if (!listEl) return;
+        const st = ensureHeroStory();
+        const curChapter = st.completed ? STORY_CHAPTERS.length : Math.min(st.chapter || 0, STORY_CHAPTERS.length);
+        if (sumEl) {
+          sumEl.innerHTML = `
+            <span>Danh hiệu: <strong style="color:#fde047;">${getHeroTitle()}</strong></span>
+            <span>Mảnh Sơn Hà Xã Tắc: <strong style="color:#38bdf8;">${st.fragments || 0} / 3</strong></span>
+            <span>Tiến độ: <strong style="color:#86efac;">${curChapter} / ${STORY_CHAPTERS.length} Hồi</strong></span>
+          `;
+        }
+
+        listEl.innerHTML = '';
+        STORY_CHAPTERS.forEach((ch, idx) => {
+          const isDone = st.completed || idx < curChapter;
+          const isCur = !st.completed && idx === curChapter;
+          const prog = isCur ? getStoryChapterStatus(idx) : { done: isDone, pct: isDone ? 100 : 0, text: `${ch.nameA} ${isDone ? ch.goalA : 0}/${ch.goalA}${ch.kindB ? ` · ${ch.nameB} ${isDone ? ch.goalB : 0}/${ch.goalB}` : ''}${ch.needRefine3 ? ` · Cường hóa +3` : ''}${ch.needScrolls ? ` · Mật Thư ${isDone ? ch.needScrolls : 0}/${ch.needScrolls}` : ''}` };
+          const mapDef = WORLD_MAPS[ch.mapId] || WORLD_MAPS.moc_khe;
+
+          const card = document.createElement('div');
+          card.className = 'story-chapter-card' + (isCur ? ' active' : (isDone ? ' done' : ''));
+          const statusTxt = isDone
+            ? '✓ Đã hoàn thành'
+            : (isCur ? (prog.done ? '★ Sẵn sàng nhận thưởng' : `Đang làm (${Math.round(prog.pct)}%)`) : 'Chưa mở');
+
+          card.innerHTML = `
+            <div class="story-ch-head">
+              <span class="story-ch-title">${ch.title}</span>
+              <span class="story-ch-status" style="${isDone ? 'color:#4ade80;' : (isCur && prog.done ? 'color:#fde047;' : '')}">${statusTxt}</span>
+            </div>
+            <div class="story-ch-lore">“${ch.lore}”</div>
+            <div class="story-ch-req">Mục tiêu (${mapDef.shortName}): <strong>${prog.text}</strong></div>
+            <div class="story-ch-rew">Thưởng: ${ch.rewardText}</div>
+            ${isCur ? `
+              <div class="story-ch-actions">
+                ${prog.done
+                  ? `<button type="button" class="mini-btn" data-act="claim" style="border-color:#4ade80; color:#86efac;">★ Nhận Thưởng Hồi ${idx + 1}</button>`
+                  : `<button type="button" class="mini-btn" data-act="go">▸ Tự Dẫn Đường Nhiệm Vụ</button>`}
+              </div>
+            ` : ''}
+          `;
+          const claimBtn = card.querySelector('[data-act="claim"]');
+          if (claimBtn) claimBtn.addEventListener('click', () => claimStoryChapter());
+          const goBtn = card.querySelector('[data-act="go"]');
+          if (goBtn) {
+            goBtn.addEventListener('click', () => {
+              closeNpcWindows();
+              navigateToStoryObjective();
+            });
+          }
+          listEl.appendChild(card);
+        });
+      }
+
+      function openStoryModal() {
+        Sound.equip();
+        closeNpcWindows();
+        renderStoryModal();
+        const el = document.getElementById('win-story');
+        if (el) el.classList.add('open');
       }
 
       function openNpcWindow(kind) {
@@ -10418,6 +11839,10 @@
         } else if (kind === 'blacksmith') {
           renderForgeModal();
           document.getElementById('win-forge').classList.add('open');
+        } else if (kind === 'xaphu') {
+          openWorldMapModal();
+        } else if (kind === 'story_elder') {
+          openStoryModal();
         }
       }
 
@@ -10472,8 +11897,28 @@
         }
       }
 
+      function buyTianShi(qty) {
+        const cost = qty * 45;
+        if (state.hero.silver < cost) {
+          pushLog(`Cần ${cost} Bạc để mua ${qty} Thiên Thạch!`, 'warn');
+          return;
+        }
+        state.hero.silver -= cost;
+        state.hero.tianShi = (state.hero.tianShi || 0) + qty;
+        Sound.coin();
+        pushLog(`Đã mua +${qty} Thiên Thạch (${cost} Bạc).`, 'blue');
+        renderInventory();
+        renderForgeModal();
+        updateHUD();
+        saveGame();
+      }
+
       function craftFromBlacksmith(recipe) {
         const h = state.hero;
+        if (recipe.id === 'buy_ts_5') {
+          buyTianShi(5);
+          return;
+        }
         if (h.bag.length >= BAG_CAPACITY) {
           pushLog(`Hành trang đã đầy (${BAG_CAPACITY}/${BAG_CAPACITY}), không thể nhận trang bị đúc!`, 'warn');
           return;
@@ -10484,11 +11929,14 @@
         }
         h.silver -= recipe.cost;
         let eq;
-        if (recipe.id === 'gold_wep') {
-          eq = generateHoangKimWeapon(3);
+        if (recipe.id === 'tk_set') {
+          eq = generateSetItem('tang_kiem', Math.max(4, Math.min(7, Math.ceil(h.level / 3) + 2)));
+          Sound.dropGold();
+        } else if (recipe.id === 'gold_wep') {
+          eq = generateHoangKimWeapon(Math.max(3, Math.ceil(h.level / 4) + 1));
           Sound.dropGold();
         } else if (recipe.id === 'purple_eq') {
-          eq = generateEquipment(3, 'purple');
+          eq = generateEquipment(Math.max(3, Math.ceil(h.level / 4) + 1), 'purple');
           Sound.dropBlue();
         } else {
           eq = generateEquipment(2, Math.random() < 0.42 ? 'purple' : 'blue');
@@ -10503,20 +11951,53 @@
         saveGame();
       }
 
+      // JX2 Thiên Thạch Refining (+1 -> +12) with Blessing Pity (No Gear Break/Downgrade!)
       function refineEquippedSlot(slotKey) {
-        const item = state.hero.equipped[slotKey];
+        const h = state.hero;
+        const item = h.equipped[slotKey];
         if (!item) return;
-        const cost = 60;
-        if (state.hero.silver < cost) {
-          pushLog(`Cần ${cost} Bạc để Cường Hóa trang bị!`, 'warn');
+        const curLv = item.refine || 0;
+        if (curLv >= MAX_REFINE_LV) {
+          pushLog(`[${item.name}] đã đạt cường hóa tối đa +${MAX_REFINE_LV}!`, 'gold');
           return;
         }
-        state.hero.silver -= cost;
-        item.refine = (item.refine || 0) + 1;
-        item.baseValue += item.baseStat.endsWith('Pct') ? 2 : 6;
-        Sound.dropBlue();
-        const rm = RARITY_META[item.rarity] || RARITY_META.blue;
-        pushLog(`⚒ Cường Hóa thành công [${item.name} +${item.refine}] (${item.baseLabel} → +${item.baseValue})!`, rm.logCls || 'blue');
+        const cfg = getRefineStepConfig(curLv);
+        if (h.silver < cfg.silver) {
+          pushLog(`Cần ${cfg.silver} Bạc để cường hóa lên +${cfg.nextLv}!`, 'warn');
+          return;
+        }
+        if ((h.tianShi || 0) < cfg.tianShi) {
+          pushLog(`Cần ${cfg.tianShi} Thiên Thạch (hiện có ${h.tianShi || 0}). Hãy phân giải đồ hoặc mua tại Thợ Rèn!`, 'warn');
+          return;
+        }
+        h.silver -= cfg.silver;
+        h.tianShi -= cfg.tianShi;
+
+        const pity = item.blessPct || 0;
+        const finalRate = clamp(cfg.baseRate + pity, 10, 100);
+        const roll = Math.random() * 100;
+
+        if (roll < finalRate) {
+          item.refine = cfg.nextLv;
+          item.blessPct = 0;
+          const inc = item.baseStat.endsWith('Pct') ? 2 : (cfg.nextLv >= 7 ? 9 : 6);
+          item.baseValue += inc;
+          Sound.dropGold();
+          const rm = RARITY_META[item.rarity] || RARITY_META.blue;
+          let bonusMsg = '';
+          if (item.refine === 7) bonusMsg = ' ✦ KÍCH HOẠT HÀO QUANG +7 (+4% Công · +70 HP)!';
+          if (item.refine === 10) bonusMsg = ' ★ KÍCH HOẠT THẦN QUANG +10 (+8% Bạo Thương · +4% Xuyên Giáp)!';
+          pushLog(`⚒ Cường Hóa THÀNH CÔNG [${item.name} +${item.refine}] (${item.baseLabel} → +${item.baseValue})!${bonusMsg}`, item.refine >= 7 ? 'hoangkim' : (rm.logCls || 'blue'));
+          if (item.refine >= 3) {
+            const st = ensureHeroStory();
+            st.refined3 = true;
+            renderStoryTracker();
+          }
+        } else {
+          item.blessPct = Math.min(85, pity + 12);
+          Sound.equip();
+          pushLog(`⚒ Cường hóa [${item.name}] lên +${cfg.nextLv} chưa thành công (không mất đồ · Chúc Phúc tăng thành +${item.blessPct}%).`, 'warn');
+        }
         renderPaperdoll();
         renderInventory();
         renderAttributes();
@@ -10525,18 +12006,108 @@
         saveGame();
       }
 
+      function socketGemToSlot(slotKey, gemId) {
+        const h = state.hero;
+        const item = h.equipped[slotKey];
+        const gem = LING_SHI_DEFS[gemId];
+        if (!item || !gem) return;
+        if (!h.lingShi) h.lingShi = { fire: 0, iron: 0, wind: 0, pen: 0 };
+        if ((h.lingShi[gemId] || 0) <= 0) {
+          pushLog(`Bạn không còn [${gem.name}] trong túi! Hãy săn Boss để thu thập thêm.`, 'warn');
+          return;
+        }
+        if (item.socketGem && LING_SHI_DEFS[item.socketGem]) {
+          h.lingShi[item.socketGem] = (h.lingShi[item.socketGem] || 0) + 1;
+        }
+        h.lingShi[gemId]--;
+        item.socketGem = gemId;
+        Sound.dropBlue();
+        pushLog(`◆ Đã khảm [${gem.name}] (${gem.desc}) vào [${item.name}]!`, 'blue');
+        renderPaperdoll();
+        renderInventory();
+        renderAttributes();
+        renderForgeModal();
+        updateHUD();
+        saveGame();
+      }
+
+      function unsocketGemFromSlot(slotKey) {
+        const h = state.hero;
+        const item = h.equipped[slotKey];
+        if (!item || !item.socketGem || !LING_SHI_DEFS[item.socketGem]) return;
+        if (!h.lingShi) h.lingShi = { fire: 0, iron: 0, wind: 0, pen: 0 };
+        const oldGem = LING_SHI_DEFS[item.socketGem];
+        h.lingShi[item.socketGem] = (h.lingShi[item.socketGem] || 0) + 1;
+        delete item.socketGem;
+        Sound.equip();
+        pushLog(`Đã tháo [${oldGem.name}] khỏi [${item.name}] về túi.`, 'gold');
+        renderPaperdoll();
+        renderInventory();
+        renderAttributes();
+        renderForgeModal();
+        updateHUD();
+        saveGame();
+      }
+
+      function salvageLowItems() {
+        const h = state.hero;
+        const kept = [];
+        let salvagedCount = 0;
+        let gainedTs = 0;
+        for (const it of h.bag) {
+          if (it.locked || it.rarity === 'mythic' || it.setId) {
+            kept.push(it);
+            continue;
+          }
+          salvagedCount++;
+          gainedTs += it.rarity === 'gold' ? 3 : (it.rarity === 'purple' ? 2 : 1);
+        }
+        if (salvagedCount === 0) {
+          pushLog('Không có trang bị thường/tinh/linh/tuyệt phẩm mở khóa nào trong hành trang để phân giải.', 'warn');
+          return;
+        }
+        h.bag = kept;
+        h.tianShi = (h.tianShi || 0) + gainedTs;
+        state.selectedBagIndex = null;
+        Sound.coin();
+        pushLog(`⚒ Đã phân giải ${salvagedCount} món trang bị → nhận +${gainedTs} Thiên Thạch!`, 'blue');
+        renderInventory();
+        renderForgeModal();
+        updateHUD();
+        saveGame();
+      }
+
+      function setForgeTab(tab) {
+        activeForgeTab = tab;
+        const panes = { refine: 'forge-pane-refine', socket: 'forge-pane-socket', craft: 'forge-pane-craft' };
+        const tabs = { refine: 'tab-forge-refine', socket: 'tab-forge-socket', craft: 'tab-forge-craft' };
+        for (const k of Object.keys(panes)) {
+          const pEl = document.getElementById(panes[k]);
+          const tEl = document.getElementById(tabs[k]);
+          if (pEl) pEl.style.display = (k === tab) ? 'block' : 'none';
+          if (tEl) tEl.classList.toggle('active', k === tab);
+        }
+        renderForgeModal();
+      }
+
       function renderForgeModal() {
         const silverEl = document.getElementById('forge-silver');
+        const tsEl = document.getElementById('forge-tianshi');
         const craftEl = document.getElementById('forge-craft-list');
         const refineEl = document.getElementById('forge-refine-list');
+        const gemBarEl = document.getElementById('forge-gem-bar');
+        const socketEl = document.getElementById('forge-socket-list');
         if (!silverEl || !craftEl || !refineEl) return;
         const h = state.hero;
         silverEl.textContent = `${h.silver} Bạc`;
+        if (tsEl) tsEl.textContent = String(h.tianShi || 0);
 
         const recipes = [
+          { id: 'buy_ts_5', name: 'Mua 5 Thiên Thạch Cường Hóa', desc: 'Nguyên liệu cường hóa trang bị +1 đến +12 (không vỡ đồ)', cost: 225, color: '#38bdf8' },
           { id: 'blue_eq', name: 'Đúc Trang Bị Tinh / Linh Phẩm', desc: 'Ngẫu nhiên 1 món Tinh Phẩm hoặc Linh Phẩm cấp trung', cost: 120, color: '#60a5fa' },
           { id: 'purple_eq', name: 'Đúc Bảo Giáp Linh Phẩm', desc: 'Chắc chắn ra 1 món Linh Phẩm (3–4 dòng chiến thuật)', cost: 280, color: '#c084fc' },
-          { id: 'gold_wep', name: 'Đúc Thần Binh Tuyệt Phẩm', desc: 'Rèn vũ khí Tuyệt Phẩm rực sáng 4 dòng sát thương lớn', cost: 650, color: '#ffd43b' }
+          { id: 'gold_wep', name: 'Đúc Thần Binh Tuyệt Phẩm', desc: 'Rèn vũ khí Tuyệt Phẩm rực sáng 4 dòng sát thương lớn', cost: 650, color: '#ffd43b' },
+          { id: 'tk_set', name: 'Đúc Bộ Tàng Kiếm Kim Giáp', desc: 'Đúc 1 món Truyền Thế thuộc Bộ Tàng Kiếm (2/4/6 món)', cost: 1100, color: '#fb7185' }
         ];
         craftEl.innerHTML = '';
         for (const r of recipes) {
@@ -10548,41 +12119,136 @@
               <div class="npc-row-desc">${r.desc}</div>
             </div>
             <div class="npc-row-actions">
-              <button class="mini-btn" type="button">Đúc (${r.cost}B)</button>
+              <button class="mini-btn" type="button">${r.id === 'buy_ts_5' ? 'Mua' : 'Đúc'} (${r.cost}B)</button>
             </div>
           `;
           row.querySelector('button').addEventListener('click', () => craftFromBlacksmith(r));
           craftEl.appendChild(row);
         }
 
-        refineEl.innerHTML = '';
         const eqKeys = Object.keys(h.equipped).filter(k => h.equipped[k]);
+
+        // TAB 1: Cường Hóa (+1 -> +12)
+        refineEl.innerHTML = '';
         if (!eqKeys.length) {
           refineEl.innerHTML = '<div class="npc-row-desc" style="padding:6px;">Nhân vật chưa mặc trang bị nào để cường hóa.</div>';
-          return;
+        } else {
+          for (const slotKey of eqKeys) {
+            const it = h.equipped[slotKey];
+            const rm = RARITY_META[it.rarity] || RARITY_META.white;
+            const curLv = it.refine || 0;
+            const refTag = curLv > 0 ? ` +${curLv}` : '';
+            const cfg = getRefineStepConfig(curLv);
+            const rate = clamp(cfg.baseRate + (it.blessPct || 0), 10, 100);
+            const blessTxt = (it.blessPct || 0) > 0 ? ` · Chúc phúc +${it.blessPct}%` : '';
+            const row = document.createElement('div');
+            row.className = 'npc-row';
+            row.innerHTML = `
+              <div class="npc-row-info">
+                <div class="npc-row-title" style="color:${rm.color};">${it.name}${refTag}</div>
+                <div class="npc-row-desc">
+                  ${it.slotLabel} · ${it.baseLabel} +${it.baseValue}
+                  ${curLv < MAX_REFINE_LV ? `<br/><span style="color:#93c5fd;">Tỉ lệ: ${rate}%${blessTxt}</span>` : ' · <span style="color:#fde047;">★ Tối đa</span>'}
+                </div>
+              </div>
+              <div class="npc-row-actions">
+                <button class="mini-btn" type="button" ${curLv >= MAX_REFINE_LV ? 'disabled' : ''}>
+                  ${curLv >= MAX_REFINE_LV ? 'MAX' : `+${cfg.nextLv} (${cfg.tianShi}Đ · ${cfg.silver}B)`}
+                </button>
+              </div>
+            `;
+            row.querySelector('button').addEventListener('click', () => refineEquippedSlot(slotKey));
+            refineEl.appendChild(row);
+          }
         }
-        for (const slotKey of eqKeys) {
-          const it = h.equipped[slotKey];
-          const rm = RARITY_META[it.rarity] || RARITY_META.white;
-          const refTag = it.refine ? ` +${it.refine}` : '';
-          const row = document.createElement('div');
-          row.className = 'npc-row';
-          row.innerHTML = `
-            <div class="npc-row-info">
-              <div class="npc-row-title" style="color:${rm.color};">${it.name}${refTag}</div>
-              <div class="npc-row-desc">${it.slotLabel} · ${it.baseLabel} +${it.baseValue}</div>
-            </div>
-            <div class="npc-row-actions">
-              <button class="mini-btn" type="button">+1 (60B)</button>
-            </div>
-          `;
-          row.querySelector('button').addEventListener('click', () => refineEquippedSlot(slotKey));
-          refineEl.appendChild(row);
+
+        // TAB 2: Khảm Linh Thạch
+        if (gemBarEl && socketEl) {
+          if (!h.lingShi) h.lingShi = { fire: 0, iron: 0, wind: 0, pen: 0 };
+          gemBarEl.innerHTML = '';
+          for (const g of Object.values(LING_SHI_DEFS)) {
+            const qty = h.lingShi[g.id] || 0;
+            const chip = document.createElement('div');
+            chip.className = 'gem-chip' + (selectedSocketGemId === g.id ? ' selected-gem' : '');
+            chip.style.cursor = 'pointer';
+            chip.innerHTML = `
+              <div>
+                <div style="font-weight:700; color:${g.color};">◆ ${g.name}</div>
+                <div style="font-size:10px; color:#94a3b8;">${g.desc}</div>
+              </div>
+              <strong class="tabular" style="color:#fde047;">x${qty}</strong>
+            `;
+            chip.addEventListener('click', () => {
+              selectedSocketGemId = g.id;
+              renderForgeModal();
+            });
+            gemBarEl.appendChild(chip);
+          }
+
+          socketEl.innerHTML = '';
+          const curGem = LING_SHI_DEFS[selectedSocketGemId] || LING_SHI_DEFS.fire || Object.values(LING_SHI_DEFS)[0];
+          for (const slotKey of eqKeys) {
+            const it = h.equipped[slotKey];
+            const rm = RARITY_META[it.rarity] || RARITY_META.white;
+            const gIn = it.socketGem && LING_SHI_DEFS[it.socketGem];
+            const row = document.createElement('div');
+            row.className = 'npc-row';
+            row.innerHTML = `
+              <div class="npc-row-info">
+                <div class="npc-row-title" style="color:${rm.color};">${it.name}</div>
+                <div class="npc-row-desc">${gIn ? `Đang khảm: <strong style="color:${gIn.color};">${gIn.name}</strong> (${gIn.desc})` : 'Chưa khảm Linh Thạch (1 lỗ)'}</div>
+              </div>
+              <div class="npc-row-actions">
+                <button class="mini-btn" type="button" data-act="sock">Khảm ${curGem.name.split(' ')[0]}</button>
+                ${gIn ? `<button class="mini-btn" type="button" data-act="unsock">Tháo</button>` : ''}
+              </div>
+            `;
+            row.querySelector('[data-act="sock"]').addEventListener('click', () => socketGemToSlot(slotKey, curGem.id));
+            const uBtn = row.querySelector('[data-act="unsock"]');
+            if (uBtn) uBtn.addEventListener('click', () => unsocketGemFromSlot(slotKey));
+            socketEl.appendChild(row);
+          }
         }
       }
 
       document.getElementById('close-shop').addEventListener('click', closeNpcWindows);
       document.getElementById('close-forge').addEventListener('click', closeNpcWindows);
+      const btnCloseWorldMap = document.getElementById('close-worldmap');
+      if (btnCloseWorldMap) btnCloseWorldMap.addEventListener('click', closeNpcWindows);
+      const btnCloseStory = document.getElementById('close-story');
+      if (btnCloseStory) btnCloseStory.addEventListener('click', closeNpcWindows);
+
+      const tabRef = document.getElementById('tab-forge-refine');
+      const tabSock = document.getElementById('tab-forge-socket');
+      const tabCraft = document.getElementById('tab-forge-craft');
+      if (tabRef) tabRef.addEventListener('click', () => setForgeTab('refine'));
+      if (tabSock) tabSock.addEventListener('click', () => setForgeTab('socket'));
+      if (tabCraft) tabCraft.addEventListener('click', () => setForgeTab('craft'));
+
+      const btnSalvage = document.getElementById('btn-salvage-low');
+      if (btnSalvage) btnSalvage.addEventListener('click', salvageLowItems);
+
+      const btnWorldMapHud = document.getElementById('btn-worldmap');
+      if (btnWorldMapHud) btnWorldMapHud.addEventListener('click', openWorldMapModal);
+
+      const storyPanelEl = document.getElementById('story-panel');
+      if (storyPanelEl) {
+        const handleStoryPanelClick = () => {
+          const st = ensureHeroStory();
+          if (!st.completed && st.chapter < STORY_CHAPTERS.length && getStoryChapterStatus(st.chapter).done) {
+            claimStoryChapter();
+          } else {
+            openStoryModal();
+          }
+        };
+        storyPanelEl.addEventListener('click', handleStoryPanelClick);
+        storyPanelEl.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            handleStoryPanelClick();
+          }
+        });
+      }
 
       document.getElementById('btn-town-return').addEventListener('click', () => {
         if (state.hero.dead) return;
@@ -10599,7 +12265,7 @@
         spawnBurstParticles(state.hero.wx, state.hero.wy, 22, '#6ee7b7', 18, 75);
         updateAutoButton();
         updateHUD();
-        pushLog('Đã hồi thành về Khu An Toàn Mộc Khê Trấn!', 'heal');
+        pushLog(`Đã hồi thành về Khu An Toàn ${getCurrentMapDef().safeName}!`, 'heal');
       });
 
       const btnSoundEl = document.getElementById('btn-sound');
@@ -10663,7 +12329,7 @@
         document.getElementById('death-overlay').classList.remove('show');
         snapCameraToHero();
         spawnBurstParticles(h.wx, h.wy, 20, '#fde047', 22, 85);
-        pushLog('Đã hồi sinh tại trung tâm Mộc Khê Trấn (Khu An Toàn)!', 'heal');
+        pushLog(`Đã hồi sinh tại trung tâm ${getCurrentMapDef().safeName} (Khu An Toàn)!`, 'heal');
         updateHUD();
       });
 
@@ -10679,6 +12345,7 @@
           state = createDefaultState();
           groundLoots.length = 0;
           projectiles.length = 0;
+          switchMap('moc_khe', { keepPos: false, silent: true });
           giveStarterGift();
           snapCameraToHero();
           renderPaperdoll();
@@ -10686,6 +12353,8 @@
           renderAttributes();
           renderSkills();
           renderBountyPanel();
+          renderStoryTracker();
+          renderWorldMapModal();
           updateAutoButton();
           updateHUD();
           pushLog('Đã khởi tạo lại hành trình Võ Lâm New!', 'gold');
@@ -10743,26 +12412,10 @@
 
       document.getElementById('btn-pd-refine').addEventListener('click', () => {
         if (!state.selectedPdSlot || !state.hero.equipped[state.selectedPdSlot]) {
-          pushLog('Hãy click chọn 1 món trang bị trong khung rồi bấm Cường Hóa (60 Bạc).', 'gold');
+          pushLog('Hãy click chọn 1 món trang bị trong khung rồi bấm Cường Hóa (dùng Thiên Thạch + Bạc).', 'gold');
           return;
         }
-        const item = state.hero.equipped[state.selectedPdSlot];
-        const cost = 60;
-        if (state.hero.silver < cost) {
-          pushLog(`Cần ${cost} Bạc để Cường Hóa trang bị!`, 'warn');
-          return;
-        }
-        state.hero.silver -= cost;
-        item.refine = (item.refine || 0) + 1;
-        item.baseValue += item.baseStat.endsWith('Pct') ? 2 : 6;
-        Sound.dropBlue();
-        const rm = RARITY_META[item.rarity] || RARITY_META.blue;
-        pushLog(`Cường Hóa thành công [${item.name} +${item.refine}] (${item.baseLabel} tăng lên +${item.baseValue})!`, rm.logCls || 'blue');
-        renderPaperdoll();
-        renderInventory();
-        renderAttributes();
-        updateHUD();
-        saveGame();
+        refineEquippedSlot(state.selectedPdSlot);
       });
 
       document.getElementById('btn-pd-unequip').addEventListener('click', () => {
@@ -10793,6 +12446,10 @@
         if (shopWin) shopWin.classList.remove('open');
         const forgeWin = clone.querySelector('#win-forge');
         if (forgeWin) forgeWin.classList.remove('open');
+        const mapWin = clone.querySelector('#win-worldmap');
+        if (mapWin) mapWin.classList.remove('open');
+        const storyWin = clone.querySelector('#win-story');
+        if (storyWin) storyWin.classList.remove('open');
         const buffStrip = clone.querySelector('#active-buffs');
         if (buffStrip) buffStrip.innerHTML = '';
         const deathNode = clone.querySelector('#death-overlay');
@@ -10832,6 +12489,14 @@
           toggleWindow('win-skills', 'btn-skills', renderSkills);
         } else if (key === 'i' || key === 'b') {
           toggleWindow('win-inventory', 'btn-inv', renderInventory);
+        } else if (key === 'm') {
+          const wm = document.getElementById('win-worldmap');
+          if (wm && wm.classList.contains('open')) closeNpcWindows();
+          else openWorldMapModal();
+        } else if (key === 'j') {
+          const stw = document.getElementById('win-story');
+          if (stw && stw.classList.contains('open')) closeNpcWindows();
+          else openStoryModal();
         } else if (key === 'a') {
           document.getElementById('btn-auto').click();
         } else if (key === 'q') {
@@ -10900,6 +12565,30 @@
             if (typeof state.hero.rejuvPotions !== 'number') state.hero.rejuvPotions = 4;
             if (typeof state.hero.pillPotions !== 'number') state.hero.pillPotions = 3;
             if (typeof state.hero.skillPoints !== 'number') state.hero.skillPoints = 2;
+            if (typeof state.hero.tianShi !== 'number') state.hero.tianShi = 6;
+            const rawLs = parsed.hero.lingShi || {};
+            state.hero.lingShi = {
+              fire: (Number(rawLs.fire) || 0) + (Number(rawLs.hoa_long) || 0),
+              iron: (Number(rawLs.iron) || 0) + (Number(rawLs.huyen_thiet) || 0),
+              wind: (Number(rawLs.wind) || 0) + (Number(rawLs.thanh_phong) || 0),
+              pen: (Number(rawLs.pen) || 0) + (Number(rawLs.pha_giap) || 0)
+            };
+            if (!parsed.hero.lingShi) state.hero.lingShi.fire = 1;
+            state.hero.secretBook = Object.assign({ level: 1, exp: 0, maxLevel: 10, precept: 'q' }, parsed.hero.secretBook || {});
+            const rawStory = parsed.hero.story || {};
+            state.hero.story = Object.assign({
+              chapter: typeof rawStory.chapter === 'number' ? rawStory.chapter : (typeof rawStory.chapterIdx === 'number' ? rawStory.chapterIdx : 0),
+              killsA: 0,
+              killsB: 0,
+              scrolls: 0,
+              refined3: false,
+              completed: false,
+              fragments: 0
+            }, rawStory);
+            if (typeof state.hero.story.chapter !== 'number') state.hero.story.chapter = 0;
+            if (!state.hero.currentMap || !WORLD_MAPS[state.hero.currentMap]) state.hero.currentMap = 'moc_khe';
+            const smoothNext = getExpNext(state.hero.level);
+            if (!state.hero.expNext || state.hero.expNext > smoothNext * 1.5) state.hero.expNext = smoothNext;
             if (!state.hero.autoSellMode) state.hero.autoSellMode = 'equipped';
             state.hero.pdHidden = !!parsed.hero.pdHidden;
             state.hero.dead = false;
@@ -11101,18 +12790,16 @@
       window.addEventListener('resize', resizeCanvas);
 
       // Boot Sequence
-      generateMap();
-      buildTerrainCache();
-      spawnMonsters();
+      const loaded = loadGame();
+      switchMap(state.hero.currentMap || 'moc_khe', { keepPos: loaded, silent: true });
       renderHeroAvatar();
       resizeCanvas();
 
-      const loaded = loadGame();
       if (!loaded) {
         giveStarterGift();
       } else {
         ensureClassicStarterSet();
-        spawnShowcaseHoangKim();
+        if (activeMapId === 'moc_khe') spawnShowcaseHoangKim();
       }
       snapCameraToHero();
       renderPaperdoll();
@@ -11120,12 +12807,14 @@
       renderAttributes();
       renderSkills();
       renderBountyPanel();
+      renderStoryTracker();
+      renderWorldMapModal();
       updateAutoButton();
       updateHUD();
       loadIconSpriteSheets();
 
-      pushLog('Chào mừng tới Mộc Khê Trấn! Nhấn [C] mở Nhân Vật & Trang Bị, [F2/K] Kỹ Năng, [F3] Hành Trang.', 'gold');
-      pushLog('✦ Tự bán đồ phẩm thấp hơn trang bị đang mặc đang BẬT sẵn.', 'mythic');
+      pushLog(`Chào mừng tới ${getCurrentMapDef().name}! [J] Cốt Truyện Sơn Hà · [M] Bản Đồ Xa Phu · [F2/K] Kỹ Năng & Mật Tịch · [F3] Hành Trang.`, 'gold');
+      pushLog('✦ Cường Hóa Thiên Thạch (+12), Khảm Linh Thạch và Bộ Tàng Kiếm Kim Giáp đã sẵn sàng!', 'mythic');
 
       // Main 60FPS Animation Loop
       let lastTs = performance.now();
