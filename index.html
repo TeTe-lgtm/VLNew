@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Xích Trần Kiếm Lục — Kiếm Hiệp 2.5D</title>
-  <meta name="description" content="Game nhập vai 2.5D Isometric thế giới kiếm hiệp nguyên bản Xích Trần Kiếm Lục — hệ thống Ngũ Linh Khí, Auto Đánh, chỉ số chiến thuật và 3 Bộ Trang Bị Truyền Thế." />
-  <meta property="og:title" content="Xích Trần Kiếm Lục — Kiếm Hiệp 2.5D" />
-  <meta property="og:description" content="Game nhập vai 2.5D Isometric thế giới kiếm hiệp nguyên bản Xích Trần Kiếm Lục thuần HTML5 Canvas, CSS và JavaScript." />
+  <title>Võ Lâm New</title>
+  <meta name="description" content="Võ Lâm New — Game nhập vai kiếm hiệp 2.5D Isometric thuần HTML5 Canvas, CSS và JavaScript với Auto Đánh, Ngũ Linh Khí, Nhiệm Vụ Treo Thưởng và 3 Bộ Trang Bị Truyền Thế." />
+  <meta property="og:title" content="Võ Lâm New" />
+  <meta property="og:description" content="Võ Lâm New — Game nhập vai kiếm hiệp 2.5D Isometric thuần HTML5 Canvas, CSS và JavaScript với Auto Đánh, Ngũ Linh Khí, Nhiệm Vụ Treo Thưởng và 3 Bộ Trang Bị Truyền Thế." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <style>
@@ -4807,16 +4807,21 @@
           spawnBurstParticles(tipWx, tipWy, 30, '#fde047', 6, 52);
           projectiles.push({
             kind: 'fireball',
-            wx: tipWx,
-            wy: tipWy,
+            wx: h.wx + Math.cos(h.facing) * 0.22,
+            wy: h.wy + Math.sin(h.facing) * 0.22,
             z: 30,
             targetId,
             tx,
             ty,
+            dirX: Math.cos(h.facing),
+            dirY: Math.sin(h.facing),
             speed: 9.8,
             dmgMult: effMult * lowMpPenalty,
             life: 2.2,
             age: 0,
+            impacted: false,
+            fadeTimer: 0,
+            fadeMax: 0.28,
             lastScreenAng: h.castScreenAngle,
             trail: []
           });
@@ -5762,6 +5767,21 @@
           const p = projectiles[i];
           p.age += dt;
           p.life -= dt;
+
+          // Post-impact fly-through glide so Triple Golden Fire Dragons always soar visibly even at point-blank melee!
+          if (p.impacted) {
+            p.fadeTimer -= dt;
+            const glideStep = p.speed * 0.72 * dt;
+            p.wx += (p.dirX || 0) * glideStep;
+            p.wy += (p.dirY || 0) * glideStep;
+            p.trail.push({ wx: p.wx, wy: p.wy, z: p.z });
+            if (p.trail.length > 14) p.trail.shift();
+            if (p.fadeTimer <= 0) {
+              projectiles.splice(i, 1);
+            }
+            continue;
+          }
+
           const target = p.targetId ? monsters.find(m => m.id === p.targetId && m.alive) : null;
           if (target) {
             p.tx = target.wx;
@@ -5785,13 +5805,18 @@
           const dx = p.tx - p.wx;
           const dy = p.ty - p.wy;
           const d = Math.hypot(dx, dy);
+          if (d > 0.01) {
+            p.dirX = dx / d;
+            p.dirY = dy / d;
+            p.angle = Math.atan2(dy, dx);
+          }
 
           // Store smooth ribbon trail for fireball & fire dragon
           p.trail.push({ wx: p.wx, wy: p.wy, z: p.z });
           const maxTrail = p.kind === 'dragon' ? 16 : 14;
           if (p.trail.length > maxTrail) p.trail.shift();
 
-          if (freeHitMob || d < 0.36 || p.life <= 0) {
+          if (freeHitMob || d < 0.40 || p.life <= 0) {
             const directMob = target || freeHitMob;
             if (p.kind === 'dragon') {
               // Fire Dragon impact explosion + splash!
@@ -5807,23 +5832,24 @@
                   applyDamageToMonster(mob, p.dmgMult * 0.65, true);
                 }
               }
+              projectiles.splice(i, 1);
             } else {
-              // Fireball explosion ring + embers on impact
-              shockwaves.push({ wx: p.tx, wy: p.ty, radius: 0.14, maxRadius: 1.25, color: '#fb923c', life: 0.26, maxLife: 0.26 });
+              // Triple Golden Fire Dragons impact burst + piercing fly-through fade!
+              shockwaves.push({ wx: p.tx, wy: p.ty, radius: 0.14, maxRadius: 1.35, color: '#fb923c', life: 0.28, maxLife: 0.28 });
               if (directMob) {
                 applyDamageToMonster(directMob, p.dmgMult, false);
               } else {
                 spawnBurstParticles(p.tx, p.ty, 18, '#f97316', 8, 60);
               }
+              p.impacted = true;
+              p.fadeTimer = p.fadeMax || 0.28;
             }
-            projectiles.splice(i, 1);
             continue;
           }
 
           const step = p.speed * dt;
           p.wx += (dx / d) * step;
           p.wy += (dy / d) * step;
-          p.angle = Math.atan2(dy, dx);
 
           // Occasional ember shed (capped cleanly inside MAX_PARTICLES = 150)
           if (Math.random() < (p.kind === 'dragon' ? 0.65 : 0.36)) {
@@ -7023,36 +7049,43 @@
         img.referrerPolicy = 'no-referrer';
         img.onerror = () => { targetObj.ready = false; };
         img.onload = () => {
-          const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
-          const w = Math.max(1, Math.round(img.naturalWidth * scale));
-          const h = Math.max(1, Math.round(img.naturalHeight * scale));
+          const natW = img.naturalWidth || img.width;
+          const natH = img.naturalHeight || img.height;
+          if (!natW || !natH) return;
+          const scale = Math.min(1, maxDim / Math.max(natW, natH));
+          const w = Math.max(1, Math.round(natW * scale));
+          const h = Math.max(1, Math.round(natH * scale));
           const off = document.createElement('canvas');
           off.width = w;
           off.height = h;
           const octx = off.getContext('2d', { willReadFrequently: true });
           octx.drawImage(img, 0, 0, w, h);
-          const imgData = octx.getImageData(0, 0, w, h);
-          const d = imgData.data;
 
-          let minX = w, minY = h, maxX = 0, maxY = 0;
-          for (let y = 0; y < h; y++) {
-            for (let x = 0; x < w; x++) {
-              const a = d[(y * w + x) * 4 + 3];
-              if (a > 12) {
-                if (x < minX) minX = x;
-                if (x > maxX) maxX = x;
-                if (y < minY) minY = y;
-                if (y > maxY) maxY = y;
+          let minX = 0, minY = 0, maxX = w - 1, maxY = h - 1;
+          try {
+            const imgData = octx.getImageData(0, 0, w, h);
+            const d = imgData.data;
+            let cMinX = w, cMinY = h, cMaxX = 0, cMaxY = 0;
+            for (let y = 0; y < h; y++) {
+              for (let x = 0; x < w; x++) {
+                if (d[(y * w + x) * 4 + 3] > 12) {
+                  if (x < cMinX) cMinX = x;
+                  if (x > cMaxX) cMaxX = x;
+                  if (y < cMinY) cMinY = y;
+                  if (y > cMaxY) cMaxY = y;
+                }
               }
             }
+            if (cMaxX > cMinX && cMaxY > cMinY) {
+              const pad = 2;
+              minX = Math.max(0, cMinX - pad);
+              minY = Math.max(0, cMinY - pad);
+              maxX = Math.min(w - 1, cMaxX + pad);
+              maxY = Math.min(h - 1, cMaxY + pad);
+            }
+          } catch (_) {
+            // Fallback to full uncropped offscreen canvas if pixel readback is restricted
           }
-
-          if (maxX <= minX || maxY <= minY) return;
-          const pad = 2;
-          minX = Math.max(0, minX - pad);
-          minY = Math.max(0, minY - pad);
-          maxX = Math.min(w - 1, maxX + pad);
-          maxY = Math.min(h - 1, maxY + pad);
 
           targetObj.canvas = off;
           targetObj.cropX = minX;
@@ -8247,17 +8280,25 @@
         for (const p of projectiles) {
           if (p.kind === 'fireball') {
             const head = worldToCanvas(p.wx, p.wy, p.z);
-            const dest = worldToCanvas(p.tx, p.ty, p.z);
-            const sdx = dest.x - head.x;
-            const sdy = dest.y - head.y;
-            const screenAng = Math.hypot(sdx, sdy) > 2 ? Math.atan2(sdy, sdx) : (p.lastScreenAng || 0);
+            let screenAng = p.lastScreenAng || 0;
+            if (!p.impacted) {
+              const dest = worldToCanvas(p.tx, p.ty, p.z);
+              const sdx = dest.x - head.x;
+              const sdy = dest.y - head.y;
+              if (Math.hypot(sdx, sdy) > 2) screenAng = Math.atan2(sdy, sdx);
+            } else if (typeof p.dirX === 'number' && typeof p.dirY === 'number') {
+              const sdx = (p.dirX - p.dirY) * HALF_W;
+              const sdy = (p.dirX + p.dirY) * HALF_H;
+              if (Math.hypot(sdx, sdy) > 0.01) screenAng = Math.atan2(sdy, sdx);
+            }
             p.lastScreenAng = screenAng;
+            const fadeAlpha = p.impacted ? clamp(p.fadeTimer / Math.max(0.05, p.fadeMax || 0.28), 0, 1) : 1;
 
             // Warm golden-orange fire illumination on the ground beneath the elongated soaring dragons
             const groundPt = worldToCanvas(p.wx, p.wy, 0);
             const gLight = ctx.createRadialGradient(groundPt.x, groundPt.y, 6, groundPt.x, groundPt.y, 62);
-            gLight.addColorStop(0, 'rgba(251, 146, 60, 0.36)');
-            gLight.addColorStop(0.55, 'rgba(234, 88, 12, 0.16)');
+            gLight.addColorStop(0, `rgba(251, 146, 60, ${(0.36 * fadeAlpha).toFixed(3)})`);
+            gLight.addColorStop(0.55, `rgba(234, 88, 12, ${(0.16 * fadeAlpha).toFixed(3)})`);
             gLight.addColorStop(1, 'rgba(234, 88, 12, 0)');
             ctx.fillStyle = gLight;
             ctx.beginPath();
@@ -8283,8 +8324,8 @@
                   const wv0 = Math.sin(time * 24 + i * 0.7 + rIdx * 2.1) * 5.5 * (1 - frac * 0.45);
                   const wv1 = Math.sin(time * 24 + (i + 1) * 0.7 + rIdx * 2.1) * 5.5 * (1 - frac * 0.45);
                   ctx.strokeStyle = rIdx === 1
-                    ? `rgba(253, 224, 71, ${(frac * 0.56).toFixed(3)})`
-                    : `rgba(249, 115, 22, ${(frac * 0.46).toFixed(3)})`;
+                    ? `rgba(253, 224, 71, ${(frac * 0.56 * fadeAlpha).toFixed(3)})`
+                    : `rgba(249, 115, 22, ${(frac * 0.46 * fadeAlpha).toFixed(3)})`;
                   ctx.lineWidth = (rIdx === 1 ? 6.5 : 4.8) * frac;
                   ctx.beginPath();
                   ctx.moveTo(pt0.x + perpX * (off * frac + wv0), pt0.y + perpY * (off * frac + wv0));
@@ -8297,7 +8338,7 @@
 
             const sp = vfxSprites.spamDragons;
             if (sp && sp.ready && sp.canvas) {
-              const pop = clamp(p.age / 0.08, 0.52, 1.0);
+              const pop = clamp(p.age / 0.07, 0.58, 1.0);
               const pulse = 1 + Math.sin(time * 24 + p.age * 14) * 0.038;
               const sway = Math.sin(time * 20 + p.age * 16) * 3.4;
               const drawW = 152 * pop * pulse;
@@ -8313,7 +8354,7 @@
               ctx.scale(1.48, 0.78);
               ctx.rotate(-0.42);
               ctx.globalCompositeOperation = 'lighter';
-              ctx.globalAlpha = 0.24;
+              ctx.globalAlpha = 0.24 * fadeAlpha;
               ctx.drawImage(
                 sp.canvas,
                 sp.cropX, sp.cropY, sp.cropW, sp.cropH,
@@ -8334,7 +8375,7 @@
 
               // Pass 1: Crisp native RGBA dragon scales, blazing manes & roaring jaws
               ctx.globalCompositeOperation = 'source-over';
-              ctx.globalAlpha = 0.98;
+              ctx.globalAlpha = 0.98 * fadeAlpha;
               ctx.drawImage(
                 sp.canvas,
                 sp.cropX, sp.cropY, sp.cropW, sp.cropH,
@@ -8343,7 +8384,7 @@
 
               // Pass 2: Soft additive golden fire bloom pass
               ctx.globalCompositeOperation = 'lighter';
-              ctx.globalAlpha = 0.34;
+              ctx.globalAlpha = 0.34 * fadeAlpha;
               ctx.drawImage(
                 sp.canvas,
                 sp.cropX, sp.cropY, sp.cropW, sp.cropH,
@@ -10647,7 +10688,7 @@
           renderBountyPanel();
           updateAutoButton();
           updateHUD();
-          pushLog('Đã khởi tạo lại hành trình Xích Trần Kiếm Lục!', 'gold');
+          pushLog('Đã khởi tạo lại hành trình Võ Lâm New!', 'gold');
         } else {
           btnReset.textContent = 'Nhấn lần nữa để xác nhận';
           resetConfirmTimer = setTimeout(() => {
@@ -10762,12 +10803,12 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'xich-tran-kiem-luc.html';
+        a.download = 'vo-lam-new.html';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        pushLog('Đã xuất file đơn xich-tran-kiem-luc.html!', 'gold');
+        pushLog('Đã xuất file đơn vo-lam-new.html!', 'gold');
       });
 
       // Keyboard Shortcuts

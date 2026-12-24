@@ -1,6 +1,6 @@
 {
-  "name": "Võ Lâm Truyền Kỳ 1 — Kiếm Hiệp 2.5D MVP",
-  "description": "Game nhập vai 2.5D Isometric phong cách Võ Lâm Truyền Kỳ 1 thuần HTML5 Canvas, CSS và JavaScript với Auto Đánh, Ngũ Hành Hỏa khắc Kim và hệ thống trang bị Xanh.",
+  "name": "Võ Lâm New",
+  "description": "Võ Lâm New — Game nhập vai kiếm hiệp 2.5D Isometric thuần HTML5 Canvas, CSS và JavaScript với Auto Đánh, Ngũ Linh Khí, Nhiệm Vụ Treo Thưởng và 3 Bộ Trang Bị Truyền Thế.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
