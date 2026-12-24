@@ -2470,16 +2470,19 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: min(680px, calc(100vw - 24px));
-      max-height: min(84vh, 680px);
+      width: min(820px, calc(100vw - 24px));
+      max-height: min(86vh, 720px);
     }
     .map-cards-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
       margin-top: 8px;
     }
-    @media (max-width: 680px) {
+    @media (max-width: 820px) {
+      .map-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
       .map-cards-grid { grid-template-columns: 1fr; }
     }
     .map-card {
@@ -2643,6 +2646,85 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
       margin-bottom: 10px;
+    }
+    .forge-craft-scroll {
+      max-height: 48vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 2px;
+    }
+    .forge-custom-box {
+      background: linear-gradient(180deg, rgba(42, 24, 14, 0.92), rgba(20, 14, 16, 0.94));
+      border: 1px solid rgba(251, 146, 60, 0.52);
+      border-radius: 6px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .forge-custom-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .forge-custom-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fda4af;
+    }
+    .forge-custom-sub {
+      font-size: 10.5px;
+      color: #cbd5e1;
+    }
+    .forge-custom-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .forge-custom-field {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .forge-custom-field label {
+      font-size: 10px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+    .forge-custom-sel {
+      width: 100%;
+      padding: 4px 6px;
+      font-size: 11px;
+      color: #f8fafc;
+      background: rgba(12, 14, 22, 0.92);
+      border: 1px solid rgba(196, 155, 76, 0.42);
+      border-radius: 4px;
+      outline: none;
+      cursor: pointer;
+    }
+    .forge-custom-sel:focus {
+      border-color: #f5cd6a;
+    }
+    .forge-custom-sel.dup {
+      border-color: #f87171;
+      color: #fecaca;
+    }
+    .forge-custom-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .forge-custom-note {
+      font-size: 10.5px;
+      color: #fde68a;
+    }
+    .forge-custom-note.err {
+      color: #fca5a5;
     }
     .gem-chip {
       display: flex;
@@ -2984,9 +3066,10 @@
         </div>
 
         <div class="auto-sell-bar">
-          <label for="sel-auto-sell">Tự bán đồ yếu:</label>
+          <label for="sel-auto-sell">Tự bán khi nhặt:</label>
           <select id="sel-auto-sell" class="auto-sell-select">
-            <option value="equipped">Thấp hơn đồ đang mặc (Khuyên dùng)</option>
+            <option value="power">Lực Chiến yếu hơn đồ đang mặc (Khuyên dùng)</option>
+            <option value="equipped">Phẩm chất thấp hơn đồ đang mặc</option>
             <option value="blue">Dưới Tinh Phẩm (Bán Phàm)</option>
             <option value="purple">Dưới Linh Phẩm (Bán Phàm + Tinh)</option>
             <option value="gold">Dưới Tuyệt Phẩm (Giữ Tuyệt + Truyền Thế)</option>
@@ -3008,7 +3091,7 @@
           <button id="btn-buy-rejuv" class="mini-btn" type="button">Tử Hà Lộ (50B)</button>
           <button id="btn-buy-pill" class="mini-btn" type="button">Kim Đan (80B)</button>
           <button id="btn-sell-mode" class="mini-btn" type="button">Bán từng món: Tắt</button>
-          <button id="btn-sell-white" class="mini-btn" type="button">Bán đồ phẩm thấp</button>
+          <button id="btn-sell-white" class="mini-btn" type="button" title="Tự bán tất cả trang bị chưa khóa trong túi có Lực Chiến yếu hơn đồ đang mặc">Tự bán Lực Chiến yếu</button>
           <button id="btn-salvage-low" class="mini-btn" type="button" title="Phân giải trang bị phẩm thấp lấy Thiên Thạch cường hóa">Phân giải → Thiên Thạch</button>
         </div>
       </div>
@@ -3142,7 +3225,10 @@
           <div id="forge-socket-list" class="npc-item-list" style="max-height:36vh;"></div>
         </div>
         <div id="forge-pane-craft" style="display:none;">
-          <div id="forge-craft-list" class="npc-item-list" style="max-height:46vh;"></div>
+          <div class="forge-craft-scroll">
+            <div id="forge-custom-box" class="forge-custom-box"></div>
+            <div id="forge-craft-list" class="npc-item-list" style="max-height:none; overflow:visible;"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -3268,6 +3354,40 @@
           desc: 'Cấm địa cấp cao với quái Tinh Anh cực trâu và Đại Boss Cửu U Ma Đế — rớt trang bị Bậc 8–9.',
           monstersText: 'U Minh Huyết Lang (25) · [Tinh Anh] Huyết Ngục Ma Tướng (28) · [Tinh Anh] Tu La Kiếm Ma (31) · Boss Cửu U Ma Đế (35)',
           dropsText: 'Trang bị Bậc 8–9 · Truyền Thế Tứ Bộ · Thiên Thạch x5 · Linh Thạch Chắc Chắn'
+        },
+        bang_phong: {
+          id: 'bang_phong',
+          name: 'Hàn Băng Tuyết Lĩnh (Tuyệt Địa)',
+          shortName: 'Hàn Băng Lĩnh',
+          recLevel: 'Cấp 36 – 46',
+          minRecLv: 36,
+          safeName: 'Đồn Trấn Tuyết',
+          midName: 'Băng Phong Cổ Đạo',
+          bossName: 'Huyền Băng Kiếm Đàn',
+          townCenter: { wx: 19, wy: 48 },
+          campCenter: { wx: 44, wy: 12 },
+          baseBg: '#101e2b',
+          thumb: '/src/assets/images/tile_tangkiem_courtyard_1798108551443.jpg',
+          desc: 'Đỉnh tuyết băng giá đầy kiếm hồn cổ đại, quái đánh cực đau và Boss Huyền Băng Kiếm Đế.',
+          monstersText: 'Tuyết Ảnh Yêu Lang (36) · [Tinh Anh] Hàn Thiết Băng Vệ (39) · [Tinh Anh] Băng Hồn Kiếm Sứ (42) · Boss Huyền Băng Kiếm Đế (46)',
+          dropsText: 'Trang bị Bậc 10–11 · Truyền Thế Tứ Bộ · Thiên Thạch x6 · Linh Thạch Chắc Chắn'
+        },
+        thien_ma: {
+          id: 'thien_ma',
+          name: 'Thiên Ma Cấm Đỉnh (Tối Thượng)',
+          shortName: 'Thiên Ma Đỉnh',
+          recLevel: 'Cấp 48 – 60',
+          minRecLv: 48,
+          safeName: 'Cổng Phong Ma',
+          midName: 'Huyết Viêm Ma Vực',
+          bossName: 'Thiên Ma Thần Đàn',
+          townCenter: { wx: 18, wy: 48 },
+          campCenter: { wx: 45, wy: 12 },
+          baseBg: '#240c0c',
+          thumb: '/src/assets/images/tile_volcanic_canyon_1798108550337.jpg',
+          desc: 'Cấm địa khó nhất giang hồ với Ma Tướng Tinh Anh siêu trâu và Đại Boss Thiên Ma Chí Tôn (Cấp 60).',
+          monstersText: 'Phần Thiên Ma Lang (48) · [Tinh Anh] Hắc Viêm Ma Tướng (52) · [Tinh Anh] Thiên Ma Huyết Sát (56) · Boss Thiên Ma Chí Tôn (60)',
+          dropsText: 'Trang bị Bậc 12–13 · Truyền Thế Tứ Bộ · Thiên Thạch x8 · Linh Thạch Chắc Chắn'
         }
       };
 
@@ -3923,7 +4043,7 @@
             wx: TOWN_CENTER.wx + dx,
             wy: TOWN_CENTER.wy + dy,
             phase: i * 1.3,
-            fire: activeMapId === 'xich_diem' || activeMapId === 'huyet_nguc',
+            fire: activeMapId === 'xich_diem' || activeMapId === 'huyet_nguc' || activeMapId === 'thien_ma',
             radius: 0.35
           });
         });
@@ -3938,7 +4058,7 @@
           ].forEach(([wx, wy, scale], idx) => {
             props.push({ kind: 'tree', wx, wy, scale, phase: idx * 0.9, radius: 0.72 });
           });
-        } else if (activeMapId === 'xich_diem' || activeMapId === 'huyet_nguc') {
+        } else if (activeMapId === 'xich_diem' || activeMapId === 'huyet_nguc' || activeMapId === 'thien_ma') {
           [
             [11.2, 44.5, 1.22], [11.8, 53.5, 1.18], [25.6, 52.8, 1.24],
             [24.5, 41.0, 1.15]
@@ -3954,7 +4074,7 @@
         }
         props.push({ kind: 'stele', wx: TOWN_CENTER.wx + 2.8, wy: TOWN_CENTER.wy - 5.8, label: md.safeName, radius: 0.4 });
 
-        // 2. MID TRAINING ZONE PROPS (Map-specific scenery: Lush Meadow / Volcanic Crags / Kim Lôi Courtyard / Huyết Ngục)
+        // 2. MID TRAINING ZONE PROPS
         const midSpots = [
           [11.2, 36.4, 1.14], [14.5, 24.8, 1.18], [9.4, 28.2, 1.12], [19.2, 18.6, 1.15],
           [23.5, 29.4, 1.02], [24.8, 15.2, 1.16], [30.8, 19.6, 1.05], [36.2, 27.4, 1.08],
@@ -3964,10 +4084,10 @@
         ];
         midSpots.forEach(([wx, wy, scale], idx) => {
           if (!isClearForProp(wx, wy, 1.8)) return;
-          if (activeMapId === 'xich_diem' || activeMapId === 'huyet_nguc') {
+          if (activeMapId === 'xich_diem' || activeMapId === 'huyet_nguc' || activeMapId === 'thien_ma') {
             if (idx % 3 === 0) props.push({ kind: 'lantern', wx, wy, phase: idx * 1.2, fire: true, radius: 0.35 });
             else props.push({ kind: 'cliff', wx, wy, scale: scale * 1.05, radius: 0.82 });
-          } else if (activeMapId === 'tang_kiem') {
+          } else if (activeMapId === 'tang_kiem' || activeMapId === 'bang_phong') {
             if (idx % 3 === 0) props.push({ kind: 'lantern', wx, wy, phase: idx * 1.1, fire: false, radius: 0.35 });
             else if (idx % 3 === 1) props.push({ kind: 'tree', wx, wy, scale, phase: idx * 1.15, radius: 0.72 });
             else props.push({ kind: 'rock', wx, wy, scale: scale * 0.95, radius: 0.55 });
@@ -3982,10 +4102,10 @@
           [13.8, 29.6, 1.0], [44.2, 35.4, 1.08]
         ];
         meadowRocks.forEach(([wx, wy, scale]) => {
-          props.push({ kind: (activeMapId === 'xich_diem' || activeMapId === 'huyet_nguc') ? 'cliff' : 'rock', wx, wy, scale, radius: 0.55 });
+          props.push({ kind: (activeMapId === 'xich_diem' || activeMapId === 'huyet_nguc' || activeMapId === 'thien_ma') ? 'cliff' : 'rock', wx, wy, scale, radius: 0.55 });
         });
         [[28.2, 28.2], [31.8, 31.8]].forEach(([wx, wy], i) => {
-          props.push({ kind: 'lantern', wx, wy, phase: i * 1.9, fire: activeMapId === 'xich_diem' || activeMapId === 'huyet_nguc', radius: 0.35 });
+          props.push({ kind: 'lantern', wx, wy, phase: i * 1.9, fire: activeMapId === 'xich_diem' || activeMapId === 'huyet_nguc' || activeMapId === 'thien_ma', radius: 0.35 });
         });
         props.push({ kind: 'stele', wx: 28.4, wy: 31.6, label: md.midName, radius: 0.4 });
 
@@ -3996,7 +4116,7 @@
           const ry = CAMP_CENTER.wy + Math.sin(ang) * 11.4;
           if (distToSeg(rx, ry, 36, 21, CAMP_CENTER.wx, CAMP_CENTER.wy) < 2.8) continue;
           if (rx > 1.8 && ry > 1.8 && rx < MAP_SIZE - 1.8 && ry < MAP_SIZE - 1.8) {
-            if (activeMapId === 'xich_diem' || activeMapId === 'huyet_nguc' || i % 2 === 0) {
+            if (activeMapId === 'xich_diem' || activeMapId === 'huyet_nguc' || activeMapId === 'thien_ma' || i % 2 === 0) {
               props.push({ kind: 'cliff', wx: rx, wy: ry, scale: 1.15 + (i % 3) * 0.16, radius: 0.85 });
             } else {
               props.push({ kind: 'tree', wx: rx, wy: ry, scale: 1.12 + (i % 3) * 0.1, phase: i * 0.7, radius: 0.72 });
@@ -4137,9 +4257,13 @@
         minimapTerrainCache.width = mw;
         minimapTerrainCache.height = mh;
         const mtc = minimapTerrainCache.getContext('2d');
-        mtc.fillStyle = activeMapId === 'huyet_nguc'
-          ? '#160d18'
-          : (activeMapId === 'xich_diem' ? '#18100f' : (activeMapId === 'tang_kiem' ? '#1a1814' : '#111810'));
+        mtc.fillStyle = activeMapId === 'thien_ma'
+          ? '#1e0b0b'
+          : (activeMapId === 'bang_phong'
+            ? '#0c1824'
+            : (activeMapId === 'huyet_nguc'
+              ? '#160d18'
+              : (activeMapId === 'xich_diem' ? '#18100f' : (activeMapId === 'tang_kiem' ? '#1a1814' : '#111810'))));
         mtc.fillRect(0, 0, mw, mh);
 
         const toMini = (wx, wy) => ({
@@ -4151,7 +4275,11 @@
           for (let x = 0; x < MAP_SIZE; x++) {
             const t = tiles[y][x].type;
             const p = toMini(x, y);
-            if (activeMapId === 'huyet_nguc') {
+            if (activeMapId === 'thien_ma') {
+              mtc.fillStyle = t === 3 ? '#c29c7c' : (t === 4 ? '#7a1212' : (t === 2 ? '#782b1c' : (t === 1 ? '#301010' : '#401614')));
+            } else if (activeMapId === 'bang_phong') {
+              mtc.fillStyle = t === 3 ? '#cbe3f5' : (t === 4 ? '#1c4266' : (t === 2 ? '#5482a6' : (t === 1 ? '#233b52' : '#2e4e6b')));
+            } else if (activeMapId === 'huyet_nguc') {
               mtc.fillStyle = t === 3 ? '#9f8ba8' : (t === 4 ? '#521738' : (t === 2 ? '#592b45' : (t === 1 ? '#261428' : '#311a33')));
             } else if (activeMapId === 'xich_diem') {
               mtc.fillStyle = t === 3 ? '#b5a28c' : (t === 4 ? '#5c1d18' : (t === 2 ? '#6e4730' : (t === 1 ? '#2e201d' : '#3b2822')));
@@ -4344,17 +4472,17 @@
           shortName: 'Hỏa Vân',
           lore: 'Binh giáp rèn từ tro hỏa diệm nghìn năm tại đỉnh Hỏa Vân.',
           bonuses: [
-            { req: 2, text: '(2 món) +18% Diễm Sát · +6% Bạo Kích' },
-            { req: 4, text: '(4 món) +12% Xuyên Giáp · 25% gây Thiêu Đốt (4% HP/s trong 3s)' },
-            { req: 6, text: '(6 món) Bạo Kích giảm 1s hồi chiêu W/E & kích nổ Tàn Hỏa (85% Võ Lực)' }
+            { req: 2, text: '(2 món) +18% Công lửa · +6% Tỉ lệ chí mạng' },
+            { req: 4, text: '(4 món) +12% Xuyên giáp · 25% gây Thiêu Đốt (4% Máu/s trong 3s)' },
+            { req: 6, text: '(6 món) Chí mạng giảm 1s hồi chiêu W/E & kích nổ Tàn Hỏa (85% Công vật lý)' }
           ],
           pieces: [
-            { slot: 'weapon',  slotLabel: 'Vũ khí',     name: 'Hỏa Vân Hỏa Kiếm',  baseStat: 'atk',     baseLabel: 'Võ Lực cơ bản',    baseVal: 32 },
-            { slot: 'helm',    slotLabel: 'Nón',        name: 'Hỏa Vân Xích Khôi', baseStat: 'maxHp',   baseLabel: 'Huyết Khí cơ bản', baseVal: 52 },
-            { slot: 'armor',   slotLabel: 'Áo',         name: 'Hỏa Vân Chiến Y',   baseStat: 'def',     baseLabel: 'Hộ Giáp cơ bản',   baseVal: 16 },
-            { slot: 'pants',   slotLabel: 'Quần',       name: 'Hỏa Vân Chiến Khố', baseStat: 'def',     baseLabel: 'Hộ Giáp cơ bản',   baseVal: 13 },
-            { slot: 'pendant', slotLabel: 'Ngọc Bội',   name: 'Hỏa Vân Hỏa Bội',   baseStat: 'fireDmg', baseLabel: 'Diễm Sát cơ bản',  baseVal: 20 },
-            { slot: 'amulet',  slotLabel: 'Dây Chuyền', name: 'Hỏa Vân Xích Liên', baseStat: 'maxHp',   baseLabel: 'Huyết Khí cơ bản', baseVal: 48 }
+            { slot: 'weapon',  slotLabel: 'Vũ khí',     name: 'Hỏa Vân Hỏa Kiếm',  baseStat: 'atk',     baseLabel: 'Công vật lý cơ bản', baseVal: 32 },
+            { slot: 'helm',    slotLabel: 'Nón',        name: 'Hỏa Vân Xích Khôi', baseStat: 'maxHp',   baseLabel: 'Máu cơ bản',         baseVal: 52 },
+            { slot: 'armor',   slotLabel: 'Áo',         name: 'Hỏa Vân Chiến Y',   baseStat: 'def',     baseLabel: 'Giáp cơ bản',        baseVal: 16 },
+            { slot: 'pants',   slotLabel: 'Quần',       name: 'Hỏa Vân Chiến Khố', baseStat: 'def',     baseLabel: 'Giáp cơ bản',        baseVal: 13 },
+            { slot: 'pendant', slotLabel: 'Ngọc Bội',   name: 'Hỏa Vân Hỏa Bội',   baseStat: 'fireDmg', baseLabel: 'Công lửa cơ bản',    baseVal: 20 },
+            { slot: 'amulet',  slotLabel: 'Dây Chuyền', name: 'Hỏa Vân Xích Liên', baseStat: 'maxHp',   baseLabel: 'Máu cơ bản',         baseVal: 48 }
           ]
         },
         thuong_lan: {
@@ -4363,17 +4491,17 @@
           shortName: 'Phong Ảnh',
           lore: 'Chiến phục dẫn lưu linh khí bất tận của mật đội Phong Ảnh Điện.',
           bonuses: [
-            { req: 2, text: '(2 món) +12% Xuất Chiêu · +10% Khinh Thân' },
-            { req: 4, text: '(4 món) +5% Hấp Linh · +12% Hồi Khí (giảm hồi chiêu)' },
-            { req: 6, text: '(6 món) Sau mỗi 5 chiêu nhận khiên Thủy Kính (18% Huyết Khí tối đa, 5s)' }
+            { req: 2, text: '(2 món) +12% Tốc đánh · +10% Tốc chạy' },
+            { req: 4, text: '(4 món) +5% Hút năng lượng · +12% Giảm hồi chiêu' },
+            { req: 6, text: '(6 món) Sau mỗi 5 chiêu nhận khiên Thủy Kính (18% Máu tối đa, 5s)' }
           ],
           pieces: [
-            { slot: 'weapon',  slotLabel: 'Vũ khí',     name: 'Phong Ảnh Lưu Quang Kiếm', baseStat: 'atk',     baseLabel: 'Võ Lực cơ bản',     baseVal: 30 },
-            { slot: 'helm',    slotLabel: 'Nón',        name: 'Phong Ảnh Thanh Quan',     baseStat: 'maxHp',   baseLabel: 'Huyết Khí cơ bản',  baseVal: 48 },
-            { slot: 'armor',   slotLabel: 'Áo',         name: 'Phong Ảnh Khinh Y',        baseStat: 'def',     baseLabel: 'Hộ Giáp cơ bản',    baseVal: 15 },
-            { slot: 'pants',   slotLabel: 'Quần',       name: 'Phong Ảnh Du Khố',         baseStat: 'def',     baseLabel: 'Hộ Giáp cơ bản',    baseVal: 12 },
-            { slot: 'pendant', slotLabel: 'Ngọc Bội',   name: 'Phong Ảnh Linh Bội',       baseStat: 'fireDmg', baseLabel: 'Diễm Sát cơ bản',   baseVal: 18 },
-            { slot: 'amulet',  slotLabel: 'Dây Chuyền', name: 'Phong Ảnh Hàn Liên',       baseStat: 'maxMp',   baseLabel: 'Linh Nguyên cơ bản', baseVal: 38 }
+            { slot: 'weapon',  slotLabel: 'Vũ khí',     name: 'Phong Ảnh Lưu Quang Kiếm', baseStat: 'atk',     baseLabel: 'Công vật lý cơ bản', baseVal: 30 },
+            { slot: 'helm',    slotLabel: 'Nón',        name: 'Phong Ảnh Thanh Quan',     baseStat: 'maxHp',   baseLabel: 'Máu cơ bản',         baseVal: 48 },
+            { slot: 'armor',   slotLabel: 'Áo',         name: 'Phong Ảnh Khinh Y',        baseStat: 'def',     baseLabel: 'Giáp cơ bản',        baseVal: 15 },
+            { slot: 'pants',   slotLabel: 'Quần',       name: 'Phong Ảnh Du Khố',         baseStat: 'def',     baseLabel: 'Giáp cơ bản',        baseVal: 12 },
+            { slot: 'pendant', slotLabel: 'Ngọc Bội',   name: 'Phong Ảnh Linh Bội',       baseStat: 'fireDmg', baseLabel: 'Công lửa cơ bản',    baseVal: 18 },
+            { slot: 'amulet',  slotLabel: 'Dây Chuyền', name: 'Phong Ảnh Hàn Liên',       baseStat: 'maxMp',   baseLabel: 'Năng lượng cơ bản',  baseVal: 38 }
           ]
         },
         huyen_thiet: {
@@ -4382,17 +4510,17 @@
           shortName: 'Sơn Nhạc',
           lore: 'Chiến giáp vệ quân giữ ải Sơn Nhạc, càng chịu đòn càng bất khuất.',
           bonuses: [
-            { req: 2, text: '(2 món) +220 Huyết Khí · +25 Hộ Giáp' },
-            { req: 4, text: '(4 món) +5% Hấp Huyết · +15% Ngự Linh toàn hệ' },
-            { req: 6, text: '(6 món) Dưới 40% HP kích hoạt Sơn Nhạc Bất Diệt (-30% sát thương & phản 20% trong 6s)' }
+            { req: 2, text: '(2 món) +220 Máu · +25 Giáp' },
+            { req: 4, text: '(4 món) +5% Hút máu · +15% Kháng phép' },
+            { req: 6, text: '(6 món) Dưới 40% Máu kích hoạt Bất Diệt (-30% sát thương & phản 20% trong 6s)' }
           ],
           pieces: [
-            { slot: 'weapon',  slotLabel: 'Vũ khí',     name: 'Sơn Nhạc Trọng Đao',  baseStat: 'atk',   baseLabel: 'Võ Lực cơ bản',    baseVal: 31 },
-            { slot: 'helm',    slotLabel: 'Nón',        name: 'Sơn Nhạc Trọng Khôi', baseStat: 'maxHp', baseLabel: 'Huyết Khí cơ bản', baseVal: 68 },
-            { slot: 'armor',   slotLabel: 'Áo',         name: 'Sơn Nhạc Trọng Giáp', baseStat: 'def',   baseLabel: 'Hộ Giáp cơ bản',   baseVal: 22 },
-            { slot: 'pants',   slotLabel: 'Quần',       name: 'Sơn Nhạc Trọng Khố',  baseStat: 'def',   baseLabel: 'Hộ Giáp cơ bản',   baseVal: 18 },
-            { slot: 'pendant', slotLabel: 'Ngọc Bội',   name: 'Sơn Nhạc Hộ Bội',     baseStat: 'maxHp', baseLabel: 'Huyết Khí cơ bản', baseVal: 60 },
-            { slot: 'amulet',  slotLabel: 'Dây Chuyền', name: 'Sơn Nhạc Huyền Liên', baseStat: 'def',   baseLabel: 'Hộ Giáp cơ bản',   baseVal: 16 }
+            { slot: 'weapon',  slotLabel: 'Vũ khí',     name: 'Sơn Nhạc Trọng Đao',  baseStat: 'atk',   baseLabel: 'Công vật lý cơ bản', baseVal: 31 },
+            { slot: 'helm',    slotLabel: 'Nón',        name: 'Sơn Nhạc Trọng Khôi', baseStat: 'maxHp', baseLabel: 'Máu cơ bản',         baseVal: 68 },
+            { slot: 'armor',   slotLabel: 'Áo',         name: 'Sơn Nhạc Trọng Giáp', baseStat: 'def',   baseLabel: 'Giáp cơ bản',        baseVal: 22 },
+            { slot: 'pants',   slotLabel: 'Quần',       name: 'Sơn Nhạc Trọng Khố',  baseStat: 'def',   baseLabel: 'Giáp cơ bản',        baseVal: 18 },
+            { slot: 'pendant', slotLabel: 'Ngọc Bội',   name: 'Sơn Nhạc Hộ Bội',     baseStat: 'maxHp', baseLabel: 'Máu cơ bản',         baseVal: 60 },
+            { slot: 'amulet',  slotLabel: 'Dây Chuyền', name: 'Sơn Nhạc Huyền Liên', baseStat: 'def',   baseLabel: 'Giáp cơ bản',        baseVal: 16 }
           ]
         },
         tang_kiem: {
@@ -4401,27 +4529,27 @@
           shortName: 'Kim Lôi',
           lore: 'Tuyệt phẩm đúc tại Lôi Trì của Kim Lôi Sơn Trang, sắc bén phá mọi phòng ngự.',
           bonuses: [
-            { req: 2, text: '(2 món) +15% Võ Lực · +10% Bạo Kích' },
-            { req: 4, text: '(4 món) +16% Xuyên Giáp · +24% Bạo Thương' },
-            { req: 6, text: '(6 món) 22% phóng Kiếm Ảnh Kim Lôi (140% Võ Lực diện rộng & hồi 4% HP/MP)' }
+            { req: 2, text: '(2 món) +15% Công vật lý · +10% Tỉ lệ chí mạng' },
+            { req: 4, text: '(4 món) +16% Xuyên giáp · +24% ST chí mạng' },
+            { req: 6, text: '(6 món) 22% phóng Kiếm Ảnh Kim Lôi (140% Công vật lý diện rộng & hồi 4% HP/MP)' }
           ],
           pieces: [
-            { slot: 'weapon',  slotLabel: 'Vũ khí',     name: 'Kim Lôi Long Tuyền',  baseStat: 'atk',     baseLabel: 'Võ Lực cơ bản',    baseVal: 48 },
-            { slot: 'helm',    slotLabel: 'Nón',        name: 'Kim Lôi Tử Kim Quan', baseStat: 'maxHp',   baseLabel: 'Huyết Khí cơ bản', baseVal: 92 },
-            { slot: 'armor',   slotLabel: 'Áo',         name: 'Kim Lôi Chiến Giáp',  baseStat: 'def',     baseLabel: 'Hộ Giáp cơ bản',   baseVal: 28 },
-            { slot: 'pants',   slotLabel: 'Quần',       name: 'Kim Lôi Chiến Khố',   baseStat: 'def',     baseLabel: 'Hộ Giáp cơ bản',   baseVal: 24 },
-            { slot: 'pendant', slotLabel: 'Ngọc Bội',   name: 'Kim Lôi Lệnh Bội',    baseStat: 'fireDmg', baseLabel: 'Diễm Sát cơ bản',  baseVal: 32 },
-            { slot: 'amulet',  slotLabel: 'Dây Chuyền', name: 'Kim Lôi Kim Liên',    baseStat: 'critPct', baseLabel: 'Bạo Kích cơ bản',  baseVal: 10 }
+            { slot: 'weapon',  slotLabel: 'Vũ khí',     name: 'Kim Lôi Long Tuyền',  baseStat: 'atk',     baseLabel: 'Công vật lý cơ bản', baseVal: 48 },
+            { slot: 'helm',    slotLabel: 'Nón',        name: 'Kim Lôi Tử Kim Quan', baseStat: 'maxHp',   baseLabel: 'Máu cơ bản',         baseVal: 92 },
+            { slot: 'armor',   slotLabel: 'Áo',         name: 'Kim Lôi Chiến Giáp',  baseStat: 'def',     baseLabel: 'Giáp cơ bản',        baseVal: 28 },
+            { slot: 'pants',   slotLabel: 'Quần',       name: 'Kim Lôi Chiến Khố',   baseStat: 'def',     baseLabel: 'Giáp cơ bản',        baseVal: 24 },
+            { slot: 'pendant', slotLabel: 'Ngọc Bội',   name: 'Kim Lôi Lệnh Bội',    baseStat: 'fireDmg', baseLabel: 'Công lửa cơ bản',    baseVal: 32 },
+            { slot: 'amulet',  slotLabel: 'Dây Chuyền', name: 'Kim Lôi Kim Liên',    baseStat: 'critPct', baseLabel: 'Tỉ lệ chí mạng cơ bản', baseVal: 10 }
           ]
         }
       };
 
       // LINH THẠCH (4 SOCKET GEMS) & THIÊN THẠCH (+1 -> +12 REFINING)
       const LING_SHI_DEFS = {
-        fire: { id: 'fire', name: 'Hỏa Long Thạch', color: '#fb923c', desc: '+18 Diễm Sát · +4% Bạo Kích', stats: { fireDmg: 18, critPct: 4 } },
-        iron: { id: 'iron', name: 'Sơn Nhạc Thạch', color: '#93c5fd', desc: '+180 Huyết Khí · +20 Hộ Giáp', stats: { maxHp: 180, def: 20 } },
-        wind: { id: 'wind', name: 'Thanh Phong Thạch', color: '#6ee7b7', desc: '+10% Xuất Chiêu · +8% Khinh Thân', stats: { atkSpeedPct: 10, moveSpeedPct: 8 } },
-        pen:  { id: 'pen',  name: 'Phá Giáp Thạch', color: '#f472b6', desc: '+10% Xuyên Giáp · +16% Bạo Thương', stats: { armorPenPct: 10, critDmgPct: 16 } }
+        fire: { id: 'fire', name: 'Hỏa Long Thạch', color: '#fb923c', desc: '+18 Công lửa · +4% Chí mạng', stats: { fireDmg: 18, critPct: 4 } },
+        iron: { id: 'iron', name: 'Sơn Nhạc Thạch', color: '#93c5fd', desc: '+180 Máu · +20 Giáp', stats: { maxHp: 180, def: 20 } },
+        wind: { id: 'wind', name: 'Thanh Phong Thạch', color: '#6ee7b7', desc: '+10% Tốc đánh · +8% Tốc chạy', stats: { atkSpeedPct: 10, moveSpeedPct: 8 } },
+        pen:  { id: 'pen',  name: 'Phá Giáp Thạch', color: '#f472b6', desc: '+10% Xuyên giáp · +16% ST chí mạng', stats: { armorPenPct: 10, critDmgPct: 16 } }
       };
 
       const MAX_REFINE_LV = 12;
@@ -4438,7 +4566,7 @@
       const SECRET_MANUAL_PRECEPTS = {
         q: { id: 'q', name: 'Xích Tinh Quyết', desc: 'Chiêu Q +22% sát thương & đàn rồng bay nhanh hơn 15%.' },
         w: { id: 'w', name: 'Phần Long Quyết', desc: 'Giảm 0.6s hồi chiêu W & tăng 20% bán kính nổ diện rộng.' },
-        e: { id: 'e', name: 'Liên Diễm Quyết', desc: 'Dùng chiêu E hồi ngay 10% Huyết Khí & tăng Hộ Thuẫn.' }
+        e: { id: 'e', name: 'Liên Diễm Quyết', desc: 'Dùng chiêu E hồi ngay 10% Máu & tăng Khiên chắn.' }
       };
 
       function getManualExpNext(lv) {
@@ -4457,65 +4585,65 @@
             'Hỏa Vân Xích Diệm Thương'
           ],
           baseStat: 'atk',
-          baseLabel: 'Võ Lực cơ bản'
+          baseLabel: 'Công vật lý cơ bản'
         },
         helm: {
           whiteNames: ['Bố Mão', 'Thiết Khôi Thô', 'Thanh Quan Thường'],
           blueNames: ['Thanh Phong Chiến Quan', 'Xích Vũ Thiết Khôi', 'Huyền Dương Mão', 'Tử Kim Thông Linh Quan'],
           baseStat: 'maxHp',
-          baseLabel: 'Huyết Khí cơ bản'
+          baseLabel: 'Máu cơ bản'
         },
         armor: {
           whiteNames: ['Bố Y Thường', 'Hắc Bì Giáp', 'Thanh Sam Võ Phục'],
           blueNames: ['Xích Dương Linh Y', 'Kim Ty Nhuyễn Giáp', 'Huyền Lân Hộ Tâm Giáp', 'Xích Vân Chiến Bào', 'Hỏa Vũ Khinh Giáp'],
           baseStat: 'def',
-          baseLabel: 'Hộ Giáp cơ bản'
+          baseLabel: 'Giáp cơ bản'
         },
         pants: {
           whiteNames: ['Bố Khố Thường', 'Thô Bì Khố', 'Thanh Bố Chiến Khố'],
           blueNames: ['Xích Vân Chiến Khố', 'Huyền Lân Hộ Khố', 'Thanh Phong Du Khố', 'Kim Tơ Nhuyễn Khố', 'Hỏa Vũ Thiết Khố'],
           baseStat: 'def',
-          baseLabel: 'Hộ Giáp cơ bản'
+          baseLabel: 'Giáp cơ bản'
         },
         pendant: {
           whiteNames: ['Thạch Ngọc Bội', 'Hồng Lăng Bội'],
           blueNames: ['Chu Tước Hỏa Ngọc Bội', 'Huyền Mạch Song Bội', 'Thanh Loan Ngọc Bội', 'Xích Hà Linh Bội'],
           baseStat: 'fireDmg',
-          baseLabel: 'Diễm Sát cơ bản'
+          baseLabel: 'Công lửa cơ bản'
         },
         amulet: {
           whiteNames: ['Chuỗi Hạt Gỗ', 'Hồng Châu Dây Chuyền'],
           blueNames: ['Huyết Châu Linh Liên', 'Xích Tinh Bảo Châu Liên', 'Hàn Băng Hộ Tâm Liên', 'Thanh Loan Linh Liên'],
           baseStat: 'maxMp',
-          baseLabel: 'Linh Nguyên cơ bản'
+          baseLabel: 'Năng lượng cơ bản'
         },
         horse: {
           whiteNames: ['Tuấn Mã Thường', 'Thanh Thông Mã', 'Hoàng Phiêu Mã'],
           blueNames: ['Xích Thố Chiến Kỵ', 'Ô Truy Tuấn Mã', 'Tuyết Ảnh Phi Câu', 'Xích Diệm Chiến Kỵ', 'Bôn Lôi Bảo Mã'],
           baseStat: 'moveSpeedPct',
-          baseLabel: 'Khinh Thân cơ bản'
+          baseLabel: 'Tốc chạy cơ bản'
         }
       };
 
       const BLUE_AFFIX_POOL = [
-        { key: 'maxHp', label: 'Huyết Khí', suffix: '', min: 40, max: 120, scalePerTier: 30 },
-        { key: 'maxMp', label: 'Linh Nguyên', suffix: '', min: 25, max: 85, scalePerTier: 22 },
-        { key: 'atk', label: 'Võ Lực', suffix: '', min: 8, max: 24, scalePerTier: 7 },
-        { key: 'fireDmg', label: 'Diễm Sát', suffix: '', min: 10, max: 30, scalePerTier: 9 },
-        { key: 'atkSpeedPct', label: 'Xuất Chiêu', suffix: '%', min: 6, max: 16, scalePerTier: 3 },
-        { key: 'lifeStealPct', label: 'Hấp Huyết', suffix: '%', min: 2, max: 5, scalePerTier: 1 },
-        { key: 'manaStealPct', label: 'Hấp Linh', suffix: '%', min: 2, max: 6, scalePerTier: 1 },
-        { key: 'critPct', label: 'Bạo Kích', suffix: '%', min: 3, max: 9, scalePerTier: 2 },
-        { key: 'def', label: 'Hộ Giáp', suffix: '', min: 6, max: 18, scalePerTier: 5 },
-        { key: 'elemResPct', label: 'Ngự Linh', suffix: '%', min: 4, max: 10, scalePerTier: 2 }
+        { key: 'maxHp', label: 'Máu', suffix: '', min: 40, max: 120, scalePerTier: 30 },
+        { key: 'maxMp', label: 'Năng lượng', suffix: '', min: 25, max: 85, scalePerTier: 22 },
+        { key: 'atk', label: 'Công vật lý', suffix: '', min: 8, max: 24, scalePerTier: 7 },
+        { key: 'fireDmg', label: 'Công lửa', suffix: '', min: 10, max: 30, scalePerTier: 9 },
+        { key: 'atkSpeedPct', label: 'Tốc đánh', suffix: '%', min: 6, max: 16, scalePerTier: 3 },
+        { key: 'lifeStealPct', label: 'Hút máu', suffix: '%', min: 2, max: 5, scalePerTier: 1 },
+        { key: 'manaStealPct', label: 'Hút năng lượng', suffix: '%', min: 2, max: 6, scalePerTier: 1 },
+        { key: 'critPct', label: 'Tỉ lệ chí mạng', suffix: '%', min: 3, max: 9, scalePerTier: 2 },
+        { key: 'def', label: 'Giáp', suffix: '', min: 6, max: 18, scalePerTier: 5 },
+        { key: 'elemResPct', label: 'Kháng phép', suffix: '%', min: 4, max: 10, scalePerTier: 2 }
       ];
 
       // Tactical affixes guaranteed on Linh Phẩm (purple), Tuyệt Phẩm (gold), and Truyền Thế (mythic)
       const TACTICAL_AFFIX_POOL = [
-        { key: 'armorPenPct', label: 'Xuyên Giáp', suffix: '%', min: 6, max: 14, scalePerTier: 3 },
-        { key: 'critDmgPct', label: 'Bạo Thương', suffix: '%', min: 14, max: 32, scalePerTier: 7 },
-        { key: 'cdrPct', label: 'Hồi Khí', suffix: '%', min: 5, max: 12, scalePerTier: 2 },
-        { key: 'manaStealPct', label: 'Hấp Linh', suffix: '%', min: 3, max: 7, scalePerTier: 1 }
+        { key: 'armorPenPct', label: 'Xuyên giáp', suffix: '%', min: 6, max: 14, scalePerTier: 3 },
+        { key: 'critDmgPct', label: 'ST chí mạng', suffix: '%', min: 14, max: 32, scalePerTier: 7 },
+        { key: 'cdrPct', label: 'Giảm hồi chiêu', suffix: '%', min: 5, max: 12, scalePerTier: 2 },
+        { key: 'manaStealPct', label: 'Hút năng lượng', suffix: '%', min: 3, max: 7, scalePerTier: 1 }
       ];
 
       function rollAffixesFromPools(tier, count, includeTactical = false) {
@@ -4719,7 +4847,7 @@
             },
             equipped: createDefaultEquipped(),
             bag: [],
-            autoSellMode: 'equipped',
+            autoSellMode: 'power',
             pdHidden: false,
             dead: false,
             kills: 0,
@@ -4927,81 +5055,123 @@
         // MAP 1: Mộc Khê Trấn & Hắc Phong Trại (Cấp 1–9)
         {
           kind: 'hedgehog', name: 'Thích Đồn Thú', element: 'Mộc Linh', spriteKey: 'bandit',
-          level: 1, tier: 1, maxHp: 1300, atk: 26, armor: 58, exp: 65,
-          speed: 1.55, aggroRange: 3.4, attackRange: 1.05, attackCd: 1.35, dropChance: 0.78
+          level: 1, tier: 1, maxHp: 1650, atk: 34, armor: 75, exp: 72,
+          speed: 1.58, aggroRange: 3.5, attackRange: 1.05, attackCd: 1.32, dropChance: 0.78
         },
         {
           kind: 'boar', name: 'Thiết Nha Trư', element: 'Hàn Thiết', spriteKey: 'boar',
-          level: 3, tier: 2, maxHp: 3000, atk: 46, armor: 98, exp: 135,
-          speed: 1.8, aggroRange: 3.9, attackRange: 1.15, attackCd: 1.25, dropChance: 0.84
+          level: 3, tier: 2, maxHp: 3900, atk: 62, armor: 125, exp: 150,
+          speed: 1.82, aggroRange: 4.0, attackRange: 1.15, attackCd: 1.22, dropChance: 0.84
         },
         {
           kind: 'bandit', name: 'Hắc Phong Đạo Phỉ', element: 'U Ảnh', spriteKey: 'assassin',
-          level: 6, tier: 3, maxHp: 6800, atk: 80, armor: 152, exp: 270,
-          speed: 2.05, aggroRange: 4.5, attackRange: 1.28, attackCd: 1.15, dropChance: 0.90
+          level: 6, tier: 3, maxHp: 9200, atk: 112, armor: 195, exp: 310,
+          speed: 2.08, aggroRange: 4.6, attackRange: 1.28, attackCd: 1.12, dropChance: 0.90
         },
         {
           kind: 'boss', name: 'Thủ Lĩnh Hắc Phong', isBoss: true, element: 'Hàn Thiết', spriteKey: 'boss',
-          level: 8, tier: 4, maxHp: 38000, atk: 138, armor: 235, exp: 1350,
-          speed: 1.85, aggroRange: 4.8, attackRange: 1.65, attackCd: 1.32, dropChance: 1.0
+          level: 8, tier: 4, maxHp: 58000, atk: 195, armor: 310, exp: 1650,
+          speed: 1.9, aggroRange: 5.0, attackRange: 1.68, attackCd: 1.26, dropChance: 1.0
         },
         // MAP 2: Xích Diệm Cốc (Bãi Train Mới · Cấp 10–18)
         {
           kind: 'flame_wolf', name: 'Xích Hỏa Yêu Lang', element: 'Mộc Linh', spriteKey: 'flameWolf',
-          level: 10, tier: 4, maxHp: 13500, atk: 115, armor: 195, exp: 520,
-          speed: 2.35, aggroRange: 4.8, attackRange: 1.25, attackCd: 1.08, dropChance: 0.90
+          level: 10, tier: 4, maxHp: 18500, atk: 160, armor: 250, exp: 600,
+          speed: 2.38, aggroRange: 4.9, attackRange: 1.25, attackCd: 1.05, dropChance: 0.90
         },
         {
           kind: 'molten_guard', name: 'Viêm Giáp Ma Tướng', element: 'Hàn Thiết', spriteKey: 'moltenGuard',
-          level: 13, tier: 5, maxHp: 24000, atk: 162, armor: 270, exp: 860,
-          speed: 1.9, aggroRange: 4.6, attackRange: 1.4, attackCd: 1.25, dropChance: 0.93
+          level: 13, tier: 5, maxHp: 34000, atk: 225, armor: 345, exp: 980,
+          speed: 1.94, aggroRange: 4.7, attackRange: 1.4, attackCd: 1.20, dropChance: 0.93
         },
         {
           kind: 'blood_blade', name: 'Huyết Ảnh Kiếm Khách', element: 'U Ảnh', spriteKey: 'assassin', tint: 'crimson',
-          level: 15, tier: 6, maxHp: 34000, atk: 198, armor: 310, exp: 1200,
-          speed: 2.3, aggroRange: 5.0, attackRange: 1.38, attackCd: 1.05, dropChance: 0.95
+          level: 15, tier: 6, maxHp: 48000, atk: 278, armor: 395, exp: 1380,
+          speed: 2.34, aggroRange: 5.1, attackRange: 1.38, attackCd: 1.02, dropChance: 0.95
         },
         {
           kind: 'boss_flame', name: 'Cổ Long Viêm Đế', isBoss: true, element: 'Hàn Thiết', spriteKey: 'flameEmperor',
-          level: 18, tier: 7, maxHp: 115000, atk: 268, armor: 395, exp: 4400,
-          speed: 2.0, aggroRange: 5.4, attackRange: 1.85, attackCd: 1.26, dropChance: 1.0
+          level: 18, tier: 7, maxHp: 175000, atk: 385, armor: 510, exp: 5200,
+          speed: 2.06, aggroRange: 5.5, attackRange: 1.88, attackCd: 1.20, dropChance: 1.0
         },
         // MAP 3: Kim Lôi Sơn Trang (Bí Cảnh · Cấp 16–24)
         {
           kind: 'tk_guard', name: 'Kim Lôi Hộ Vệ', element: 'Hàn Thiết', spriteKey: 'assassin', tint: 'gold',
-          level: 16, tier: 6, maxHp: 40000, atk: 220, armor: 350, exp: 1550,
-          speed: 2.25, aggroRange: 5.0, attackRange: 1.4, attackCd: 1.08, dropChance: 0.95
+          level: 16, tier: 6, maxHp: 56000, atk: 315, armor: 445, exp: 1800,
+          speed: 2.28, aggroRange: 5.1, attackRange: 1.4, attackCd: 1.04, dropChance: 0.95
         },
         {
           kind: 'tk_golem', name: 'Kim Lôi Cơ Quan Nhân', element: 'Hàn Thiết', spriteKey: 'moltenGuard', tint: 'gold',
-          level: 19, tier: 7, maxHp: 66000, atk: 275, armor: 440, exp: 2350,
-          speed: 1.85, aggroRange: 4.8, attackRange: 1.5, attackCd: 1.24, dropChance: 0.97
+          level: 19, tier: 7, maxHp: 95000, atk: 395, armor: 560, exp: 2750,
+          speed: 1.9, aggroRange: 4.9, attackRange: 1.5, attackCd: 1.18, dropChance: 0.97
         },
         {
           kind: 'boss_tk', name: 'Kim Lôi Trang Chủ', isBoss: true, element: 'Hàn Thiết', spriteKey: 'flameEmperor', tint: 'gold',
-          level: 22, tier: 8, maxHp: 225000, atk: 360, armor: 520, exp: 8800,
-          speed: 2.1, aggroRange: 5.6, attackRange: 1.9, attackCd: 1.20, dropChance: 1.0
+          level: 22, tier: 8, maxHp: 340000, atk: 520, armor: 660, exp: 10500,
+          speed: 2.16, aggroRange: 5.7, attackRange: 1.92, attackCd: 1.14, dropChance: 1.0
         },
         // MAP 4: Huyết Ngục Thâm Uyên (Siêu Cấp · Cấp 25–35)
         {
           kind: 'abyss_wolf', name: 'U Minh Huyết Lang', element: 'U Ảnh', spriteKey: 'flameWolf', tint: 'violet',
-          level: 25, tier: 8, maxHp: 92000, atk: 340, armor: 540, exp: 3200,
-          speed: 2.45, aggroRange: 5.2, attackRange: 1.32, attackCd: 1.02, dropChance: 0.97
+          level: 25, tier: 8, maxHp: 138000, atk: 485, armor: 690, exp: 3800,
+          speed: 2.48, aggroRange: 5.3, attackRange: 1.32, attackCd: 1.0, dropChance: 0.97
         },
         {
           kind: 'abyss_warden', name: 'Huyết Ngục Ma Tướng', isElite: true, element: 'Hàn Thiết', spriteKey: 'moltenGuard', tint: 'obsidian',
-          level: 28, tier: 8, maxHp: 145000, atk: 410, armor: 640, exp: 4600,
-          speed: 1.98, aggroRange: 5.0, attackRange: 1.52, attackCd: 1.18, dropChance: 0.99
+          level: 28, tier: 8, maxHp: 225000, atk: 590, armor: 810, exp: 5400,
+          speed: 2.02, aggroRange: 5.1, attackRange: 1.52, attackCd: 1.14, dropChance: 0.99
         },
         {
           kind: 'abyss_blade', name: 'Tu La Kiếm Ma', isElite: true, element: 'U Ảnh', spriteKey: 'assassin', tint: 'violet',
-          level: 31, tier: 9, maxHp: 198000, atk: 475, armor: 710, exp: 6200,
-          speed: 2.38, aggroRange: 5.4, attackRange: 1.46, attackCd: 1.0, dropChance: 1.0
+          level: 31, tier: 9, maxHp: 310000, atk: 695, armor: 900, exp: 7400,
+          speed: 2.42, aggroRange: 5.5, attackRange: 1.46, attackCd: 0.96, dropChance: 1.0
         },
         {
           kind: 'boss_abyss', name: 'Cửu U Ma Đế', isBoss: true, element: 'Hàn Thiết', spriteKey: 'flameEmperor', tint: 'violet',
-          level: 35, tier: 9, maxHp: 560000, atk: 590, armor: 820, exp: 16500,
-          speed: 2.18, aggroRange: 5.8, attackRange: 1.98, attackCd: 1.14, dropChance: 1.0
+          level: 35, tier: 9, maxHp: 860000, atk: 860, armor: 1040, exp: 20500,
+          speed: 2.22, aggroRange: 5.9, attackRange: 1.98, attackCd: 1.10, dropChance: 1.0
+        },
+        // MAP 5: Hàn Băng Tuyết Lĩnh (Tuyệt Địa · Cấp 36–46)
+        {
+          kind: 'frost_wolf', name: 'Tuyết Ảnh Yêu Lang', element: 'Mộc Linh', spriteKey: 'flameWolf', tint: 'frost',
+          level: 36, tier: 10, maxHp: 265000, atk: 680, armor: 920, exp: 8800,
+          speed: 2.52, aggroRange: 5.4, attackRange: 1.35, attackCd: 0.98, dropChance: 0.98
+        },
+        {
+          kind: 'frost_guard', name: 'Hàn Thiết Băng Vệ', isElite: true, element: 'Hàn Thiết', spriteKey: 'moltenGuard', tint: 'frost',
+          level: 39, tier: 10, maxHp: 420000, atk: 830, armor: 1080, exp: 12800,
+          speed: 2.08, aggroRange: 5.3, attackRange: 1.55, attackCd: 1.10, dropChance: 1.0
+        },
+        {
+          kind: 'frost_blade', name: 'Băng Hồn Kiếm Sứ', isElite: true, element: 'U Ảnh', spriteKey: 'assassin', tint: 'frost',
+          level: 42, tier: 11, maxHp: 580000, atk: 960, armor: 1200, exp: 17200,
+          speed: 2.48, aggroRange: 5.6, attackRange: 1.48, attackCd: 0.94, dropChance: 1.0
+        },
+        {
+          kind: 'boss_frost', name: 'Huyền Băng Kiếm Đế', isBoss: true, element: 'Hàn Thiết', spriteKey: 'flameEmperor', tint: 'frost',
+          level: 46, tier: 11, maxHp: 1800000, atk: 1240, armor: 1380, exp: 42000,
+          speed: 2.28, aggroRange: 6.0, attackRange: 2.02, attackCd: 1.06, dropChance: 1.0
+        },
+        // MAP 6: Thiên Ma Cấm Đỉnh (Tối Thượng · Cấp 48–60)
+        {
+          kind: 'demon_hound', name: 'Phần Thiên Ma Lang', element: 'U Ảnh', spriteKey: 'flameWolf', tint: 'hellfire',
+          level: 48, tier: 12, maxHp: 520000, atk: 1040, armor: 1260, exp: 20500,
+          speed: 2.58, aggroRange: 5.5, attackRange: 1.38, attackCd: 0.94, dropChance: 1.0
+        },
+        {
+          kind: 'demon_titan', name: 'Hắc Viêm Ma Tướng', isElite: true, element: 'Hàn Thiết', spriteKey: 'moltenGuard', tint: 'hellfire',
+          level: 52, tier: 12, maxHp: 820000, atk: 1260, armor: 1460, exp: 29500,
+          speed: 2.14, aggroRange: 5.5, attackRange: 1.58, attackCd: 1.06, dropChance: 1.0
+        },
+        {
+          kind: 'demon_reaper', name: 'Thiên Ma Huyết Sát', isElite: true, element: 'U Ảnh', spriteKey: 'assassin', tint: 'hellfire',
+          level: 56, tier: 13, maxHp: 1150000, atk: 1480, armor: 1620, exp: 39000,
+          speed: 2.54, aggroRange: 5.8, attackRange: 1.52, attackCd: 0.90, dropChance: 1.0
+        },
+        {
+          kind: 'boss_demon', name: 'Thiên Ma Chí Tôn', isBoss: true, element: 'Hàn Thiết', spriteKey: 'flameEmperor', tint: 'hellfire',
+          level: 60, tier: 13, maxHp: 3500000, atk: 1850, armor: 1880, exp: 96000,
+          speed: 2.34, aggroRange: 6.2, attackRange: 2.08, attackCd: 1.02, dropChance: 1.0
         }
       ];
 
@@ -5079,6 +5249,42 @@
           addPack(47.6, 7.8, 3, 13, 1.9);
 
           spawns.push([CAMP_CENTER.wx, CAMP_CENTER.wy, 14]);
+        } else if (activeMapId === 'bang_phong') {
+          // MAP 5: Hàn Băng Tuyết Lĩnh — Tuyết Ảnh Yêu Lang (15), Hàn Thiết Băng Vệ (16), Băng Hồn Kiếm Sứ (17), Boss Huyền Băng Kiếm Đế (18)
+          addPack(21.5, 36.0, 4, 15, 2.0);
+          addPack(15.2, 31.2, 4, 15, 2.2);
+          addPack(28.0, 35.2, 4, 15, 2.1);
+          addPack(18.8, 24.4, 3, 15, 1.9);
+
+          addPack(33.5, 27.0, 3, 16, 2.2);
+          addPack(26.6, 21.6, 3, 16, 2.2);
+          addPack(38.6, 33.2, 3, 16, 2.3);
+          addPack(34.4, 40.4, 3, 16, 2.0);
+
+          addPack(37.4, 16.0, 3, 17, 2.0);
+          addPack(37.8, 9.4, 3, 17, 2.0);
+          addPack(49.0, 15.6, 3, 17, 2.1);
+          addPack(47.4, 7.8, 3, 17, 1.9);
+
+          spawns.push([CAMP_CENTER.wx, CAMP_CENTER.wy, 18]);
+        } else if (activeMapId === 'thien_ma') {
+          // MAP 6: Thiên Ma Cấm Đỉnh — Phần Thiên Ma Lang (19), Hắc Viêm Ma Tướng (20), Thiên Ma Huyết Sát (21), Boss Thiên Ma Chí Tôn (22)
+          addPack(21.5, 36.2, 4, 19, 2.0);
+          addPack(15.2, 31.4, 4, 19, 2.2);
+          addPack(28.0, 35.4, 4, 19, 2.1);
+          addPack(18.6, 24.5, 3, 19, 1.9);
+
+          addPack(33.6, 27.2, 3, 20, 2.2);
+          addPack(26.4, 21.8, 3, 20, 2.2);
+          addPack(38.8, 33.4, 3, 20, 2.3);
+          addPack(34.5, 40.6, 3, 20, 2.0);
+
+          addPack(37.4, 16.2, 3, 21, 2.0);
+          addPack(37.8, 9.4, 3, 21, 2.0);
+          addPack(49.2, 15.6, 3, 21, 2.1);
+          addPack(47.6, 7.8, 3, 21, 1.9);
+
+          spawns.push([CAMP_CENTER.wx, CAMP_CENTER.wy, 22]);
         } else {
           // MAP 1: Mộc Khê Trấn & Hắc Phong Trại
           addPack(21.5, 36.2, 3, 0, 1.9);
@@ -5568,6 +5774,18 @@
           { kind: 'abyss_warden', name: 'Huyết Ngục Ma Tướng', goal: 6, wx: 33.6, wy: 27.2, exp: 7800, silver: 2300, tianShi: 6, tier: 8, minRarity: 'gold', potKind: 'pill', potQty: 3 },
           { kind: 'abyss_blade', name: 'Tu La Kiếm Ma', goal: 6, wx: 37.8, wy: 9.4, exp: 10500, silver: 3100, tianShi: 7, tier: 9, minRarity: 'gold', potKind: 'pill', potQty: 4 },
           { kind: 'boss_abyss', name: 'Cửu U Ma Đế', goal: 1, wx: 45, wy: 12, exp: 19500, silver: 5200, tianShi: 10, tier: 9, minRarity: 'gold', potKind: 'pill', potQty: 5 }
+        ],
+        bang_phong: [
+          { kind: 'frost_wolf', name: 'Tuyết Ảnh Yêu Lang', goal: 8, wx: 21.5, wy: 36.0, exp: 12800, silver: 3400, tianShi: 6, tier: 10, minRarity: 'purple', potKind: 'rejuv', potQty: 5 },
+          { kind: 'frost_guard', name: 'Hàn Thiết Băng Vệ', goal: 6, wx: 33.5, wy: 27.0, exp: 18500, silver: 4600, tianShi: 7, tier: 10, minRarity: 'gold', potKind: 'pill', potQty: 4 },
+          { kind: 'frost_blade', name: 'Băng Hồn Kiếm Sứ', goal: 6, wx: 37.8, wy: 9.4, exp: 25000, silver: 6000, tianShi: 8, tier: 11, minRarity: 'gold', potKind: 'pill', potQty: 4 },
+          { kind: 'boss_frost', name: 'Huyền Băng Kiếm Đế', goal: 1, wx: 44, wy: 12, exp: 48000, silver: 9500, tianShi: 12, tier: 11, minRarity: 'gold', potKind: 'pill', potQty: 6 }
+        ],
+        thien_ma: [
+          { kind: 'demon_hound', name: 'Phần Thiên Ma Lang', goal: 8, wx: 21.5, wy: 36.2, exp: 28000, silver: 6800, tianShi: 8, tier: 12, minRarity: 'gold', potKind: 'rejuv', potQty: 6 },
+          { kind: 'demon_titan', name: 'Hắc Viêm Ma Tướng', goal: 6, wx: 33.6, wy: 27.2, exp: 42000, silver: 9200, tianShi: 9, tier: 12, minRarity: 'gold', potKind: 'pill', potQty: 5 },
+          { kind: 'demon_reaper', name: 'Thiên Ma Huyết Sát', goal: 6, wx: 37.8, wy: 9.4, exp: 58000, silver: 12500, tianShi: 11, tier: 13, minRarity: 'gold', potKind: 'pill', potQty: 5 },
+          { kind: 'boss_demon', name: 'Thiên Ma Chí Tôn', goal: 1, wx: 45, wy: 12, exp: 110000, silver: 18000, tianShi: 15, tier: 13, minRarity: 'gold', potKind: 'pill', potQty: 8 }
         ]
       };
 
@@ -6171,7 +6389,7 @@
 
         const effArmor = Math.max(0, (mob.armor || 0) * (1 - stats.armorPenPct / 100));
         const armorMit = 135 / (135 + effArmor);
-        const bossToughness = mob.isBoss ? 0.78 : (mob.isElite ? 0.88 : 1.0);
+        const bossToughness = mob.isBoss ? 0.72 : (mob.isElite ? 0.82 : 1.0);
 
         const isCrit = !fromSetProc && Math.random() * 100 < stats.critPct;
         const critMult = isCrit ? (stats.critDmgPct / 100) : 1.0;
@@ -6330,9 +6548,11 @@
         }
 
         // 1B. Thiên Thạch (Refining Stone) drops
-        const stoneChance = mob.isBoss ? 1.0 : (mob.isElite ? 0.52 : (0.14 + mob.tier * 0.03));
+        const stoneChance = mob.isBoss ? 1.0 : (mob.isElite ? 0.56 : (0.14 + mob.tier * 0.03));
         if (Math.random() < stoneChance) {
-          const qty = mob.isBoss ? (mob.tier >= 9 ? 5 : (mob.tier >= 7 ? 4 : 2)) : (mob.isElite ? 2 : (mob.tier >= 5 && Math.random() < 0.35 ? 2 : 1));
+          const qty = mob.isBoss
+            ? (mob.tier >= 12 ? 8 : (mob.tier >= 10 ? 6 : (mob.tier >= 9 ? 5 : (mob.tier >= 7 ? 4 : 2))))
+            : (mob.isElite ? (mob.tier >= 11 ? 3 : 2) : (mob.tier >= 5 && Math.random() < 0.35 ? 2 : 1));
           drops.push({
             id: 'loot_' + (nextEntityId++),
             kind: 'tianshi',
@@ -6345,7 +6565,7 @@
         }
 
         // 1C. Linh Thạch (Socket Gem) drops on elites & bosses
-        const gemChance = mob.isBoss ? (mob.tier >= 7 ? 1.0 : 0.65) : (mob.isElite ? 0.18 : (mob.tier >= 4 ? 0.075 : 0.025));
+        const gemChance = mob.isBoss ? (mob.tier >= 7 ? 1.0 : 0.65) : (mob.isElite ? 0.22 : (mob.tier >= 4 ? 0.075 : 0.025));
         if (Math.random() < gemChance) {
           const gKeys = Object.keys(LING_SHI_DEFS);
           const gId = gKeys[randInt(0, gKeys.length - 1)];
@@ -6391,12 +6611,12 @@
         // 3. Equipment (Tier-scaled across Maps 1–3; Kim Lôi Set drops in Xích Diệm Cốc & Kim Lôi Sơn Trang!)
         const preferSet = activeMapId === 'tang_kiem'
           ? 'tang_kiem'
-          : (activeMapId === 'huyet_nguc'
+          : ((activeMapId === 'huyet_nguc' || activeMapId === 'bang_phong' || activeMapId === 'thien_ma')
             ? null
             : (activeMapId === 'xich_diem' && Math.random() < 0.55 ? 'tang_kiem' : null));
 
         if (mob.isBoss) {
-          if (activeMapId === 'tang_kiem' || activeMapId === 'huyet_nguc' || Math.random() < 0.62) {
+          if (activeMapId === 'tang_kiem' || activeMapId === 'huyet_nguc' || activeMapId === 'bang_phong' || activeMapId === 'thien_ma' || Math.random() < 0.62) {
             const setIt = generateSetItem(preferSet, mob.tier);
             drops.push({
               id: 'loot_' + (nextEntityId++),
@@ -6521,10 +6741,15 @@
 
       function shouldAutoSellItem(item, modeOverride) {
         if (!item || item.locked) return false;
-        const mode = modeOverride !== undefined ? modeOverride : (state.hero.autoSellMode || 'equipped');
+        const mode = modeOverride !== undefined ? modeOverride : (state.hero.autoSellMode || 'power');
         if (mode === 'off') return false;
         const rank = RARITY_RANK[item.rarity] ?? 0;
 
+        if (mode === 'power') {
+          const cur = state.hero.equipped[item.slot];
+          if (!cur) return false;
+          return getItemPowerScore(item) < getItemPowerScore(cur);
+        }
         if (mode === 'equipped') {
           const eq = state.hero.equipped;
           const cur = eq[item.slot];
@@ -6877,6 +7102,7 @@
               mob.wy = clamp(mob.homeY + rand(-0.9, 0.9), 1.5, MAP_SIZE - 2);
               mob.aggro = false;
               mob.hitFlash = 0;
+              mob.enraged = false;
               if (mob.isBoss) {
                 shockwaves.push({ wx: mob.wx, wy: mob.wy, radius: 0.3, maxRadius: 3.4, color: '#ef4444', life: 0.75, maxLife: 0.75 });
                 spawnBurstParticles(mob.wx, mob.wy, 22, '#ffd43b', 22, 95);
@@ -6893,13 +7119,27 @@
           if (mob.cdTimer > 0) mob.cdTimer = Math.max(0, mob.cdTimer - dt);
           if ((mob.slowTimer || 0) > 0) mob.slowTimer = Math.max(0, mob.slowTimer - dt);
 
+          // Boss Enrage (< 40% HP): +32% ATK & faster slam cadence!
+          if (mob.isBoss && !mob.enraged && mob.hp > 0 && mob.hp <= mob.maxHp * 0.4) {
+            mob.enraged = true;
+            shockwaves.push({ wx: mob.wx, wy: mob.wy, radius: 0.25, maxRadius: 3.8, color: '#ef4444', life: 0.65, maxLife: 0.65 });
+            spawnBurstParticles(mob.wx, mob.wy, 26, '#ef4444', 24, 115);
+            addFloatingText(mob.wx, mob.wy, '☠ CUỒNG BẠO!', '#ef4444', 1.38, '+32% Sát thương · Đánh nhanh hơn');
+            pushLog(`☠ [BOSS CUỒNG BẠO] ${mob.name} nổi giận dưới 40% máu — sát thương tăng mạnh!`, 'warn');
+          }
+
           // Helper: apply monster melee/cleave hit to hero (balanced defense mitigation)
           const applyHitToHero = (isBossHeavy = false) => {
             const heroMit = 140 / (140 + Math.max(0, stats.def * 1.15));
-            const isBossCrit = isBossHeavy && Math.random() < 0.25;
+            const enrageMult = (mob.isBoss && mob.enraged) ? 1.32 : 1.0;
+            const isBossCrit = isBossHeavy && Math.random() < 0.32;
+            const isEliteCrit = !isBossHeavy && !!mob.isElite && Math.random() < 0.22;
+            const strikeMult = isBossCrit
+              ? 1.55
+              : (isBossHeavy ? 1.32 : (isEliteCrit ? 1.35 : 1.0));
             let rawHit = Math.max(
               3,
-              Math.round(mob.atk * rand(0.88, 1.12) * (isBossCrit ? 1.38 : (isBossHeavy ? 1.12 : 1.0)) * heroMit * (1 - stats.elemResPct / 100))
+              Math.round(mob.atk * enrageMult * rand(0.88, 1.12) * strikeMult * heroMit * (1 - stats.elemResPct / 100))
             );
 
             if ((stats.setCounts.huyen_thiet || 0) >= 6 && h.hp < stats.maxHp * 0.4 && (h.ironBuffCd || 0) <= 0) {
@@ -6913,7 +7153,7 @@
               const reflect = Math.max(2, Math.round(rawHit * 0.2));
               rawHit = Math.max(1, Math.round(rawHit * 0.7));
               mob.hp = Math.max(0, mob.hp - reflect);
-              addFloatingText(mob.wx, mob.wy, `-${reflect}`, '#fde047', 0.9, 'Phản Chấn');
+              addFloatingText(mob.wx, mob.wy, `-${reflect}`, '#fde047', 0.9, 'Phản Đòn');
               if (mob.hp <= 0) handleMonsterDeath(mob);
             }
 
@@ -6925,7 +7165,8 @@
 
             if (rawHit > 0) {
               h.hp = Math.max(0, h.hp - rawHit);
-              addFloatingText(h.wx, h.wy, `-${rawHit}`, isBossCrit ? '#fb7185' : '#f87171', isBossCrit ? 1.2 : 1.0, isBossCrit ? 'Trọng Kích!' : '');
+              const isHeavyCrit = isBossCrit || isEliteCrit;
+              addFloatingText(h.wx, h.wy, `-${rawHit}`, isHeavyCrit ? '#fb7185' : '#f87171', isHeavyCrit ? 1.22 : 1.0, isHeavyCrit ? 'Chí mạng!' : '');
             } else {
               addFloatingText(h.wx, h.wy, 'Hấp thụ', '#7dd3fc', 0.88);
             }
@@ -6973,7 +7214,7 @@
             mob.facing = snapIso8Dir(mob.telegraphAngle || mob.facing);
             if (mob.telegraphTimer <= 0) {
               // Execute heavy slam cleave right as telegraph fills to 100%
-              mob.cdTimer = mob.attackCd + 0.35;
+              mob.cdTimer = (mob.attackCd + 0.35) * (mob.enraged ? 0.82 : 1.0);
               mob.attackMaxAnim = 0.32;
               mob.attackAnim = 0.32;
               const cleaveAng = mob.telegraphAngle || mob.facing;
@@ -7422,11 +7663,11 @@
       }
 
       function renderVisibleTerrain() {
-        // Seamless Full-Viewport Terrain (Map-Aware: Mộc Khê / Xích Diệm Cốc / Kim Lôi Sơn Trang / Huyết Ngục)
+        // Seamless Full-Viewport Terrain (Map-Aware across all 6 maps)
         let activeBaseTex = groundTex.grass;
-        if ((activeMapId === 'xich_diem' || activeMapId === 'huyet_nguc') && groundTex.volcanic && groundTex.volcanic.ready && groundTex.volcanic.pattern) {
+        if ((activeMapId === 'xich_diem' || activeMapId === 'huyet_nguc' || activeMapId === 'thien_ma') && groundTex.volcanic && groundTex.volcanic.ready && groundTex.volcanic.pattern) {
           activeBaseTex = groundTex.volcanic;
-        } else if (activeMapId === 'tang_kiem' && groundTex.tangkiem && groundTex.tangkiem.ready && groundTex.tangkiem.pattern) {
+        } else if ((activeMapId === 'tang_kiem' || activeMapId === 'bang_phong') && groundTex.tangkiem && groundTex.tangkiem.ready && groundTex.tangkiem.pattern) {
           activeBaseTex = groundTex.tangkiem;
         }
 
@@ -7446,6 +7687,12 @@
           if (activeMapId === 'huyet_nguc') {
             ctx.fillStyle = 'rgba(42, 10, 48, 0.34)';
             ctx.fillRect(-offX - 16, -offY - 16, viewW + 32, viewH + 32);
+          } else if (activeMapId === 'bang_phong') {
+            ctx.fillStyle = 'rgba(14, 52, 92, 0.34)';
+            ctx.fillRect(-offX - 16, -offY - 16, viewW + 32, viewH + 32);
+          } else if (activeMapId === 'thien_ma') {
+            ctx.fillStyle = 'rgba(92, 12, 10, 0.32)';
+            ctx.fillRect(-offX - 16, -offY - 16, viewW + 32, viewH + 32);
           }
           ctx.restore();
 
@@ -7458,11 +7705,15 @@
           ctx.lineTo(c2.x, c2.y);
           ctx.lineTo(c1.x, c1.y);
           ctx.closePath();
-          ctx.fillStyle = activeMapId === 'huyet_nguc'
-            ? 'rgba(34, 8, 42, 0.52)'
-            : (activeMapId === 'xich_diem'
-              ? 'rgba(38, 14, 10, 0.44)'
-              : (activeMapId === 'tang_kiem' ? 'rgba(20, 24, 34, 0.42)' : 'rgba(20, 32, 18, 0.36)'));
+          ctx.fillStyle = activeMapId === 'thien_ma'
+            ? 'rgba(56, 8, 8, 0.54)'
+            : (activeMapId === 'bang_phong'
+              ? 'rgba(10, 28, 48, 0.48)'
+              : (activeMapId === 'huyet_nguc'
+                ? 'rgba(34, 8, 42, 0.52)'
+                : (activeMapId === 'xich_diem'
+                  ? 'rgba(38, 14, 10, 0.44)'
+                  : (activeMapId === 'tang_kiem' ? 'rgba(20, 24, 34, 0.42)' : 'rgba(20, 32, 18, 0.36)'))));
           ctx.fill('evenodd');
           ctx.restore();
 
@@ -9026,23 +9277,24 @@
 
         // BOSS THỦ LĨNH GOLDEN-CRIMSON AURA RING BENEATH FEET
         if (isBoss) {
-          const bossPulse = 1 + Math.sin(time * (isTelegraphing ? 12 : 4.5)) * 0.07;
+          const isEnraged = !!mob.enraged;
+          const bossPulse = 1 + Math.sin(time * (isTelegraphing || isEnraged ? 11 : 4.5)) * 0.08;
           ctx.save();
           ctx.translate(p.x, p.y + 3);
           ctx.scale(1, 0.48);
-          const auraGrad = ctx.createRadialGradient(0, 0, 8, 0, 0, 54 * bossPulse);
-          auraGrad.addColorStop(0, isTelegraphing ? 'rgba(239, 68, 68, 0.56)' : 'rgba(255, 212, 59, 0.42)');
-          auraGrad.addColorStop(0.55, 'rgba(239, 68, 68, 0.28)');
+          const auraGrad = ctx.createRadialGradient(0, 0, 8, 0, 0, 56 * bossPulse);
+          auraGrad.addColorStop(0, (isTelegraphing || isEnraged) ? 'rgba(239, 68, 68, 0.62)' : 'rgba(255, 212, 59, 0.42)');
+          auraGrad.addColorStop(0.55, 'rgba(239, 68, 68, 0.30)');
           auraGrad.addColorStop(1, 'rgba(220, 38, 38, 0)');
           ctx.fillStyle = auraGrad;
           ctx.beginPath();
-          ctx.arc(0, 0, 54 * bossPulse, 0, Math.PI * 2);
+          ctx.arc(0, 0, 56 * bossPulse, 0, Math.PI * 2);
           ctx.fill();
 
           ctx.save();
-          ctx.rotate(time * 1.4);
-          ctx.strokeStyle = isTelegraphing ? 'rgba(248, 113, 113, 0.96)' : 'rgba(255, 212, 59, 0.92)';
-          ctx.lineWidth = 3.2;
+          ctx.rotate(time * (isEnraged ? 2.4 : 1.4));
+          ctx.strokeStyle = (isTelegraphing || isEnraged) ? 'rgba(248, 113, 113, 0.96)' : 'rgba(255, 212, 59, 0.92)';
+          ctx.lineWidth = isEnraged ? 3.8 : 3.2;
           ctx.setLineDash([14, 8]);
           ctx.beginPath();
           ctx.arc(0, 0, 44 * bossPulse, 0, Math.PI * 2);
@@ -9050,7 +9302,7 @@
           ctx.setLineDash([]);
           for (let k = 0; k < 6; k++) {
             const a = (k * Math.PI * 2) / 6;
-            ctx.fillStyle = '#fef08a';
+            ctx.fillStyle = isEnraged ? '#fca5a5' : '#fef08a';
             ctx.beginPath();
             ctx.arc(Math.cos(a) * 44 * bossPulse, Math.sin(a) * 44 * bossPulse, 3.6, 0, Math.PI * 2);
             ctx.fill();
@@ -9154,6 +9406,10 @@
             ctx.filter = 'hue-rotate(255deg) saturate(1.45) brightness(1.04)';
           } else if (mob.tint === 'obsidian') {
             ctx.filter = 'hue-rotate(225deg) saturate(1.15) contrast(1.16) brightness(0.92)';
+          } else if (mob.tint === 'frost') {
+            ctx.filter = 'hue-rotate(175deg) saturate(1.38) brightness(1.12)';
+          } else if (mob.tint === 'hellfire') {
+            ctx.filter = 'sepia(0.55) saturate(2.5) hue-rotate(-32deg) brightness(1.06)';
           }
 
           ctx.drawImage(
@@ -10662,20 +10918,20 @@
       }
 
       const STAT_LABELS_VI = {
-        maxHp: { label: 'Huyết Khí', suffix: '' },
-        maxMp: { label: 'Linh Nguyên', suffix: '' },
-        atk: { label: 'Võ Lực', suffix: '' },
-        fireDmg: { label: 'Diễm Sát', suffix: '' },
-        def: { label: 'Hộ Giáp', suffix: '' },
-        atkSpeedPct: { label: 'Xuất Chiêu', suffix: '%' },
-        critPct: { label: 'Bạo Kích', suffix: '%' },
-        critDmgPct: { label: 'Bạo Thương', suffix: '%' },
-        armorPenPct: { label: 'Xuyên Giáp', suffix: '%' },
-        cdrPct: { label: 'Hồi Khí', suffix: '%' },
-        elemResPct: { label: 'Ngự Linh', suffix: '%' },
-        lifeStealPct: { label: 'Hấp Huyết', suffix: '%' },
-        manaStealPct: { label: 'Hấp Linh', suffix: '%' },
-        moveSpeedPct: { label: 'Khinh Thân', suffix: '%' }
+        maxHp: { label: 'Máu', suffix: '' },
+        maxMp: { label: 'Năng lượng', suffix: '' },
+        atk: { label: 'Công vật lý', suffix: '' },
+        fireDmg: { label: 'Công lửa', suffix: '' },
+        def: { label: 'Giáp', suffix: '' },
+        atkSpeedPct: { label: 'Tốc đánh', suffix: '%' },
+        critPct: { label: 'Tỉ lệ chí mạng', suffix: '%' },
+        critDmgPct: { label: 'ST chí mạng', suffix: '%' },
+        armorPenPct: { label: 'Xuyên giáp', suffix: '%' },
+        cdrPct: { label: 'Giảm hồi chiêu', suffix: '%' },
+        elemResPct: { label: 'Kháng phép', suffix: '%' },
+        lifeStealPct: { label: 'Hút máu', suffix: '%' },
+        manaStealPct: { label: 'Hút năng lượng', suffix: '%' },
+        moveSpeedPct: { label: 'Tốc chạy', suffix: '%' }
       };
 
       const STAT_POWER_WEIGHT = {
@@ -10799,7 +11055,8 @@
                   deltaHtml = formatDeltaBadge(af.value - eqRefVal, af.suffix || '');
                 }
               }
-              return `<div class="${baseLineCls}${newCls} tt-stat-row"><span>${af.label} +${af.value}${af.suffix}</span>${deltaHtml}</div>`;
+              const afLabel = (STAT_LABELS_VI[af.key] && STAT_LABELS_VI[af.key].label) || af.label;
+              return `<div class="${baseLineCls}${newCls} tt-stat-row"><span>${afLabel} +${af.value}${af.suffix}</span>${deltaHtml}</div>`;
             }).join('') +
             `</div>`;
         }
@@ -10844,10 +11101,10 @@
         let refineBonusHtml = '';
         const refLv = item.refine || 0;
         if (refLv >= 7) {
-          refineBonusHtml += `<div class="refine-bonus-tt">★ Kích hoạt Cường Hóa +7: +4% Võ Lực · +70 Huyết Khí</div>`;
+          refineBonusHtml += `<div class="refine-bonus-tt">★ Kích hoạt Cường Hóa +7: +4% Công vật lý · +70 Máu</div>`;
         }
         if (refLv >= 10) {
-          refineBonusHtml += `<div class="refine-bonus-tt" style="color:#fb923c;">✦ Kích hoạt Cường Hóa +10: +8% Bạo Thương · +4% Xuyên Giáp</div>`;
+          refineBonusHtml += `<div class="refine-bonus-tt" style="color:#fb923c;">✦ Kích hoạt Cường Hóa +10: +8% ST chí mạng · +4% Xuyên giáp</div>`;
         }
         let socketHtml = '';
         if (item.socketGem && LING_SHI_DEFS[item.socketGem]) {
@@ -10856,6 +11113,7 @@
         }
 
         const cardCls = `tt-card ${isEquippedCard ? 'equipped-card' : 'bag-card'} rarity-${item.rarity || 'white'}`;
+        const baseLabelText = STAT_LABELS_VI[item.baseStat] ? `${STAT_LABELS_VI[item.baseStat].label} cơ bản` : item.baseLabel;
 
         return `
           <div class="${cardCls}">
@@ -10866,7 +11124,7 @@
             <div class="tt-name ${item.rarity}">${titlePrefix}${item.name}${refTag}${titleSuffix}</div>
             <div class="tt-type" style="${item.rarity === 'gold' ? 'color:#f5cd6a;' : (item.rarity === 'mythic' ? 'color:#fda4af;' : '')}">${item.slotLabel} · ${rarityText} · Bậc ${item.tier}${lockTag}</div>
             <div class="tt-base${baseIsNew ? ' is-new-stat' : ''} tt-stat-row">
-              <span>${item.baseLabel}: +${item.baseValue}${suffix}</span>
+              <span>${baseLabelText}: +${item.baseValue}${suffix}</span>
               ${baseDeltaHtml}
             </div>
             ${magicHtml}
@@ -11136,10 +11394,10 @@
         const quickEl = document.getElementById('pd-quick-stats');
         if (quickEl) {
           quickEl.innerHTML = `
-            <div><span class="pd-qstat-k">Huyết Khí</span><span class="pd-qstat-v">${stats.maxHp}</span></div>
-            <div><span class="pd-qstat-k">Võ Lực</span><span class="pd-qstat-v fire">${stats.atk}</span></div>
-            <div><span class="pd-qstat-k">Diễm Sát</span><span class="pd-qstat-v gold">${stats.fireDmg}</span></div>
-            <div><span class="pd-qstat-k">Hộ Giáp</span><span class="pd-qstat-v">${stats.def}</span></div>
+            <div><span class="pd-qstat-k">Máu</span><span class="pd-qstat-v">${stats.maxHp}</span></div>
+            <div><span class="pd-qstat-k">Công vật lý</span><span class="pd-qstat-v fire">${stats.atk}</span></div>
+            <div><span class="pd-qstat-k">Công lửa</span><span class="pd-qstat-v gold">${stats.fireDmg}</span></div>
+            <div><span class="pd-qstat-k">Giáp</span><span class="pd-qstat-v">${stats.def}</span></div>
           `;
         }
 
@@ -11163,7 +11421,7 @@
               ? `<span class="pd-corner-tag">${PAPERDOLL_LABELS[slotKey]}</span>`
               : '';
             const horseInfo = slotKey === 'horse'
-              ? `<div class="pd-horse-info"><span class="pd-horse-label">${item.name}</span><span class="pd-horse-speed tabular">+${item.baseValue}% Khinh Thân</span></div>`
+              ? `<div class="pd-horse-info"><span class="pd-horse-label">${item.name}</span><span class="pd-horse-speed tabular">+${item.baseValue}% Tốc chạy</span></div>`
               : '';
             node.innerHTML =
               (showRing ? getGoldOrbitRingSvg() : '') +
@@ -11279,7 +11537,7 @@
         // Sync Auto-Sell dropdown
         const selAutoSell = document.getElementById('sel-auto-sell');
         if (selAutoSell) {
-          selAutoSell.value = h.autoSellMode || 'equipped';
+          selAutoSell.value = h.autoSellMode || 'power';
         }
 
         // Update Selected Bag Item Action Bar
@@ -11291,7 +11549,7 @@
           if (selItem) {
             const rm = RARITY_META[selItem.rarity] || RARITY_META.white;
             selBar.classList.add('visible');
-            selNameEl.textContent = `${selItem.name} (${selItem.slotLabel})`;
+            selNameEl.textContent = `${selItem.name}${selItem.refine > 0 ? ' (+' + selItem.refine + ')' : ''} (${selItem.slotLabel})`;
             selNameEl.style.color = rm.color;
             selSellBtn.textContent = `Bán (+${selItem.price}B)`;
           } else {
@@ -11314,7 +11572,7 @@
             cell.innerHTML = (hasRing ? getGoldOrbitRingSvg() : '') +
               getItemIconSvg(item.slot, item.rarity === 'mythic' ? 'gold' : item.rarity) +
               `<span class="cell-tag">${item.slotLabel}</span>` +
-              (item.affixes.length > 0 ? `<span class="cell-lines-mark">+${item.affixes.length}</span>` : '');
+              (item.refine > 0 ? `<span class="cell-lines-mark">+${item.refine}</span>` : '');
             cell.addEventListener('mouseenter', e => {
               showTooltip(item, e, false, {
                 pinned: state.selectedBagIndex === i,
@@ -11367,17 +11625,17 @@
           .join(', ') || 'Chưa kích hoạt';
 
         const rows = [
-          ['Môn phái · Ngũ Linh', 'Hỏa Vân Môn · Xích Diễm', 'fire'],
+          ['Môn phái · Hệ', 'Hỏa Vân Môn · Lửa', 'fire'],
           ['Cấp độ · Lực chiến', `Cấp ${h.level} · ${stats.combatPower}`, 'gold'],
-          ['Huyết Khí', `${Math.round(h.hp)} / ${stats.maxHp}`, ''],
-          ['Linh Nguyên', `${Math.round(h.mp)} / ${stats.maxMp}`, ''],
-          ['Võ Lực · Diễm Sát', `${stats.atk} + ${stats.fireDmg} Diễm`, 'fire'],
-          ['Hộ Giáp · Ngự Linh', `${stats.def} · ${stats.elemResPct}%`, ''],
-          ['Bạo Kích · Bạo Thương', `${stats.critPct}% · ${stats.critDmgPct}%`, 'gold'],
-          ['Xuyên Giáp · Hồi Khí', `${stats.armorPenPct}% · -${stats.cdrPct}% CD`, 'blue'],
-          ['Xuất Chiêu · Khinh Thân', `+${stats.atkSpeedPct}% · +${stats.moveSpeedPct}%`, 'blue'],
-          ['Hấp Huyết · Hấp Linh', `${stats.lifeStealPct}% HP · ${stats.manaStealPct}% MP`, 'blue'],
-          ['Ấn Ký Bộ kích hoạt', activeSetsText, 'gold'],
+          ['Máu (HP)', `${Math.round(h.hp)} / ${stats.maxHp}`, ''],
+          ['Năng lượng (MP)', `${Math.round(h.mp)} / ${stats.maxMp}`, ''],
+          ['Công vật lý · Công lửa', `${stats.atk} + ${stats.fireDmg} Lửa`, 'fire'],
+          ['Giáp · Kháng phép', `${stats.def} · ${stats.elemResPct}%`, ''],
+          ['Tỉ lệ chí mạng · ST chí mạng', `${stats.critPct}% · ${stats.critDmgPct}%`, 'gold'],
+          ['Xuyên giáp · Giảm hồi chiêu', `${stats.armorPenPct}% · -${stats.cdrPct}% CD`, 'blue'],
+          ['Tốc đánh · Tốc chạy', `+${stats.atkSpeedPct}% · +${stats.moveSpeedPct}%`, 'blue'],
+          ['Hút máu · Hút năng lượng', `${stats.lifeStealPct}% HP · ${stats.manaStealPct}% MP`, 'blue'],
+          ['Bộ trang bị kích hoạt', activeSetsText, 'gold'],
           ['Quái đã tiêu diệt', `${h.kills}`, '']
         ];
 
@@ -11394,10 +11652,10 @@
 
         const potList = document.getElementById('potential-list');
         const pots = [
-          { key: 'str', name: 'Lực Đạo', desc: 'Tăng Võ Lực cơ bản' },
-          { key: 'dex', name: 'Linh Mẫn', desc: 'Tăng Bạo Kích & Xuất Chiêu' },
-          { key: 'vit', name: 'Căn Cốt', desc: 'Tăng Huyết Khí & Hộ Giáp' },
-          { key: 'ene', name: 'Nguyên Khí', desc: 'Tăng Linh Nguyên & Diễm Sát' }
+          { key: 'str', name: 'Sức Mạnh', desc: 'Tăng Công vật lý cơ bản' },
+          { key: 'dex', name: 'Nhanh Nhẹn', desc: 'Tăng Tỉ lệ chí mạng & Tốc đánh' },
+          { key: 'vit', name: 'Thể Lực', desc: 'Tăng Máu & Giáp' },
+          { key: 'ene', name: 'Trí Lực', desc: 'Tăng Năng lượng & Công lửa' }
         ];
 
         potList.innerHTML = '';
@@ -11615,7 +11873,7 @@
             <div class="sk-meta tabular">
               <span>${mLv >= 10 ? 'Đã Viên Mãn' : `Tu luyện: ${sb.exp || 0}/${mNext}`}</span>
               <span>·</span>
-              <span style="color:#f5cd6a;">+${mLv * 6} Võ Lực · +${mLv * 8} Diễm Sát · +${mLv * 35} HP · +${mLv}% Bạo</span>
+              <span style="color:#f5cd6a;">+${mLv * 6} Công vật lý · +${mLv * 8} Công lửa · +${mLv * 35} Máu · +${mLv}% Chí mạng</span>
             </div>
             <div style="font-size:10.5px; color:#fbbf24; font-weight:700;">Yếu Quyết Đang Dán (chọn 1 trong 3):</div>
             <div class="manual-precept-row">
@@ -12188,23 +12446,23 @@
       selAutoSellEl.addEventListener('change', () => {
         state.hero.autoSellMode = selAutoSellEl.value;
         const labels = {
-          equipped: 'tự bán đồ thấp hơn trang bị đang mặc',
+          power: 'tự bán đồ có Lực Chiến yếu hơn đồ đang mặc',
+          equipped: 'tự bán đồ phẩm chất thấp hơn trang bị đang mặc',
           blue: 'tự bán đồ dưới Tinh Phẩm (Phàm)',
           purple: 'tự bán đồ dưới Linh Phẩm (Phàm + Tinh)',
           gold: 'tự bán đồ dưới Tuyệt Phẩm',
           off: 'đã TẮT tự bán đồ'
         };
-        pushLog(`Cập nhật bộ lọc nhặt đồ: ${labels[state.hero.autoSellMode] || state.hero.autoSellMode}.`, 'gold');
+        pushLog(`Cập nhật bộ lọc tự bán: ${labels[state.hero.autoSellMode] || state.hero.autoSellMode}.`, 'gold');
         saveGame();
       });
 
       document.getElementById('btn-sell-white').addEventListener('click', () => {
         const h = state.hero;
-        const activeMode = (h.autoSellMode && h.autoSellMode !== 'off') ? h.autoSellMode : 'equipped';
         let earned = 0;
         let soldCount = 0;
         h.bag = h.bag.filter(it => {
-          if (shouldAutoSellItem(it, activeMode)) {
+          if (shouldAutoSellItem(it, 'power')) {
             earned += it.price;
             soldCount++;
             return false;
@@ -12212,12 +12470,13 @@
           return true;
         });
         if (soldCount === 0) {
-          pushLog('Không có trang bị phẩm chất thấp hơn nào trong Hành Trang.');
+          pushLog('Không có trang bị chưa khóa nào có Lực Chiến yếu hơn đồ đang mặc.');
           return;
         }
+        state.selectedBagIndex = null;
         h.silver += earned;
         Sound.coin();
-        pushLog(`Đã bán nhanh ${soldCount} món phẩm thấp, thu về +${earned} Bạc!`, 'gold');
+        pushLog(`Đã tự bán ${soldCount} món Lực Chiến yếu hơn đồ đang mặc, thu về +${earned} Bạc!`, 'gold');
         renderInventory();
         updateHUD();
         saveGame();
@@ -12242,7 +12501,7 @@
         if (locEl) locEl.textContent = `${curDef.name} (${curDef.recLevel})`;
 
         gridEl.innerHTML = '';
-        for (const mapId of ['moc_khe', 'xich_diem', 'tang_kiem', 'huyet_nguc']) {
+        for (const mapId of ['moc_khe', 'xich_diem', 'tang_kiem', 'huyet_nguc', 'bang_phong', 'thien_ma']) {
           const m = WORLD_MAPS[mapId];
           const isCur = activeMapId === mapId;
           const travelCost = m.travelCost || 0;
@@ -12431,6 +12690,123 @@
         saveGame();
       }
 
+      function getForgeCraftTier() {
+        const h = state.hero;
+        const mapTierById = {
+          moc_khe: 4,
+          xich_diem: 7,
+          tang_kiem: 8,
+          huyet_nguc: 9,
+          bang_phong: 11,
+          thien_ma: 13
+        };
+        let highestGearTier = 3;
+        for (const k of VALID_EQUIP_SLOTS) {
+          const it = h.equipped[k];
+          if (it && (it.tier || 1) > highestGearTier) highestGearTier = it.tier;
+        }
+        for (const it of h.bag) {
+          if (it && (it.tier || 1) > highestGearTier) highestGearTier = it.tier;
+        }
+        const lvTier = Math.ceil(h.level / 3) + 2;
+        const mapTier = mapTierById[activeMapId] || 4;
+        return clamp(Math.max(lvTier, mapTier, highestGearTier), 3, 13);
+      }
+
+      const FORGE_CUSTOM_COST = 2200;
+      const forgeCustomCfg = {
+        setId: 'phan_thien',
+        slot: 'weapon',
+        opts: ['atk', 'fireDmg', 'critDmgPct', 'armorPenPct']
+      };
+
+      const CUSTOM_AFFIX_ORDER = [
+        'atk', 'fireDmg', 'critPct', 'critDmgPct', 'armorPenPct',
+        'atkSpeedPct', 'cdrPct', 'lifeStealPct', 'manaStealPct',
+        'maxHp', 'maxMp', 'def', 'elemResPct'
+      ];
+
+      function getCustomAffixPool() {
+        const byKey = {};
+        for (const d of BLUE_AFFIX_POOL) byKey[d.key] = d;
+        for (const d of TACTICAL_AFFIX_POOL) byKey[d.key] = d;
+        return CUSTOM_AFFIX_ORDER.map(k => byKey[k]).filter(Boolean);
+      }
+
+      function getAffixTierRange(def, tier) {
+        return {
+          min: def.min + (tier - 1) * Math.floor(def.scalePerTier * 0.5),
+          max: def.max + (tier - 1) * def.scalePerTier
+        };
+      }
+
+      function generateCustomSetItem(setId, slotKey, optKeys, tier) {
+        const chosenSet = SET_DEFS[setId] || SET_DEFS.phan_thien;
+        const piece = (slotKey && slotKey !== 'random'
+          ? chosenSet.pieces.find(p => p.slot === slotKey)
+          : null) || chosenSet.pieces[randInt(0, chosenSet.pieces.length - 1)];
+        const finalTier = Math.max(tier, setId === 'tang_kiem' ? 4 : 3);
+        const baseValue = piece.baseVal + (finalTier - 1) * (piece.baseStat.endsWith('Pct') ? 2 : 6);
+        const poolMap = {};
+        for (const d of getCustomAffixPool()) poolMap[d.key] = d;
+        const affixes = [];
+        for (const k of optKeys) {
+          const def = poolMap[k];
+          if (!def) continue;
+          const r = getAffixTierRange(def, finalTier);
+          affixes.push({
+            key: def.key,
+            label: def.label,
+            value: randInt(r.min, r.max),
+            suffix: def.suffix
+          });
+        }
+        return {
+          id: 'cset_' + (nextEntityId++),
+          slot: piece.slot,
+          slotLabel: PAPERDOLL_LABELS[piece.slot] || piece.slotLabel,
+          name: piece.name,
+          rarity: 'mythic',
+          setId: chosenSet.id,
+          tier: finalTier,
+          baseStat: piece.baseStat,
+          baseLabel: piece.baseLabel,
+          baseValue,
+          affixes,
+          price: 540 + finalTier * 170 + affixes.length * 100,
+          locked: false,
+          refine: 0
+        };
+      }
+
+      function craftCustomSetItem() {
+        const h = state.hero;
+        if (h.bag.length >= BAG_CAPACITY) {
+          pushLog(`Hành trang đã đầy (${BAG_CAPACITY}/${BAG_CAPACITY}), không thể nhận trang bị đúc!`, 'warn');
+          return;
+        }
+        const uniqueOpts = new Set(forgeCustomCfg.opts);
+        if (uniqueOpts.size < 4) {
+          pushLog('Hãy chọn 4 dòng chỉ số khác nhau trước khi đúc!', 'warn');
+          return;
+        }
+        if (h.silver < FORGE_CUSTOM_COST) {
+          pushLog(`Cần ${FORGE_CUSTOM_COST} Bạc để đúc bộ tự chọn option!`, 'warn');
+          return;
+        }
+        h.silver -= FORGE_CUSTOM_COST;
+        const craftTier = Math.max(forgeCustomCfg.setId === 'tang_kiem' ? 4 : 3, getForgeCraftTier());
+        const eq = generateCustomSetItem(forgeCustomCfg.setId, forgeCustomCfg.slot, forgeCustomCfg.opts, craftTier);
+        h.bag.push(eq);
+        Sound.dropGold();
+        const optSummary = eq.affixes.map(a => `${a.label} +${a.value}${a.suffix}`).join(' · ');
+        pushLog(`⚒ Đúc tự chọn thành công [Truyền Thế] ${eq.name} (Bậc ${eq.tier}): ${optSummary} — đã cất vào Hành Trang (F3)!`, 'mythic');
+        renderInventory();
+        renderForgeModal();
+        updateHUD();
+        saveGame();
+      }
+
       function craftFromBlacksmith(recipe) {
         const h = state.hero;
         if (recipe.id === 'buy_ts_5') {
@@ -12446,23 +12822,25 @@
           return;
         }
         h.silver -= recipe.cost;
+        const craftTier = getForgeCraftTier();
         let eq;
-        if (recipe.id === 'tk_set') {
-          eq = generateSetItem('tang_kiem', Math.max(4, Math.min(7, Math.ceil(h.level / 3) + 2)));
+        if (recipe.setId && SET_DEFS[recipe.setId]) {
+          const minTier = recipe.setId === 'tang_kiem' ? 4 : 3;
+          eq = generateSetItem(recipe.setId, Math.max(minTier, craftTier));
           Sound.dropGold();
         } else if (recipe.id === 'gold_wep') {
-          eq = generateHoangKimWeapon(Math.max(3, Math.ceil(h.level / 4) + 1));
+          eq = generateHoangKimWeapon(craftTier);
           Sound.dropGold();
         } else if (recipe.id === 'purple_eq') {
-          eq = generateEquipment(Math.max(3, Math.ceil(h.level / 4) + 1), 'purple');
+          eq = generateEquipment(craftTier, 'purple');
           Sound.dropBlue();
         } else {
-          eq = generateEquipment(2, Math.random() < 0.42 ? 'purple' : 'blue');
+          eq = generateEquipment(Math.max(2, craftTier - 1), Math.random() < 0.42 ? 'purple' : 'blue');
           Sound.dropBlue();
         }
         h.bag.push(eq);
         const rm = RARITY_META[eq.rarity] || RARITY_META.blue;
-        pushLog(`⚒ Thợ Rèn đúc thành công [${rm.name}] ${eq.name} — đã cất vào Hành Trang (F3)!`, rm.logCls || 'gold');
+        pushLog(`⚒ Thợ Rèn đúc thành công [${rm.name}] ${eq.name} (Bậc ${eq.tier}) — đã cất vào Hành Trang (F3)!`, rm.logCls || 'gold');
         renderInventory();
         renderForgeModal();
         updateHUD();
@@ -12620,12 +12998,93 @@
         silverEl.textContent = `${h.silver} Bạc`;
         if (tsEl) tsEl.textContent = String(h.tianShi || 0);
 
+        const craftTier = getForgeCraftTier();
+        const customBoxEl = document.getElementById('forge-custom-box');
+        if (customBoxEl) {
+          const customTier = Math.max(forgeCustomCfg.setId === 'tang_kiem' ? 4 : 3, craftTier);
+          const affixPool = getCustomAffixPool();
+          const setKeys = Object.keys(SET_DEFS);
+          const slotOptions = [
+            { key: 'weapon', label: 'Vũ khí' },
+            { key: 'helm', label: 'Nón' },
+            { key: 'armor', label: 'Áo' },
+            { key: 'pants', label: 'Quần' },
+            { key: 'pendant', label: 'Ngọc Bội' },
+            { key: 'amulet', label: 'Dây Chuyền' },
+            { key: 'random', label: 'Ngẫu nhiên (1 trong 6 món)' }
+          ];
+          const optCounts = {};
+          for (const k of forgeCustomCfg.opts) optCounts[k] = (optCounts[k] || 0) + 1;
+          const hasDup = Object.values(optCounts).some(c => c > 1);
+          const canAffordCustom = h.silver >= FORGE_CUSTOM_COST;
+
+          const setSelectHtml = setKeys.map(k => {
+            const s = SET_DEFS[k];
+            return `<option value="${k}" ${forgeCustomCfg.setId === k ? 'selected' : ''}>${s.name}</option>`;
+          }).join('');
+          const slotSelectHtml = slotOptions.map(o =>
+            `<option value="${o.key}" ${forgeCustomCfg.slot === o.key ? 'selected' : ''}>${o.label}</option>`
+          ).join('');
+          const optFieldsHtml = forgeCustomCfg.opts.map((curKey, idx) => {
+            const isDup = optCounts[curKey] > 1;
+            const optsHtml = affixPool.map(def => {
+              const r = getAffixTierRange(def, customTier);
+              return `<option value="${def.key}" ${curKey === def.key ? 'selected' : ''}>${def.label} (+${r.min}~${r.max}${def.suffix})</option>`;
+            }).join('');
+            return `
+              <div class="forge-custom-field">
+                <label>Dòng ${idx + 1}</label>
+                <select class="forge-custom-sel ${isDup ? 'dup' : ''}" data-custom-opt="${idx}">${optsHtml}</select>
+              </div>
+            `;
+          }).join('');
+
+          customBoxEl.innerHTML = `
+            <div class="forge-custom-head">
+              <span class="forge-custom-title">✦ Đúc Bộ Tự Chọn Option (Bậc ${customTier})</span>
+              <span class="forge-custom-sub">Truyền Thế · 4 dòng tự chọn</span>
+            </div>
+            <div class="forge-custom-grid">
+              <div class="forge-custom-field">
+                <label>Chọn Bộ</label>
+                <select id="sel-custom-set" class="forge-custom-sel">${setSelectHtml}</select>
+              </div>
+              <div class="forge-custom-field">
+                <label>Chọn Món</label>
+                <select id="sel-custom-slot" class="forge-custom-sel">${slotSelectHtml}</select>
+              </div>
+              ${optFieldsHtml}
+            </div>
+            <div class="forge-custom-foot">
+              <span class="forge-custom-note ${hasDup ? 'err' : ''}">${hasDup ? '⚠ Có dòng bị trùng — hãy chọn 4 chỉ số khác nhau' : `Giá đúc tự chọn: ${FORGE_CUSTOM_COST} Bạc`}</span>
+              <button id="btn-craft-custom-set" class="btn-jx" type="button" style="padding:5px 12px; font-size:11.5px;" ${(hasDup || !canAffordCustom) ? 'disabled' : ''}>Đúc ngay (${FORGE_CUSTOM_COST}B)</button>
+            </div>
+          `;
+
+          const setSel = document.getElementById('sel-custom-set');
+          const slotSel = document.getElementById('sel-custom-slot');
+          if (setSel) setSel.addEventListener('change', () => { forgeCustomCfg.setId = setSel.value; renderForgeModal(); });
+          if (slotSel) slotSel.addEventListener('change', () => { forgeCustomCfg.slot = slotSel.value; renderForgeModal(); });
+          customBoxEl.querySelectorAll('select[data-custom-opt]').forEach(sel => {
+            sel.addEventListener('change', () => {
+              const i = Number(sel.getAttribute('data-custom-opt'));
+              forgeCustomCfg.opts[i] = sel.value;
+              renderForgeModal();
+            });
+          });
+          const craftCustomBtn = document.getElementById('btn-craft-custom-set');
+          if (craftCustomBtn) craftCustomBtn.addEventListener('click', () => craftCustomSetItem());
+        }
+
         const recipes = [
           { id: 'buy_ts_5', name: 'Mua 5 Thiên Thạch Cường Hóa', desc: 'Nguyên liệu cường hóa trang bị +1 đến +12 (không vỡ đồ)', cost: 225, color: '#38bdf8' },
-          { id: 'blue_eq', name: 'Đúc Trang Bị Tinh / Linh Phẩm', desc: 'Ngẫu nhiên 1 món Tinh Phẩm hoặc Linh Phẩm cấp trung', cost: 120, color: '#60a5fa' },
-          { id: 'purple_eq', name: 'Đúc Bảo Giáp Linh Phẩm', desc: 'Chắc chắn ra 1 món Linh Phẩm (3–4 dòng chiến thuật)', cost: 280, color: '#c084fc' },
-          { id: 'gold_wep', name: 'Đúc Thần Binh Tuyệt Phẩm', desc: 'Rèn vũ khí Tuyệt Phẩm rực sáng 4 dòng sát thương lớn', cost: 650, color: '#ffd43b' },
-          { id: 'tk_set', name: 'Đúc Bộ Kim Lôi Chiến Giáp', desc: 'Đúc 1 món Truyền Thế thuộc Bộ Kim Lôi (2/4/6 món)', cost: 1100, color: '#fb7185' }
+          { id: 'blue_eq', name: `Đúc Trang Bị Tinh / Linh Phẩm (Bậc ${Math.max(2, craftTier - 1)})`, desc: 'Ngẫu nhiên 1 món Tinh Phẩm hoặc Linh Phẩm theo bậc hiện tại', cost: 120, color: '#60a5fa' },
+          { id: 'purple_eq', name: `Đúc Bảo Giáp Linh Phẩm (Bậc ${craftTier})`, desc: 'Chắc chắn ra 1 món Linh Phẩm (3–4 dòng chỉ số cao)', cost: 280, color: '#c084fc' },
+          { id: 'gold_wep', name: `Đúc Thần Binh Tuyệt Phẩm (Bậc ${craftTier})`, desc: 'Rèn vũ khí Tuyệt Phẩm 4 dòng sát thương lớn', cost: 650, color: '#ffd43b' },
+          { id: 'hv_set', setId: 'phan_thien', name: `Đúc Bộ Hỏa Vân Chi Diệm (Bậc ${craftTier})`, desc: '1 món Truyền Thế Bộ Hỏa Vân — Công lửa, Chí mạng & Thiêu đốt (2/4/6 món)', cost: 900, color: '#fb923c' },
+          { id: 'pa_set', setId: 'thuong_lan', name: `Đúc Bộ Phong Ảnh Lưu Quang (Bậc ${craftTier})`, desc: '1 món Truyền Thế Bộ Phong Ảnh — Tốc đánh, Giảm hồi chiêu & Khiên chắn (2/4/6 món)', cost: 900, color: '#38bdf8' },
+          { id: 'sn_set', setId: 'huyen_thiet', name: `Đúc Bộ Sơn Nhạc Bất Hoại (Bậc ${craftTier})`, desc: '1 món Truyền Thế Bộ Sơn Nhạc — Máu, Giáp, Hút máu & Phản đòn (2/4/6 món)', cost: 950, color: '#93c5fd' },
+          { id: 'tk_set', setId: 'tang_kiem', name: `Đúc Bộ Kim Lôi Chiến Giáp (Bậc ${Math.max(4, craftTier)})`, desc: '1 món Truyền Thế Bộ Kim Lôi — Công vật lý, ST chí mạng & Kiếm ảnh (2/4/6 món)', cost: 1100, color: '#fb7185' }
         ];
         craftEl.innerHTML = '';
         for (const r of recipes) {
