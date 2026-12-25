@@ -267,7 +267,41 @@ class WorldScene extends Phaser.Scene {
     // Top-left outer strip (along c3 -> c0)
     g.fillPoints([v2(c3.x, c3.y), v2(c0.x, c0.y), v2(c0.x, c0.y - pad), v2(c3.x - pad, c3.y + pad * 0.5)], true);
 
-    // Feathered winding roads themed per VLTK 2 biome
+    // Feathered winding roads (or grand imperial cross-avenues for Thiên Đô Thành!)
+    if (md.isCity) {
+      const nPt = isoToScreen(30, 10);
+      const sPt = isoToScreen(30, 50);
+      const wPt = isoToScreen(10, 30);
+      const ePt = isoToScreen(54, 30);
+      const cPt = isoToScreen(30, 30);
+
+      // Broad imperial sandstone avenues with crimson-gold ceremonial carpets
+      g.lineStyle(96, 0x786752, 0.28);
+      g.lineBetween(nPt.x, nPt.y, sPt.x, sPt.y);
+      g.lineBetween(wPt.x, wPt.y, ePt.x, ePt.y);
+
+      g.lineStyle(58, 0xb8a37e, 0.34);
+      g.lineBetween(nPt.x, nPt.y, sPt.x, sPt.y);
+      g.lineBetween(wPt.x, wPt.y, ePt.x, ePt.y);
+
+      // Imperial red-gold carpet runner leading from South Gate to Imperial Palace
+      const palPt = isoToScreen(29.5, 22);
+      const gatePt = isoToScreen(30, 42);
+      g.lineStyle(22, 0x991b1b, 0.44);
+      g.lineBetween(palPt.x, palPt.y, gatePt.x, gatePt.y);
+      g.lineStyle(2, 0xfacc15, 0.55);
+      g.lineBetween(palPt.x, palPt.y, gatePt.x, gatePt.y);
+
+      // Grand Imperial Square circular ceremonial plaza at (30, 30)
+      g.fillStyle(0xc9b48d, 0.32);
+      g.fillEllipse(cPt.x, cPt.y, 440, 220);
+      g.lineStyle(3, 0xd97706, 0.48);
+      g.strokeEllipse(cPt.x, cPt.y, 420, 210);
+      g.lineStyle(1.6, 0xfde047, 0.42);
+      g.strokeEllipse(cPt.x, cPt.y, 260, 130);
+      return;
+    }
+
     const routes = [
       [
         [md.townCenter.wx, md.townCenter.wy],
@@ -463,9 +497,11 @@ class WorldScene extends Phaser.Scene {
     const scrollY = camera.y - viewport.viewH * 0.5 - camera.shakeY;
     this.cameras.main.setScroll(scrollX, scrollY);
 
-    // 4. Update Seamless Ground TileSprite (Dedicated Texture per VLTK 2 Biome!)
+    // 4. Update Seamless Ground TileSprite (Dedicated Texture per Biome + Imperial City!)
     const mapId = worldState.activeMapId;
+    const isCityMap = !!getCurrentMapDef().isCity;
     const preferredTile: Record<string, string> = {
+      thien_do: 'tile_city',
       moc_khe: 'tile_grass',
       xich_diem: 'tile_volcanic',
       tang_kiem: 'tile_tangkiem',
@@ -487,6 +523,7 @@ class WorldScene extends Phaser.Scene {
 
     // 5. Update Town & Boss Feathered Stone Patches with Biome Tint Harmony
     const townPatchTint: Record<string, number | null> = {
+      thien_do: 0xffeccf,
       moc_khe: null,
       xich_diem: 0xd6b09a,
       tang_kiem: 0xffe8c2,
@@ -515,7 +552,7 @@ class WorldScene extends Phaser.Scene {
       this.townPatchImg.setVisible(false);
     }
 
-    if (this.textures.exists('patch_boss')) {
+    if (!isCityMap && this.textures.exists('patch_boss')) {
       const cc = getCampCenter();
       const bp = isoToScreen(cc.wx, cc.wy);
       if (this.bossPatchImg.texture.key !== 'patch_boss') this.bossPatchImg.setTexture('patch_boss');
@@ -685,7 +722,20 @@ class WorldScene extends Phaser.Scene {
             alpha,
           });
         }
-      } else if (pr.kind === 'mapleTree' || pr.kind === 'snowPine' || pr.kind === 'deadTree') {
+      } else if (pr.kind === 'palace') {
+        this.drawShadow(p.x, p.y + 12, 165, 72, 0.48);
+        const sp = entitySprites.palace;
+        if (sp && sp.ready && this.textures.exists('entity_palace')) {
+          this.placeSpriteFromSlot('entity_palace', sp, p.x, p.y + 24, 285, depth);
+          const lPulse = 0.86 + Math.sin(time * 4.2) * 0.14;
+          this.drawGlow(p.x - 118, p.y - 134, 24 * lPulse, 24 * lPulse, 0xfb923c, 0.56, depth + 1);
+          this.drawGlow(p.x + 28, p.y - 94, 24 * lPulse, 24 * lPulse, 0xfde047, 0.56, depth + 1);
+          this.drawGlow(p.x + 124, p.y - 134, 24 * lPulse, 24 * lPulse, 0xfb923c, 0.56, depth + 1);
+        }
+      } else if (pr.kind === 'arenaPlatform') {
+        const img = this.spritePool.acquire('prop_arena_platform');
+        img.setOrigin(0.5, 0.55).setPosition(p.x, p.y).setDepth(32);
+      } else if (pr.kind === 'peachTree' || pr.kind === 'mapleTree' || pr.kind === 'snowPine' || pr.kind === 'deadTree') {
         const s = pr.scale || 1;
         const heroBehind =
           h.wx + h.wy < pr.wx + pr.wy &&
@@ -694,7 +744,13 @@ class WorldScene extends Phaser.Scene {
         const alpha = heroBehind ? 0.48 : 1;
         this.drawShadow(p.x + 6 * s, p.y + 4 * s, 40 * s, 19 * s, 0.42 * alpha);
         const texKey =
-          pr.kind === 'mapleTree' ? 'prop_maple_tree' : pr.kind === 'snowPine' ? 'prop_snow_pine' : 'prop_dead_tree';
+          pr.kind === 'peachTree'
+            ? 'prop_peach_tree'
+            : pr.kind === 'mapleTree'
+              ? 'prop_maple_tree'
+              : pr.kind === 'snowPine'
+                ? 'prop_snow_pine'
+                : 'prop_dead_tree';
         const img = this.spritePool.acquire(texKey);
         const swayRot = pr.kind === 'deadTree' ? 0 : Math.sin(time * 1.3 + (pr.phase || 0)) * 0.024;
         img
@@ -838,34 +894,51 @@ class WorldScene extends Phaser.Scene {
       if (!isOnScreen(npc.wx, npc.wy, 130, 170)) continue;
       const p = isoToScreen(npc.wx, npc.wy);
       const depth = 1000 + (npc.wx + npc.wy) * 10;
-      const isApothecary = npc.kind === 'apothecary';
-      const isBlacksmith = npc.kind === 'blacksmith';
-      const isXaPhu = npc.kind === 'xaphu';
-      const isStoryElder = npc.kind === 'story_elder';
-      const phaseOff = isApothecary ? 0 : isBlacksmith ? 1.7 : isXaPhu ? 3.1 : 4.5;
+      const kind = npc.kind;
+      const phaseMap: Record<string, number> = {
+        apothecary: 0,
+        blacksmith: 1.4,
+        xaphu: 2.8,
+        story_elder: 4.1,
+        sect_master: 0.7,
+        warehouse: 2.1,
+        innkeeper: 3.5,
+        arena_master: 5.0,
+      };
+      const phaseOff = phaseMap[kind] ?? 0;
       const bob = Math.sin(time * 2.4 + phaseOff) * 1.1;
       const breathe = Math.sin(time * 2.4 + phaseOff) * 0.013;
-      const pulse = 0.75 + Math.sin(time * 3.4) * 0.25;
+      const pulse = 0.75 + Math.sin(time * 3.4 + phaseOff * 0.5) * 0.25;
 
       this.drawShadow(p.x, p.y + 3, 24, 11, 0.52);
 
       // Pulsing interactive ground ring per NPC role
-      const ringColor = isApothecary ? 0x34d399 : isXaPhu ? 0x38bdf8 : isStoryElder ? 0xfacc15 : 0xfbbf24;
+      const ringColors: Record<string, number> = {
+        apothecary: 0x34d399,
+        blacksmith: 0xfbbf24,
+        xaphu: 0x38bdf8,
+        story_elder: 0xfacc15,
+        sect_master: 0x60a5fa,
+        warehouse: 0xf59e0b,
+        innkeeper: 0xfb7185,
+        arena_master: 0xef4444,
+      };
+      const ringColor = ringColors[kind] ?? 0xfbbf24;
       gGround.lineStyle(1.8, ringColor, 0.45 + pulse * 0.35);
       gGround.strokeEllipse(p.x, p.y + 2, 44, 21);
 
-      if (isApothecary && npcSprites.apothecary.ready && this.textures.exists('npc_apothecary')) {
+      if (kind === 'apothecary' && npcSprites.apothecary.ready && this.textures.exists('npc_apothecary')) {
         this.placeSpriteFromSlot('npc_apothecary', npcSprites.apothecary, p.x, p.y + 4, 90, depth, {
           scaleX: 1 - breathe * 0.35,
           scaleY: 1 + breathe,
         });
         this.drawGlow(p.x + 19, p.y - 54, 13, 13, 0x6ee7b7, 0.44 + pulse * 0.25, depth + 1);
-      } else if (isBlacksmith && npcSprites.blacksmith.ready && this.textures.exists('npc_blacksmith')) {
+      } else if (kind === 'blacksmith' && npcSprites.blacksmith.ready && this.textures.exists('npc_blacksmith')) {
         this.placeSpriteFromSlot('npc_blacksmith', npcSprites.blacksmith, p.x, p.y + 4, 95, depth, {
           scaleX: 1 - breathe * 0.35,
           scaleY: 1 + breathe,
         });
-      } else if (isXaPhu) {
+      } else if (kind === 'xaphu') {
         if (npcSprites.xaphu.ready && this.textures.exists('npc_xaphu_art')) {
           this.placeSpriteFromSlot('npc_xaphu_art', npcSprites.xaphu, p.x, p.y + 4, 96, depth, {
             scaleX: 1 - breathe * 0.35,
@@ -876,7 +949,7 @@ class WorldScene extends Phaser.Scene {
           const img = this.spritePool.acquire('npc_xaphu');
           img.setOrigin(0.5, 0.94).setPosition(p.x, p.y + bob * 0.7).setDepth(depth);
         }
-      } else if (isStoryElder) {
+      } else if (kind === 'story_elder') {
         if (npcSprites.storyElder.ready && this.textures.exists('npc_story_elder_art')) {
           this.placeSpriteFromSlot('npc_story_elder_art', npcSprites.storyElder, p.x, p.y + 4, 94, depth, {
             scaleX: 1 - breathe * 0.35,
@@ -888,6 +961,30 @@ class WorldScene extends Phaser.Scene {
           img.setOrigin(0.5, 0.94).setPosition(p.x, p.y + bob * 0.7).setDepth(depth);
           this.drawGlow(p.x + 16, p.y - 32 + bob * 0.7, 14, 14, 0xfde047, 0.38, depth + 1);
         }
+      } else if (kind === 'sect_master' && npcSprites.sectMaster.ready && this.textures.exists('npc_sectMaster')) {
+        this.placeSpriteFromSlot('npc_sectMaster', npcSprites.sectMaster, p.x, p.y + 4, 95, depth, {
+          scaleX: 1 - breathe * 0.35,
+          scaleY: 1 + breathe,
+        });
+        this.drawGlow(p.x + 16, p.y - 56, 15, 15, 0x34d399, 0.48 + pulse * 0.28, depth + 1);
+      } else if (kind === 'warehouse' && npcSprites.warehouse.ready && this.textures.exists('npc_warehouse')) {
+        this.placeSpriteFromSlot('npc_warehouse', npcSprites.warehouse, p.x, p.y + 4, 92, depth, {
+          scaleX: 1 - breathe * 0.35,
+          scaleY: 1 + breathe,
+        });
+        this.drawGlow(p.x - 14, p.y - 48, 14, 14, 0xfbbf24, 0.4 + pulse * 0.24, depth + 1);
+      } else if (kind === 'innkeeper' && npcSprites.innkeeper.ready && this.textures.exists('npc_innkeeper')) {
+        this.placeSpriteFromSlot('npc_innkeeper', npcSprites.innkeeper, p.x, p.y + 4, 90, depth, {
+          scaleX: 1 - breathe * 0.35,
+          scaleY: 1 + breathe,
+        });
+        this.drawGlow(p.x + 14, p.y - 52, 15, 15, 0xfb7185, 0.44 + pulse * 0.26, depth + 1);
+      } else if (kind === 'arena_master' && npcSprites.arenaMaster.ready && this.textures.exists('npc_arenaMaster')) {
+        this.placeSpriteFromSlot('npc_arenaMaster', npcSprites.arenaMaster, p.x, p.y + 4, 100, depth, {
+          scaleX: 1 - breathe * 0.35,
+          scaleY: 1 + breathe,
+        });
+        this.drawGlow(p.x - 18, p.y - 68, 16, 16, 0xf59e0b, 0.5 + pulse * 0.28, depth + 1);
       }
     }
   }

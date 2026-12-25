@@ -607,6 +607,8 @@ export function bindAllInputs(): void {
   if (btnCloseWorldMap) btnCloseWorldMap.addEventListener('click', closeNpcWindows);
   const btnCloseStory = document.getElementById('close-story');
   if (btnCloseStory) btnCloseStory.addEventListener('click', closeNpcWindows);
+  const btnCloseCityNpc = document.getElementById('close-city-npc');
+  if (btnCloseCityNpc) btnCloseCityNpc.addEventListener('click', closeNpcWindows);
 
   const tabRef = document.getElementById('tab-forge-refine');
   const tabSock = document.getElementById('tab-forge-socket');
@@ -648,14 +650,22 @@ export function bindAllInputs(): void {
     state.targetMonsterId = null;
     state.targetLootId = null;
     state.targetNpcId = null;
-    state.hero.wx = getTownCenter().wx;
-    state.hero.wy = getTownCenter().wy;
-    hooks.snapCameraToHero();
-    shockwaves.push({ wx: state.hero.wx, wy: state.hero.wy, radius: 0.25, maxRadius: 2.3, color: '#6ee7b7', life: 0.55, maxLife: 0.55 });
-    spawnBurstParticles(state.hero.wx, state.hero.wy, 22, '#6ee7b7', 18, 75);
+    const stats = getDerivedStats();
+    state.hero.hp = stats.maxHp;
+    state.hero.mp = stats.maxMp;
+    if (worldState.activeMapId !== 'thien_do') {
+      hooks.switchMap('thien_do', { keepPos: false, silent: false });
+      pushLog('Đã hồi thành về Hoàng Thành Thiên Đô — hồi phục 100% Huyết & Nội!', 'heal');
+    } else {
+      state.hero.wx = getTownCenter().wx;
+      state.hero.wy = getTownCenter().wy;
+      hooks.snapCameraToHero();
+      shockwaves.push({ wx: state.hero.wx, wy: state.hero.wy, radius: 0.25, maxRadius: 2.3, color: '#6ee7b7', life: 0.55, maxLife: 0.55 });
+      spawnBurstParticles(state.hero.wx, state.hero.wy, 22, '#6ee7b7', 18, 75);
+      pushLog(`Đã trở về Quảng Trường Trung Tâm ${getCurrentMapDef().safeName} — hồi đầy Huyết & Nội!`, 'heal');
+    }
     updateAutoButton();
     updateHUD();
-    pushLog(`Đã hồi thành về Khu An Toàn ${getCurrentMapDef().safeName}!`, 'heal');
   });
 
   const btnSoundEl = document.getElementById('btn-sound');

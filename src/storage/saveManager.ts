@@ -128,8 +128,22 @@ export function loadGame(): boolean {
         };
       }
 
+      const cleanStash: any[] = [];
+      const rawStash = Array.isArray(parsed.hero.stash) ? parsed.hero.stash : [];
+      for (const it of rawStash) {
+        if (!it) continue;
+        if (VALID_EQUIP_SLOTS.includes(it.slot)) {
+          cleanStash.push(normalizeEquippedItem(it));
+        }
+      }
+
       state.hero.equipped = cleanEquipped;
       state.hero.bag = cleanBag;
+      state.hero.stash = cleanStash;
+      state.hero.claimedAchievements = Array.isArray(parsed.hero.claimedAchievements)
+        ? parsed.hero.claimedAchievements.filter((lv: any) => typeof lv === 'number')
+        : [];
+      state.hero.sectGiftClaimed = !!parsed.hero.sectGiftClaimed;
       if (refundSilver > 0) state.hero.silver = (Number(state.hero.silver) || 0) + refundSilver;
 
       state.hero.secretBook = Object.assign({ level: 1, exp: 0, maxLevel: 10, precept: 'q' }, parsed.hero.secretBook || {});
@@ -152,7 +166,7 @@ export function loadGame(): boolean {
         rawStory
       );
       if (typeof state.hero.story.chapter !== 'number') state.hero.story.chapter = 0;
-      if (!state.hero.currentMap || !WORLD_MAPS[state.hero.currentMap]) state.hero.currentMap = 'moc_khe';
+      if (!state.hero.currentMap || !WORLD_MAPS[state.hero.currentMap]) state.hero.currentMap = 'thien_do';
       const smoothNext = getExpNext(state.hero.level);
       if (!state.hero.expNext || state.hero.expNext > smoothNext * 1.5) state.hero.expNext = smoothNext;
       if (!state.hero.autoSellMode) state.hero.autoSellMode = 'equipped';

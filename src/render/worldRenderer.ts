@@ -2276,9 +2276,13 @@ export function renderWorldOverlay(time: number): void {
     const isBlacksmith = npc.kind === 'blacksmith';
     const isXaPhu = npc.kind === 'xaphu';
     const isStoryElder = npc.kind === 'story_elder';
+    const isSectMaster = npc.kind === 'sect_master';
+    const isWarehouse = npc.kind === 'warehouse';
+    const isInnkeeper = npc.kind === 'innkeeper';
+    const isArenaMaster = npc.kind === 'arena_master';
     const phaseOff = isApothecary ? 0 : isBlacksmith ? 1.7 : isXaPhu ? 3.1 : 4.5;
     const bob = Math.sin(time * 2.4 + phaseOff) * 1.1;
-    const npcH = isApothecary ? 90 : isBlacksmith ? 95 : 86;
+    const npcH = isArenaMaster ? 100 : isXaPhu ? 96 : isBlacksmith || isSectMaster ? 95 : isStoryElder ? 94 : 90;
 
     ctx.save();
     if (isStoryElder) {
@@ -2297,6 +2301,37 @@ export function renderWorldOverlay(time: number): void {
       }
     }
 
+    const borderColor = isApothecary
+      ? '#34d399'
+      : isXaPhu
+        ? '#38bdf8'
+        : isStoryElder
+          ? '#facc15'
+          : isSectMaster
+            ? '#60a5fa'
+            : isWarehouse
+              ? '#f59e0b'
+              : isInnkeeper
+                ? '#fb7185'
+                : isArenaMaster
+                  ? '#ef4444'
+                  : '#fbbf24';
+    const textColor = isApothecary
+      ? '#6ee7b7'
+      : isXaPhu
+        ? '#7dd3fc'
+        : isStoryElder
+          ? '#fef08a'
+          : isSectMaster
+            ? '#93c5fd'
+            : isWarehouse
+              ? '#fcd34d'
+              : isInnkeeper
+                ? '#fda4af'
+                : isArenaMaster
+                  ? '#fca5a5'
+                  : '#fde047';
+
     const label = `[NPC] ${npc.name}`;
     ctx.font = 'bold 11px "Segoe UI", Tahoma, sans-serif';
     const tw = ctx.measureText(label).width;
@@ -2304,12 +2339,12 @@ export function renderWorldOverlay(time: number): void {
     const by = p.y - npcH - 24 + bob * 0.4;
     ctx.fillStyle = 'rgba(12, 18, 22, 0.78)';
     ctx.fillRect(bx, by, tw + 12, 18);
-    ctx.strokeStyle = isApothecary ? '#34d399' : isXaPhu ? '#38bdf8' : isStoryElder ? '#facc15' : '#fbbf24';
+    ctx.strokeStyle = borderColor;
     ctx.lineWidth = 1;
     ctx.strokeRect(bx, by, tw + 12, 18);
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = isApothecary ? '#6ee7b7' : isXaPhu ? '#7dd3fc' : isStoryElder ? '#fef08a' : '#fde047';
+    ctx.fillStyle = textColor;
     ctx.fillText(label, p.x, by + 12.5);
 
     if (dist(state.hero.wx, state.hero.wy, npc.wx, npc.wy) <= 4.2) {

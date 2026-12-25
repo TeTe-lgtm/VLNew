@@ -24,7 +24,7 @@ export function createDefaultEquipped(): Record<string, any> {
 }
 
 export function createDefaultState(): any {
-  const tc = getMapDef('moc_khe').townCenter;
+  const tc = getMapDef('thien_do').townCenter;
   return {
     hero: {
       wx: tc.wx,
@@ -48,7 +48,7 @@ export function createDefaultState(): any {
       lingShi: { fire: 1, iron: 0, wind: 0, pen: 0 },
       secretBook: { level: 1, exp: 0, maxLevel: 10, precept: 'q' },
       story: { chapter: 0, killsA: 0, killsB: 0, scrolls: 0, refined3: false, completed: false, fragments: 0 },
-      currentMap: 'moc_khe',
+      currentMap: 'thien_do',
       hpPotions: 8,
       mpPotions: 8,
       rejuvPotions: 4,
@@ -66,6 +66,9 @@ export function createDefaultState(): any {
       },
       equipped: createDefaultEquipped(),
       bag: [],
+      stash: [],
+      claimedAchievements: [],
+      sectGiftClaimed: false,
       autoSellMode: 'power',
       pdHidden: false,
       dead: false,
@@ -196,6 +199,7 @@ export const heroAnim = {
 
 export const entitySprites: Record<string, SpriteSlot> = {
   tree: makeSpriteSlot(),
+  palace: makeSpriteSlot(),
   boar: makeSpriteSlot(),
   bandit: makeSpriteSlot(),
   assassin: makeSpriteSlot(),
@@ -210,6 +214,10 @@ export const npcSprites: Record<string, SpriteSlot> = {
   apothecary: makeSpriteSlot(),
   xaphu: makeSpriteSlot(),
   storyElder: makeSpriteSlot(),
+  sectMaster: makeSpriteSlot(),
+  warehouse: makeSpriteSlot(),
+  innkeeper: makeSpriteSlot(),
+  arenaMaster: makeSpriteSlot(),
   forgeStation: makeSpriteSlot(),
   apothecaryStall: makeSpriteSlot(),
 };

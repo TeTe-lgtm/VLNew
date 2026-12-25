@@ -639,7 +639,8 @@ body.mobile-ui .win-close {
   #win-forge,
   #win-shop,
   #win-worldmap,
-  #win-story {
+  #win-story,
+  #win-city-npc {
     width: min(94vw, 560px) !important;
     left: 50% !important;
     right: auto !important;
@@ -648,6 +649,219 @@ body.mobile-ui .win-close {
     max-height: 86dvh !important;
     overflow-y: auto;
   }
+
+  .city-split-grid,
+  .city-sect-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .city-arena-hero {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* =========================================================
+   THIÊN ĐÔ THÀNH — CITY NPC MODAL (#win-city-npc)
+   ========================================================= */
+#win-city-npc {
+  width: min(92vw, 620px);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-height: 82vh;
+  overflow-y: auto;
+}
+
+.city-split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.city-col {
+  background: rgba(14, 11, 8, 0.72);
+  border: 1px solid rgba(201, 161, 82, 0.3);
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.city-col-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #f3e6cc;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(201, 161, 82, 0.22);
+}
+
+.city-scroll-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 44vh;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.city-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(28, 22, 16, 0.82);
+  border: 1px solid rgba(201, 161, 82, 0.2);
+}
+
+.city-item-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.city-item-name {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.city-item-meta {
+  font-size: 10.5px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.city-empty {
+  font-size: 11.5px;
+  color: #94a3b8;
+  text-align: center;
+  padding: 18px 8px;
+  font-style: italic;
+}
+
+.city-card-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.city-tip-box {
+  background: rgba(20, 15, 11, 0.78);
+  border: 1px solid rgba(201, 161, 82, 0.3);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.city-tip-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #f5cd6a;
+  margin-bottom: 6px;
+}
+
+.city-tip-list {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 11.5px;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.city-sect-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.city-sect-card {
+  background: rgba(22, 17, 13, 0.84);
+  border: 1px solid rgba(201, 161, 82, 0.25);
+  border-radius: 8px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.city-sect-card.active {
+  border-color: rgba(251, 146, 60, 0.75);
+  background: linear-gradient(180deg, rgba(67, 26, 12, 0.55), rgba(22, 17, 13, 0.88));
+}
+
+.city-sect-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.city-sect-name {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.city-sect-tag {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  border: 1px solid;
+  font-weight: 700;
+}
+
+.city-sect-weapon {
+  font-size: 11px;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+.city-sect-desc {
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
+.city-sect-status {
+  margin-top: 3px;
+  font-size: 10.5px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.city-sect-status.on {
+  color: #fde047;
+}
+
+.city-arena-hero {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.city-arena-stat {
+  background: rgba(22, 17, 13, 0.84);
+  border: 1px solid rgba(201, 161, 82, 0.3);
+  border-radius: 7px;
+  padding: 7px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: center;
+}
+
+.city-arena-stat span {
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+.city-arena-stat strong {
+  font-size: 12.5px;
 }
 
 @media (pointer: coarse) {

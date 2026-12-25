@@ -226,6 +226,46 @@
       "footAnchorX": 0.35,
       "footRatioY": 0.9937,
       "heightScale": 1.38
+    },
+    "npc.sectMaster": {
+      "url": "/assets/npcs/sect_master.webp",
+      "w": 282,
+      "h": 455,
+      "footAnchorX": 0.4776,
+      "footRatioY": 0.9934,
+      "heightScale": 1.0
+    },
+    "npc.warehouse": {
+      "url": "/assets/npcs/warehouse.webp",
+      "w": 215,
+      "h": 452,
+      "footAnchorX": 0.4722,
+      "footRatioY": 0.9934,
+      "heightScale": 1.0
+    },
+    "npc.innkeeper": {
+      "url": "/assets/npcs/innkeeper.webp",
+      "w": 263,
+      "h": 439,
+      "footAnchorX": 0.4392,
+      "footRatioY": 0.9932,
+      "heightScale": 0.96
+    },
+    "npc.arenaMaster": {
+      "url": "/assets/npcs/arena_master.webp",
+      "w": 314,
+      "h": 461,
+      "footAnchorX": 0.5543,
+      "footRatioY": 0.9935,
+      "heightScale": 1.04
+    },
+    "entity.palace": {
+      "url": "/assets/props/palace.webp",
+      "w": 587,
+      "h": 451,
+      "footAnchorX": 0.4682,
+      "footRatioY": 0.9933,
+      "heightScale": 1.0
     }
   },
   "vfx": {

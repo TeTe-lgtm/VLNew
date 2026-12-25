@@ -50,21 +50,111 @@ export function generateMap(): void {
   worldState.campCenter.wx = cc.wx;
   worldState.campCenter.wy = cc.wy;
 
-  const npcOffsets: Record<string, [number, number]> = {
-    apothecary: [-2.6, -2.2],
-    blacksmith: [2.8, -2.2],
-    xaphu: [3.6, 1.8],
-    story_elder: [-3.4, 2.0],
-  };
-  for (const npc of npcs) {
-    const off = npcOffsets[npc.kind] || [0, 0];
-    npc.wx = tc.wx + off[0];
-    npc.wy = tc.wy + off[1];
-  }
-
   tiles.length = 0;
   props.length = 0;
   const activeMapId = worldState.activeMapId;
+
+  // Dedicated Imperial Capital City (Thiên Đô Thành — 100% Safe Zone, 8 NPCs)
+  if (md.isCity) {
+    npcs.length = 0;
+    npcs.push(
+      { id: 'npc_sect_master', kind: 'sect_master', name: 'Chưởng Môn Sứ Giả', title: 'Ngũ Đại Tông Môn · Phúc Lợi', wx: 26.2, wy: 24.6 },
+      { id: 'npc_elder', kind: 'story_elder', name: 'Lý Trưởng Lão', title: 'Sứ Giả Sơn Hà · Cốt Truyện (J)', wx: 32.8, wy: 24.6 },
+      { id: 'npc_xaphu', kind: 'xaphu', name: 'Xa Phu Dịch Chuyển', title: 'Ra Bãi Luyện Công (M)', wx: 30.0, wy: 36.2 },
+      { id: 'npc_innkeeper', kind: 'innkeeper', name: 'Chưởng Quầy Tửu Lâu', title: 'Hồi Đầy 100% · Rượu Anh Hùng', wx: 23.0, wy: 29.2 },
+      { id: 'npc_apothecary', kind: 'apothecary', name: 'Chủ Tiệm Thuốc', title: 'Dược Phẩm · Mua Thuốc Nhanh', wx: 23.0, wy: 34.8 },
+      { id: 'npc_blacksmith', kind: 'blacksmith', name: 'Thợ Rèn', title: 'Cường Hóa +12 · Khảm Linh Thạch', wx: 36.8, wy: 28.6 },
+      { id: 'npc_warehouse', kind: 'warehouse', name: 'Thủ Khố Thiên Đô', title: 'Rương Chứa Đồ 24 Ô', wx: 36.8, wy: 34.4 },
+      { id: 'npc_arena_master', kind: 'arena_master', name: 'Tổng Quản Lôi Đài', title: 'Chiến Lực · Thưởng Cảnh Giới', wx: 41.8, wy: 31.2 }
+    );
+
+    for (let y = 0; y < MAP_SIZE; y++) {
+      const row: any[] = [];
+      for (let x = 0; x < MAP_SIZE; x++) {
+        const seed = ((x * 73856093) ^ (y * 19349663)) & 255;
+        const onAve = Math.abs(x - 30) <= 3.2 || Math.abs(y - 30) <= 3.2;
+        const inSquare = Math.hypot(x - 30, y - 30) <= 10.5;
+        const isWall = x <= 7 || x >= MAP_SIZE - 8 || y <= 7 || y >= MAP_SIZE - 8;
+        const type = isWall ? 4 : inSquare ? 3 : onAve ? 2 : 0;
+        row.push({ type, seed, variant: seed & 3 });
+      }
+      tiles.push(row);
+    }
+
+    // 1. Grand Landmarks: Imperial Palace (North), Martial Arena (East), Workshops (West/East)
+    props.push({ kind: 'palace', wx: 29.5, wy: 18.8, radius: 2.3 });
+    props.push({ kind: 'arenaPlatform', wx: 46.2, wy: 31.2, radius: 0 });
+    props.push({ kind: 'apothecaryStall', wx: 19.2, wy: 34.4, radius: 1.25 });
+    props.push({ kind: 'forgeStation', wx: 40.4, wy: 26.8, radius: 1.25 });
+
+    // 2. 4 Grand Paifang City Gates (walk-through)
+    props.push({ kind: 'paifang', wx: 30.0, wy: 43.0, radius: 0 });
+    props.push({ kind: 'paifang', wx: 30.0, wy: 11.8, radius: 0 });
+    props.push({ kind: 'paifang', wx: 14.5, wy: 30.0, radius: 0 });
+    props.push({ kind: 'paifang', wx: 52.0, wy: 30.0, radius: 0 });
+
+    // 3. Imperial Lotus Ponds flanking the South & North gardens
+    [
+      [22.4, 41.2], [37.6, 41.2], [19.8, 21.8], [40.2, 21.8],
+    ].forEach(([wx, wy]) => {
+      props.push({ kind: 'pond', wx, wy, radius: 1.8 });
+    });
+
+    // 4. Blooming Peach Blossom Trees lining avenues & gardens
+    [
+      [25.6, 42.0, 1.15], [34.4, 42.0, 1.15], [25.6, 37.8, 1.05], [34.4, 37.8, 1.05],
+      [18.2, 26.2, 1.16], [18.2, 38.6, 1.12], [41.8, 22.8, 1.14], [42.6, 38.2, 1.16],
+      [23.2, 17.5, 1.2], [36.2, 17.5, 1.2], [16.5, 18.5, 1.1], [45.0, 19.5, 1.12],
+      [17.5, 45.2, 1.15], [43.5, 44.5, 1.15], [50.2, 25.0, 1.12], [50.2, 36.8, 1.12],
+    ].forEach(([wx, wy, scale], idx) => {
+      props.push({ kind: 'peachTree', wx, wy, scale, phase: idx * 0.9, radius: 0.7 });
+    });
+
+    // 5. Golden Ceremonial Sword Pillars & Palace Lanterns lining the Imperial Square
+    [
+      [26.2, 26.8], [33.8, 26.8], [26.2, 34.2], [33.8, 34.2],
+      [26.2, 39.8], [33.8, 39.8], [20.4, 27.6], [20.4, 32.4],
+      [39.8, 32.6], [42.6, 28.0], [42.6, 34.4], [49.4, 28.2], [49.4, 34.2],
+    ].forEach(([wx, wy], i) => {
+      props.push({ kind: 'lantern', wx, wy, phase: i * 1.1, fire: false, radius: 0.32 });
+    });
+    [
+      [24.4, 22.8], [35.0, 22.8], [43.5, 27.2], [43.5, 35.2],
+    ].forEach(([wx, wy], i) => {
+      props.push({ kind: 'swordPillar', wx, wy, phase: i, scale: 0.92, radius: 0.5 });
+    });
+
+    // 6. Wildflower borders & district steles
+    [
+      [25.0, 44.2], [35.2, 44.2], [19.0, 24.4], [41.2, 24.8], [21.5, 38.4], [38.8, 38.4],
+    ].forEach(([wx, wy], i) => {
+      props.push({ kind: 'flowerPatch', wx, wy, phase: i, radius: 0 });
+    });
+
+    // Perimeter city stone wall crags/fences along outer edge
+    for (let i = 10; i <= 50; i += 4) {
+      if (Math.abs(i - 30) > 4) {
+        props.push({ kind: 'fence', wx: i, wy: 9.5, angle: 0, radius: 0.45 });
+        props.push({ kind: 'fence', wx: i, wy: 50.5, angle: 0, radius: 0.45 });
+        props.push({ kind: 'fence', wx: 9.5, wy: i, angle: Math.PI * 0.5, radius: 0.45 });
+        props.push({ kind: 'fence', wx: 54.5, wy: i, angle: Math.PI * 0.5, radius: 0.45 });
+      }
+    }
+
+    props.push({ kind: 'stele', wx: 32.6, wy: 30.0, label: 'Quảng Trường Thiên Đô', radius: 0.35 });
+    props.push({ kind: 'stele', wx: 44.2, wy: 29.4, label: 'Lôi Đài Tỷ Võ', radius: 0.35 });
+    props.push({ kind: 'stele', wx: 21.6, wy: 27.2, label: 'Tửu Lâu Giang Hồ', radius: 0.35 });
+    return;
+  }
+
+  // Standard 4 Camp NPCs on Wild Training Maps
+  npcs.length = 0;
+  npcs.push(
+    { id: 'npc_apothecary', kind: 'apothecary', name: 'Chủ Tiệm Thuốc', title: 'Dược Phẩm · Mua Thuốc Nhanh', wx: tc.wx - 2.6, wy: tc.wy - 2.2 },
+    { id: 'npc_blacksmith', kind: 'blacksmith', name: 'Thợ Rèn', title: 'Cường Hóa +12 · Khảm Linh Thạch', wx: tc.wx + 2.8, wy: tc.wy - 2.2 },
+    { id: 'npc_xaphu', kind: 'xaphu', name: 'Xa Phu Dịch Chuyển', title: 'Chuyển Map Luyện Công (M)', wx: tc.wx + 3.6, wy: tc.wy + 1.8 },
+    { id: 'npc_elder', kind: 'story_elder', name: 'Lý Trưởng Lão', title: 'Sứ Giả Sơn Hà · Cốt Truyện (J)', wx: tc.wx - 3.4, wy: tc.wy + 2.0 }
+  );
 
   for (let y = 0; y < MAP_SIZE; y++) {
     const row: any[] = [];
@@ -403,7 +493,9 @@ export function buildTerrainCache(): void {
     for (let x = 0; x < MAP_SIZE; x++) {
       const t = tiles[y][x].type;
       const p = toMini(x, y);
-      if (activeMapId === 'thien_ma') {
+      if (activeMapId === 'thien_do') {
+        mtc.fillStyle = t === 3 ? '#d6c5a3' : t === 4 ? '#4a3d33' : t === 2 ? '#b8a07a' : '#857863';
+      } else if (activeMapId === 'thien_ma') {
         mtc.fillStyle = t === 3 ? '#c29c7c' : t === 4 ? '#7a1212' : t === 2 ? '#782b1c' : t === 1 ? '#301010' : '#401614';
       } else if (activeMapId === 'bang_phong') {
         mtc.fillStyle = t === 3 ? '#cbe3f5' : t === 4 ? '#1c4266' : t === 2 ? '#5482a6' : t === 1 ? '#233b52' : '#2e4e6b';
@@ -574,10 +666,15 @@ export async function loadAllPrebakedAssets(): Promise<void> {
   loadPrebakedSprite(npcSprites.apothecary, sp['npc.apothecary']);
   if (sp['npc.xaphu']) loadPrebakedSprite(npcSprites.xaphu, sp['npc.xaphu']);
   if (sp['npc.storyElder']) loadPrebakedSprite(npcSprites.storyElder, sp['npc.storyElder']);
+  if (sp['npc.sectMaster']) loadPrebakedSprite(npcSprites.sectMaster, sp['npc.sectMaster']);
+  if (sp['npc.warehouse']) loadPrebakedSprite(npcSprites.warehouse, sp['npc.warehouse']);
+  if (sp['npc.innkeeper']) loadPrebakedSprite(npcSprites.innkeeper, sp['npc.innkeeper']);
+  if (sp['npc.arenaMaster']) loadPrebakedSprite(npcSprites.arenaMaster, sp['npc.arenaMaster']);
   loadPrebakedSprite(npcSprites.forgeStation, sp['npc.forgeStation']);
   loadPrebakedSprite(npcSprites.apothecaryStall, sp['npc.apothecaryStall']);
 
   loadPrebakedSprite(entitySprites.tree, sp['entity.tree']);
+  if (sp['entity.palace']) loadPrebakedSprite(entitySprites.palace, sp['entity.palace']);
   loadPrebakedSprite(entitySprites.boar, sp['entity.boar']);
   loadPrebakedSprite(entitySprites.bandit, sp['entity.bandit']);
   loadPrebakedSprite(entitySprites.assassin, sp['entity.assassin']);

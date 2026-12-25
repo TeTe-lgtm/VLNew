@@ -70,7 +70,7 @@ initMobileControls();
 
 // Boot sequence
 const loaded = loadGame();
-switchMap(state.hero.currentMap || 'moc_khe', { keepPos: loaded, silent: true });
+switchMap(state.hero.currentMap || 'thien_do', { keepPos: loaded, silent: true });
 renderHeroAvatar();
 resizeCanvas();
 

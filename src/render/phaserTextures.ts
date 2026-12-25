@@ -391,6 +391,7 @@ export function syncRuntimeTexturesToPhaser(scene: Phaser.Scene, sync: TextureSy
   registerSpriteSlot(scene, 'boss_run', bossPoses.run);
   registerSpriteSlot(scene, 'boss_slam', bossPoses.slam);
   registerSpriteSlot(scene, 'entity_tree', entitySprites.tree);
+  registerSpriteSlot(scene, 'entity_palace', entitySprites.palace);
   registerSpriteSlot(scene, 'entity_boar', entitySprites.boar);
   registerSpriteSlot(scene, 'entity_bandit', entitySprites.bandit);
   registerSpriteSlot(scene, 'entity_assassin', entitySprites.assassin);
@@ -403,6 +404,10 @@ export function syncRuntimeTexturesToPhaser(scene: Phaser.Scene, sync: TextureSy
   registerSpriteSlot(scene, 'npc_apothecary', npcSprites.apothecary);
   registerSpriteSlot(scene, 'npc_xaphu_art', npcSprites.xaphu);
   registerSpriteSlot(scene, 'npc_story_elder_art', npcSprites.storyElder);
+  registerSpriteSlot(scene, 'npc_sectMaster', npcSprites.sectMaster);
+  registerSpriteSlot(scene, 'npc_warehouse', npcSprites.warehouse);
+  registerSpriteSlot(scene, 'npc_innkeeper', npcSprites.innkeeper);
+  registerSpriteSlot(scene, 'npc_arenaMaster', npcSprites.arenaMaster);
   registerSpriteSlot(scene, 'npc_forgeStation', npcSprites.forgeStation);
   registerSpriteSlot(scene, 'npc_apothecaryStall', npcSprites.apothecaryStall);
 

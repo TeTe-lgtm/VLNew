@@ -7,6 +7,7 @@ export interface WorldMapDef {
   shortName: string;
   recLevel: string;
   minRecLv: number;
+  isCity?: boolean;
   safeName: string;
   midName: string;
   bossName: string;
@@ -21,6 +22,24 @@ export interface WorldMapDef {
 }
 
 export const WORLD_MAPS: Record<string, WorldMapDef> = {
+  thien_do: {
+    id: 'thien_do',
+    name: 'Thiên Đô Thành (Thành Thị An Toàn)',
+    shortName: 'Thiên Đô Thành',
+    recLevel: 'Khu An Toàn',
+    minRecLv: 1,
+    isCity: true,
+    safeName: 'Quảng Trường Thiên Đô',
+    midName: 'Đại Lộ Hoàng Thành',
+    bossName: 'Lôi Đài Tỷ Võ',
+    townCenter: { wx: 30, wy: 30 },
+    campCenter: { wx: 30, wy: 30 },
+    baseBg: '#38322a',
+    thumb: '/assets/tiles/town.webp',
+    desc: 'Kinh đô võ lâm an toàn tuyệt đối — quy tụ Hoàng Thành Đại Điện, Lôi Đài Tỷ Võ, Tửu Lâu, Thủ Khố và đủ 8 NPC dịch vụ.',
+    monstersText: 'Khu An Toàn 100% · 0 Quái · 8 NPC Thành Thị · Tự do cất đồ & nghỉ ngơi',
+    dropsText: 'Rương Đồ 24 Ô · Phúc Lợi Tông Môn · Thưởng Cảnh Giới · Rượu Anh Hùng',
+  },
   moc_khe: {
     id: 'moc_khe',
     name: 'Mộc Khê Trấn & Hắc Phong Trại',
@@ -134,17 +153,27 @@ export function getExpNext(lv: number): number {
 }
 
 export function isPointInSafeZone(mapId: string, wx: number, wy: number): boolean {
-  const tc = getMapDef(mapId).townCenter;
+  const md = getMapDef(mapId);
+  if (md.isCity) return true;
+  const tc = md.townCenter;
   return Math.hypot(wx - tc.wx, wy - tc.wy) <= SAFE_ZONE_RADIUS;
 }
 
 export function isPointInCampZone(mapId: string, wx: number, wy: number): boolean {
-  const cc = getMapDef(mapId).campCenter;
+  const md = getMapDef(mapId);
+  if (md.isCity) return false;
+  const cc = md.campCenter;
   return Math.hypot(wx - cc.wx, wy - cc.wy) <= CAMP_ZONE_RADIUS;
 }
 
 export function getRegionInfoForMap(mapId: string, wx: number, wy: number) {
   const md = getMapDef(mapId);
+  if (md.isCity) {
+    if (wy < 24) return { name: 'Hoàng Thành Đại Điện', color: '#fde047', safe: true };
+    if (wx > 39) return { name: 'Lôi Đài Tỷ Võ', color: '#fb923c', safe: true };
+    if (wx < 24) return { name: 'Tửu Lâu & Phố Chợ', color: '#6ee7b7', safe: true };
+    return { name: md.safeName, color: '#86efac', safe: true };
+  }
   if (isPointInSafeZone(mapId, wx, wy)) return { name: md.safeName, color: '#86efac', safe: true };
   if (isPointInCampZone(mapId, wx, wy)) return { name: md.bossName, color: '#fca5a5', safe: false };
   return { name: md.midName, color: '#fde68a', safe: false };

@@ -685,4 +685,172 @@ export function bakeVltk2BiomeTextures(scene: Phaser.Scene): void {
     }
     addTex(scene, 'prop_flower_patch', c);
   }
+
+  // 16. Imperial Capital City Seamless Courtyard Stone Tile (Thiên Đô Thành) (256x256)
+  {
+    const [c, g] = makeCanvas(256, 256);
+    g.fillStyle = '#9a8e7a';
+    g.fillRect(0, 0, 256, 256);
+
+    // Dressed isometric stone slab grid (warm Song-dynasty sandstone & subtle moss/gold grain)
+    const stepX = 64;
+    const stepY = 32;
+    for (let row = -1; row <= 9; row++) {
+      for (let col = -1; col <= 5; col++) {
+        const cx = col * stepX + (row % 2 === 0 ? 0 : stepX * 0.5);
+        const cy = row * stepY;
+        const shade = Math.round((hash2(col + 10, row + 10, 411) - 0.5) * 18);
+        const r = Math.min(255, Math.max(0, 152 + shade));
+        const gr = Math.min(255, Math.max(0, 141 + shade));
+        const b = Math.min(255, Math.max(0, 122 + shade));
+        g.fillStyle = `rgb(${r},${gr},${b})`;
+        g.beginPath();
+        g.moveTo(cx, cy - stepY * 0.5);
+        g.lineTo(cx + stepX * 0.5, cy);
+        g.lineTo(cx, cy + stepY * 0.5);
+        g.lineTo(cx - stepX * 0.5, cy);
+        g.closePath();
+        g.fill();
+        g.strokeStyle = 'rgba(72, 60, 46, 0.42)';
+        g.lineWidth = 1.2;
+        g.stroke();
+        // Subtle sunlit top bevel
+        g.strokeStyle = 'rgba(245, 236, 214, 0.25)';
+        g.lineWidth = 0.9;
+        g.beginPath();
+        g.moveTo(cx - stepX * 0.44, cy);
+        g.lineTo(cx, cy - stepY * 0.44);
+        g.lineTo(cx + stepX * 0.44, cy);
+        g.stroke();
+      }
+    }
+    addTex(scene, 'tile_city', c);
+  }
+
+  // 17. Blooming Wuxia Peach Blossom Tree (Cây Đào Thiên Đô) (136x156, anchor 0.5, 0.94)
+  {
+    const [c, g] = makeCanvas(136, 156);
+    const cx = 68;
+    const baseY = 146;
+    g.strokeStyle = '#4a2c20';
+    g.lineCap = 'round';
+    g.lineWidth = 10;
+    g.beginPath();
+    g.moveTo(cx, baseY);
+    g.quadraticCurveTo(cx - 6, baseY - 34, cx + 3, baseY - 68);
+    g.stroke();
+    g.lineWidth = 5.5;
+    g.beginPath();
+    g.moveTo(cx - 1, baseY - 46);
+    g.quadraticCurveTo(cx - 24, baseY - 64, cx - 34, baseY - 78);
+    g.moveTo(cx + 2, baseY - 54);
+    g.quadraticCurveTo(cx + 24, baseY - 70, cx + 34, baseY - 82);
+    g.stroke();
+    const clusters = [
+      { x: cx - 32, y: baseY - 78, rx: 28, ry: 18, col: '#be185d' },
+      { x: cx + 32, y: baseY - 82, rx: 28, ry: 18, col: '#db2777' },
+      { x: cx, y: baseY - 96, rx: 38, ry: 24, col: '#ec4899' },
+      { x: cx - 20, y: baseY - 90, rx: 25, ry: 17, col: '#f472b6' },
+      { x: cx + 22, y: baseY - 94, rx: 24, ry: 17, col: '#f9a8d4' },
+      { x: cx - 4, y: baseY - 110, rx: 29, ry: 18, col: '#fbcfe8' },
+      { x: cx + 10, y: baseY - 114, rx: 18, ry: 11, col: '#fdf2f8' },
+    ];
+    for (const cl of clusters) {
+      g.fillStyle = cl.col;
+      g.beginPath();
+      g.ellipse(cl.x, cl.y, cl.rx, cl.ry, 0, 0, Math.PI * 2);
+      g.fill();
+    }
+    for (let i = 0; i < 24; i++) {
+      const lx = cx + (hash2(i, 1, 512) - 0.5) * 84;
+      const ly = baseY - 74 - hash2(i, 2, 512) * 50;
+      g.fillStyle = i % 2 === 0 ? '#ffffff' : '#fde68a';
+      g.beginPath();
+      g.arc(lx, ly, 2.3, 0, Math.PI * 2);
+      g.fill();
+    }
+    addTex(scene, 'prop_peach_tree', c);
+  }
+
+  // 18. Martial Arts Arena Stage (Lôi Đài Tỷ Võ) (260x148, anchor 0.5, 0.55)
+  {
+    const [c, g] = makeCanvas(260, 148);
+    const cx = 130;
+    const cy = 78;
+    const rw = 116;
+    const rh = 58;
+    // Raised stone base sides
+    g.fillStyle = '#57534e';
+    g.beginPath();
+    g.moveTo(cx - rw, cy);
+    g.lineTo(cx, cy + rh);
+    g.lineTo(cx, cy + rh + 12);
+    g.lineTo(cx - rw, cy + 12);
+    g.closePath();
+    g.fill();
+    g.fillStyle = '#44403c';
+    g.beginPath();
+    g.moveTo(cx + rw, cy);
+    g.lineTo(cx, cy + rh);
+    g.lineTo(cx, cy + rh + 12);
+    g.lineTo(cx + rw, cy + 12);
+    g.closePath();
+    g.fill();
+    // Top stone stage diamond
+    g.fillStyle = '#d6cfc2';
+    g.beginPath();
+    g.moveTo(cx, cy - rh);
+    g.lineTo(cx + rw, cy);
+    g.lineTo(cx, cy + rh);
+    g.lineTo(cx - rw, cy);
+    g.closePath();
+    g.fill();
+    g.strokeStyle = '#b45309';
+    g.lineWidth = 2.4;
+    g.stroke();
+    // Inner crimson martial combat carpet
+    g.fillStyle = '#7f1d1d';
+    g.beginPath();
+    g.moveTo(cx, cy - rh * 0.72);
+    g.lineTo(cx + rw * 0.72, cy);
+    g.lineTo(cx, cy + rh * 0.72);
+    g.lineTo(cx - rw * 0.72, cy);
+    g.closePath();
+    g.fill();
+    g.strokeStyle = '#facc15';
+    g.lineWidth = 2;
+    g.stroke();
+    // Golden center emblem ring
+    g.save();
+    g.translate(cx, cy);
+    g.scale(1, 0.5);
+    g.strokeStyle = '#fde047';
+    g.lineWidth = 2.4;
+    g.beginPath();
+    g.arc(0, 0, 32, 0, Math.PI * 2);
+    g.stroke();
+    g.restore();
+    // 4 Corner crimson-gold banner posts
+    for (const [px, py] of [
+      [cx, cy - rh + 4],
+      [cx + rw - 6, cy],
+      [cx - rw + 6, cy],
+      [cx, cy + rh - 4],
+    ] as const) {
+      g.fillStyle = '#78350f';
+      g.fillRect(px - 2.5, py - 30, 5, 30);
+      g.fillStyle = '#dc2626';
+      g.beginPath();
+      g.moveTo(px + 2, py - 28);
+      g.lineTo(px + 14, py - 23);
+      g.lineTo(px + 2, py - 17);
+      g.closePath();
+      g.fill();
+      g.fillStyle = '#fde047';
+      g.beginPath();
+      g.arc(px, py - 31, 3.2, 0, Math.PI * 2);
+      g.fill();
+    }
+    addTex(scene, 'prop_arena_platform', c);
+  }
 }
