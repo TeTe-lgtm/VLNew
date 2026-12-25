@@ -68,31 +68,38 @@
         </div>
         <button id="btn-export-html" class="util-btn" type="button" title="Tải file HTML thuần chạy trực tiếp trên trình duyệt">.HTML</button>
       </div>
-      <div id="story-panel" class="jx-frame story-panel" role="button" tabindex="0" title="Click để mở Cốt Truyện Sơn Hà Xã Tắc (Phím J) hoặc dẫn đường nhiệm vụ">
-        <div class="bounty-head">
-          <span class="bounty-title jx-title-font">Cốt Truyện Chính Tuyến</span>
-          <span id="story-ch-badge" class="story-chapter-tag tabular">Hồi 1/6</span>
+      <div id="quest-dock" class="quest-dock" data-tab="story">
+        <div id="quest-dock-bar" class="quest-dock-bar">
+          <button id="btn-qtab-story" class="qtab-btn active" type="button">Cốt Truyện</button>
+          <button id="btn-qtab-bounty" class="qtab-btn" type="button">Treo Thưởng</button>
+          <button id="btn-quest-toggle" class="qtab-toggle" type="button" title="Thu gọn hoặc mở khung nhiệm vụ">▾</button>
         </div>
-        <div id="story-obj-text" class="story-obj-line">Diệt Thích Đồn Thú (0/5)</div>
-        <div class="bounty-bar-track" style="margin-top:4px;">
-          <div id="story-bar-fill" class="story-bar-fill" style="width: 0%"></div>
+        <div id="story-panel" class="jx-frame story-panel" role="button" tabindex="0" title="Click để mở Cốt Truyện Sơn Hà Xã Tắc (Phím J) hoặc dẫn đường nhiệm vụ">
+          <div class="bounty-head">
+            <span class="bounty-title jx-title-font">Cốt Truyện</span>
+            <span id="story-ch-badge" class="story-chapter-tag tabular">Hồi 1/6</span>
+          </div>
+          <div id="story-obj-text" class="story-obj-line">Diệt Thích Đồn Thú (0/5)</div>
+          <div class="bounty-bar-track" style="margin-top:4px;">
+            <div id="story-bar-fill" class="story-bar-fill" style="width: 0%"></div>
+          </div>
+          <div id="story-hint-text" class="bounty-hint">▸ Click mở Cốt Truyện (J) · Tự dẫn đường</div>
         </div>
-        <div id="story-hint-text" class="bounty-hint">▸ Click mở Cốt Truyện (J) · Tự dẫn đường</div>
-      </div>
-      <div id="bounty-panel" class="jx-frame bounty-panel" role="button" tabindex="0" title="Click để tự động dẫn đường đến bãi quái nhiệm vụ">
-        <div class="bounty-head">
-          <span class="bounty-title jx-title-font">Nhiệm Vụ Treo Thưởng</span>
-          <span id="bounty-round" class="bounty-round tabular">Vòng 1</span>
+        <div id="bounty-panel" class="jx-frame bounty-panel" role="button" tabindex="0" title="Click để tự động dẫn đường đến bãi quái nhiệm vụ">
+          <div class="bounty-head">
+            <span class="bounty-title jx-title-font">Treo Thưởng</span>
+            <span id="bounty-round" class="bounty-round tabular">Vòng 1</span>
+          </div>
+          <div class="bounty-task">
+            <span id="bounty-target-name">Diệt Thiết Nha Trư</span>
+            <span id="bounty-progress-text" class="bounty-count tabular">0/6</span>
+          </div>
+          <div class="bounty-bar-track">
+            <div id="bounty-bar-fill" class="bounty-bar-fill" style="width: 0%"></div>
+          </div>
+          <div id="bounty-reward-text" class="bounty-reward">Thưởng: EXP · Bạc · Thiên Thạch · Đồ Lam+</div>
+          <div class="bounty-hint">▸ Click để tự động đi tới mục tiêu</div>
         </div>
-        <div class="bounty-task">
-          <span id="bounty-target-name">Diệt Thiết Nha Trư</span>
-          <span id="bounty-progress-text" class="bounty-count tabular">0/6</span>
-        </div>
-        <div class="bounty-bar-track">
-          <div id="bounty-bar-fill" class="bounty-bar-fill" style="width: 0%"></div>
-        </div>
-        <div id="bounty-reward-text" class="bounty-reward">Thưởng: EXP · Bạc · Thiên Thạch · Đồ Lam+</div>
-        <div class="bounty-hint">▸ Click để tự động đi tới mục tiêu</div>
       </div>
     </div>
 

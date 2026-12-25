@@ -2298,23 +2298,25 @@ export function renderWorldOverlay(time: number): void {
     }
 
     const label = `[NPC] ${npc.name}`;
-    ctx.font = 'bold 11.5px "Segoe UI", Tahoma, sans-serif';
+    ctx.font = 'bold 11px "Segoe UI", Tahoma, sans-serif';
     const tw = ctx.measureText(label).width;
-    const bx = p.x - tw * 0.5 - 7;
-    const by = p.y - npcH - 26 + bob * 0.4;
-    ctx.fillStyle = 'rgba(12, 18, 22, 0.86)';
-    ctx.fillRect(bx, by, tw + 14, 19);
+    const bx = p.x - tw * 0.5 - 6;
+    const by = p.y - npcH - 24 + bob * 0.4;
+    ctx.fillStyle = 'rgba(12, 18, 22, 0.78)';
+    ctx.fillRect(bx, by, tw + 12, 18);
     ctx.strokeStyle = isApothecary ? '#34d399' : isXaPhu ? '#38bdf8' : isStoryElder ? '#facc15' : '#fbbf24';
-    ctx.lineWidth = 1.1;
-    ctx.strokeRect(bx, by, tw + 14, 19);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(bx, by, tw + 12, 18);
 
     ctx.textAlign = 'center';
     ctx.fillStyle = isApothecary ? '#6ee7b7' : isXaPhu ? '#7dd3fc' : isStoryElder ? '#fef08a' : '#fde047';
-    ctx.fillText(label, p.x, by + 13.5);
+    ctx.fillText(label, p.x, by + 12.5);
 
-    ctx.font = '10px "Segoe UI", Tahoma, sans-serif';
-    ctx.fillStyle = 'rgba(226, 232, 240, 0.88)';
-    ctx.fillText(npc.title, p.x, by - 4);
+    if (dist(state.hero.wx, state.hero.wy, npc.wx, npc.wy) <= 4.2) {
+      ctx.font = '10px "Segoe UI", Tahoma, sans-serif';
+      ctx.fillStyle = 'rgba(226, 232, 240, 0.88)';
+      ctx.fillText(npc.title, p.x, by - 4);
+    }
     ctx.restore();
   }
 

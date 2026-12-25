@@ -216,13 +216,15 @@ class WorldScene extends Phaser.Scene {
     const md = getCurrentMapDef();
     this.cameras.main.setBackgroundColor(md.baseBg || '#2d4426');
 
-    // Biome atmospheric overlay tint
+    // Subtle biome atmospheric overlay (dedicated tiles now carry primary ground palette)
     if (mapId === 'huyet_nguc') {
-      this.biomeOverlay.setFillStyle(0x2a0a30, 0.34);
+      this.biomeOverlay.setFillStyle(0x2a0a30, 0.14);
     } else if (mapId === 'bang_phong') {
-      this.biomeOverlay.setFillStyle(0x0e345c, 0.34);
+      this.biomeOverlay.setFillStyle(0xbae6fd, 0.08);
     } else if (mapId === 'thien_ma') {
-      this.biomeOverlay.setFillStyle(0x5c0c0a, 0.32);
+      this.biomeOverlay.setFillStyle(0x5c0c0a, 0.16);
+    } else if (mapId === 'tang_kiem') {
+      this.biomeOverlay.setFillStyle(0x7c2d12, 0.08);
     } else {
       this.biomeOverlay.setFillStyle(0x000000, 0);
     }
@@ -238,17 +240,17 @@ class WorldScene extends Phaser.Scene {
     const pad = 2600;
     const shadeColor =
       mapId === 'thien_ma'
-        ? 0x380808
+        ? 0x260606
         : mapId === 'bang_phong'
-          ? 0x0a1c30
+          ? 0x1e3a5f
           : mapId === 'huyet_nguc'
-            ? 0x22082a
+            ? 0x1a0824
             : mapId === 'xich_diem'
               ? 0x260e0a
               : mapId === 'tang_kiem'
-                ? 0x141822
+                ? 0x1c1410
                 : 0x142012;
-    const shadeAlpha = mapId === 'thien_ma' ? 0.54 : mapId === 'moc_khe' ? 0.36 : 0.46;
+    const shadeAlpha = mapId === 'thien_ma' ? 0.56 : mapId === 'moc_khe' ? 0.36 : 0.44;
     g.fillStyle(shadeColor, shadeAlpha);
     // Top-right outer strip (along c0 -> c1)
     g.fillPoints([v2(c0.x, c0.y), v2(c1.x, c1.y), v2(c1.x + pad, c1.y - pad * 0.5), v2(c0.x, c0.y - pad)], true);
@@ -265,10 +267,10 @@ class WorldScene extends Phaser.Scene {
     // Top-left outer strip (along c3 -> c0)
     g.fillPoints([v2(c3.x, c3.y), v2(c0.x, c0.y), v2(c0.x, c0.y - pad), v2(c3.x - pad, c3.y + pad * 0.5)], true);
 
-    // Feathered winding dirt roads in world iso space
+    // Feathered winding roads themed per VLTK 2 biome
     const routes = [
       [
-        [20, 49],
+        [md.townCenter.wx, md.townCenter.wy],
         [23.5, 43.2],
         [26.2, 38],
         [28.2, 34],
@@ -276,7 +278,7 @@ class WorldScene extends Phaser.Scene {
         [33.5, 25],
         [37, 20],
         [40.5, 15.5],
-        [44, 11],
+        [md.campCenter.wx, md.campCenter.wy],
       ],
       [
         [30, 30],
@@ -289,10 +291,19 @@ class WorldScene extends Phaser.Scene {
         [42, 37],
       ],
     ];
+    const roadPalette: Record<string, [number, number, number]> = {
+      moc_khe: [0x8a663a, 0x946f41, 0xa6814f],
+      xich_diem: [0x4b2a1e, 0x5c3322, 0x733e28],
+      tang_kiem: [0x9c8258, 0xb09362, 0xc7a872],
+      huyet_nguc: [0x4c2459, 0x5c2b6b, 0x703482],
+      bang_phong: [0x7aa4c4, 0x94bddb, 0xb6d6ed],
+      thien_ma: [0x5c1816, 0x731d19, 0x8a241d],
+    };
+    const [cOuter, cMid, cInner] = roadPalette[mapId] || roadPalette.moc_khe;
     const passes = [
-      { wMain: 84, wSub: 60, color: 0x8a663a, alpha: 0.14 },
-      { wMain: 56, wSub: 40, color: 0x946f41, alpha: 0.22 },
-      { wMain: 32, wSub: 22, color: 0xa6814f, alpha: 0.2 },
+      { wMain: 84, wSub: 60, color: cOuter, alpha: 0.16 },
+      { wMain: 56, wSub: 40, color: cMid, alpha: 0.24 },
+      { wMain: 32, wSub: 22, color: cInner, alpha: 0.22 },
     ];
     for (const pass of passes) {
       routes.forEach((pts, rIdx) => {
@@ -309,9 +320,9 @@ class WorldScene extends Phaser.Scene {
 
     // Crossroad plaza blend at (30, 30)
     const cp = isoToScreen(30, 30);
-    g.fillStyle(0x9a7646, 0.22);
+    g.fillStyle(cMid, 0.24);
     g.fillEllipse(cp.x, cp.y, 240, 120);
-    g.fillStyle(0xa6814f, 0.18);
+    g.fillStyle(cInner, 0.2);
     g.fillEllipse(cp.x, cp.y, 150, 75);
   }
 
@@ -452,19 +463,18 @@ class WorldScene extends Phaser.Scene {
     const scrollY = camera.y - viewport.viewH * 0.5 - camera.shakeY;
     this.cameras.main.setScroll(scrollX, scrollY);
 
-    // 4. Update Seamless Ground TileSprite
-    const activeTileKey =
-      worldState.activeMapId === 'xich_diem' ||
-      worldState.activeMapId === 'huyet_nguc' ||
-      worldState.activeMapId === 'thien_ma'
-        ? this.textures.exists('tile_volcanic')
-          ? 'tile_volcanic'
-          : 'tile_grass'
-        : worldState.activeMapId === 'tang_kiem' || worldState.activeMapId === 'bang_phong'
-          ? this.textures.exists('tile_tangkiem')
-            ? 'tile_tangkiem'
-            : 'tile_grass'
-          : 'tile_grass';
+    // 4. Update Seamless Ground TileSprite (Dedicated Texture per VLTK 2 Biome!)
+    const mapId = worldState.activeMapId;
+    const preferredTile: Record<string, string> = {
+      moc_khe: 'tile_grass',
+      xich_diem: 'tile_volcanic',
+      tang_kiem: 'tile_tangkiem',
+      huyet_nguc: 'tile_huyet_nguc',
+      bang_phong: 'tile_bang_phong',
+      thien_ma: 'tile_thien_ma',
+    };
+    const desiredTile = preferredTile[mapId] || 'tile_grass';
+    const activeTileKey = this.textures.exists(desiredTile) ? desiredTile : 'tile_grass';
 
     if (this.textures.exists(activeTileKey)) {
       if (this.groundTile.texture.key !== activeTileKey) {
@@ -475,11 +485,31 @@ class WorldScene extends Phaser.Scene {
       this.groundTile.tilePositionY = scrollY;
     }
 
-    // 5. Update Town & Boss Feathered Stone Patches
+    // 5. Update Town & Boss Feathered Stone Patches with Biome Tint Harmony
+    const townPatchTint: Record<string, number | null> = {
+      moc_khe: null,
+      xich_diem: 0xd6b09a,
+      tang_kiem: 0xffe8c2,
+      huyet_nguc: 0xb08ec4,
+      bang_phong: 0xd4efff,
+      thien_ma: 0xc98989,
+    };
+    const bossPatchTint: Record<string, number | null> = {
+      moc_khe: null,
+      xich_diem: 0xffb38a,
+      tang_kiem: 0xfde68a,
+      huyet_nguc: 0xc084fc,
+      bang_phong: 0x7dd3fc,
+      thien_ma: 0xf87171,
+    };
+
     if (this.textures.exists('patch_town')) {
       const tc = getTownCenter();
       const tp = isoToScreen(tc.wx, tc.wy);
       if (this.townPatchImg.texture.key !== 'patch_town') this.townPatchImg.setTexture('patch_town');
+      const tt = townPatchTint[mapId];
+      if (tt) this.townPatchImg.setTint(tt);
+      else this.townPatchImg.clearTint();
       this.townPatchImg.setPosition(tp.x, tp.y).setVisible(true);
     } else {
       this.townPatchImg.setVisible(false);
@@ -489,6 +519,9 @@ class WorldScene extends Phaser.Scene {
       const cc = getCampCenter();
       const bp = isoToScreen(cc.wx, cc.wy);
       if (this.bossPatchImg.texture.key !== 'patch_boss') this.bossPatchImg.setTexture('patch_boss');
+      const bt = bossPatchTint[mapId];
+      if (bt) this.bossPatchImg.setTint(bt);
+      else this.bossPatchImg.clearTint();
       this.bossPatchImg.setPosition(bp.x, bp.y).setVisible(true);
     } else {
       this.bossPatchImg.setVisible(false);
@@ -516,10 +549,11 @@ class WorldScene extends Phaser.Scene {
     this.renderMonsters(gfxGround, gfxCombat, time);
     this.renderHero(gfxGround, gfxCombat, time);
 
-    // 9. Render Combat Skill VFX, Projectiles & Additive GPU Particles
+    // 9. Render Combat Skill VFX, Projectiles, Particles & Ambient Biome Weather
     this.renderSkillVfx(gfxGround, gfxCombat, time);
     this.renderProjectiles(gfxCombat, time);
     this.renderParticles();
+    this.renderBiomeWeather(time, scrollX, scrollY);
 
     // 10. Hide Unused Pool Tail Objects
     const shadowsDrawn = this.shadowPool.endFrame();
@@ -651,6 +685,92 @@ class WorldScene extends Phaser.Scene {
             alpha,
           });
         }
+      } else if (pr.kind === 'mapleTree' || pr.kind === 'snowPine' || pr.kind === 'deadTree') {
+        const s = pr.scale || 1;
+        const heroBehind =
+          h.wx + h.wy < pr.wx + pr.wy &&
+          Math.abs(h.wx - h.wy - (pr.wx - pr.wy)) < 2.3 &&
+          dist(h.wx, h.wy, pr.wx, pr.wy) < 3.2;
+        const alpha = heroBehind ? 0.48 : 1;
+        this.drawShadow(p.x + 6 * s, p.y + 4 * s, 40 * s, 19 * s, 0.42 * alpha);
+        const texKey =
+          pr.kind === 'mapleTree' ? 'prop_maple_tree' : pr.kind === 'snowPine' ? 'prop_snow_pine' : 'prop_dead_tree';
+        const img = this.spritePool.acquire(texKey);
+        const swayRot = pr.kind === 'deadTree' ? 0 : Math.sin(time * 1.3 + (pr.phase || 0)) * 0.024;
+        img
+          .setOrigin(0.5, 0.94)
+          .setPosition(p.x, p.y + 8 * s)
+          .setScale(s)
+          .setFlipX((pr.phase || 0) % 2 > 1)
+          .setRotation(swayRot)
+          .setAlpha(alpha)
+          .setDepth(depth);
+      } else if (pr.kind === 'iceCrystal' || pr.kind === 'soulCrystal') {
+        const s = pr.scale || 1;
+        const pulse = 0.72 + Math.sin(time * 3.4 + (pr.phase || 0)) * 0.28;
+        this.drawShadow(p.x + 2 * s, p.y + 3 * s, 26 * s, 12 * s, 0.44);
+        const isIce = pr.kind === 'iceCrystal';
+        const img = this.spritePool.acquire(isIce ? 'prop_ice_crystal' : 'prop_soul_crystal');
+        img.setOrigin(0.5, 0.9).setPosition(p.x, p.y + 4 * s).setScale(s).setDepth(depth);
+        this.drawGlow(
+          p.x,
+          p.y - 28 * s,
+          34 * s * pulse,
+          34 * s * pulse,
+          isIce ? 0x38bdf8 : 0xc084fc,
+          0.34 * pulse,
+          depth + 1
+        );
+      } else if (pr.kind === 'swordPillar' || pr.kind === 'iceSword' || pr.kind === 'demonObelisk') {
+        const s = pr.scale || 1;
+        const pulse = 0.74 + Math.sin(time * 4.2 + (pr.phase || 0)) * 0.26;
+        this.drawShadow(p.x + 3 * s, p.y + 3 * s, 26 * s, 12 * s, 0.48);
+        const texKey =
+          pr.kind === 'swordPillar'
+            ? 'prop_sword_pillar'
+            : pr.kind === 'iceSword'
+              ? 'prop_ice_sword'
+              : 'prop_demon_obelisk';
+        const glowCol =
+          pr.kind === 'swordPillar' ? 0xfacc15 : pr.kind === 'iceSword' ? 0x7dd3fc : 0xef4444;
+        const img = this.spritePool.acquire(texKey);
+        img.setOrigin(0.5, 0.92).setPosition(p.x, p.y + 4 * s).setScale(s).setDepth(depth);
+        this.drawGlow(p.x, p.y - 54 * s, 32 * s * pulse, 44 * s * pulse, glowCol, 0.36 * pulse, depth + 1);
+      } else if (pr.kind === 'paifang') {
+        this.drawShadow(p.x, p.y + 4, 62, 22, 0.46);
+        const img = this.spritePool.acquire('prop_paifang');
+        img.setOrigin(0.5, 0.92).setPosition(p.x, p.y + 6).setDepth(depth);
+        this.drawGlow(p.x, p.y - 78, 34, 18, 0xfde047, 0.26, depth + 1);
+      } else if (pr.kind === 'pond' || pr.kind === 'lavaPool' || pr.kind === 'bloodPool') {
+        const texKey =
+          pr.kind === 'pond' ? 'prop_pond' : pr.kind === 'lavaPool' ? 'prop_lava_pool' : 'prop_blood_pool';
+        const img = this.spritePool.acquire(texKey);
+        img.setOrigin(0.5, 0.5).setPosition(p.x, p.y).setDepth(28);
+        if (pr.kind === 'lavaPool') {
+          const pulse = 0.8 + Math.sin(time * 4.5 + pr.wx) * 0.2;
+          this.drawGlow(p.x, p.y, 76 * pulse, 40 * pulse, 0xf97316, 0.42 * pulse, 30);
+        } else if (pr.kind === 'bloodPool') {
+          const pulse = 0.8 + Math.sin(time * 3.8 + pr.wx) * 0.2;
+          this.drawGlow(p.x, p.y, 70 * pulse, 36 * pulse, 0xc084fc, 0.36 * pulse, 30);
+        }
+      } else if (pr.kind === 'flowerPatch') {
+        const img = this.spritePool.acquire('prop_flower_patch');
+        img.setOrigin(0.5, 0.5).setPosition(p.x, p.y).setFlipX((pr.phase || 0) % 2 === 1).setDepth(29);
+      } else if (pr.kind === 'ghostLantern' || pr.kind === 'iceLantern') {
+        const flicker = 0.84 + Math.sin(time * 7.5 + (pr.phase || 0)) * 0.16;
+        this.drawShadow(p.x + 2, p.y + 2, 13, 6.5, 0.38);
+        const isGhost = pr.kind === 'ghostLantern';
+        const img = this.spritePool.acquire(isGhost ? 'prop_ghost_lantern' : 'prop_ice_lantern');
+        img.setOrigin(0.5, 0.94).setPosition(p.x, p.y).setDepth(depth);
+        this.drawGlow(
+          p.x,
+          p.y - 24,
+          38 * flicker,
+          34 * flicker,
+          isGhost ? 0xc084fc : 0x38bdf8,
+          0.46,
+          depth + 1
+        );
       } else if (pr.kind === 'rock') {
         const s = pr.scale || 1;
         this.drawShadow(p.x + 3 * s, p.y + 3 * s, 23 * s, 11.5 * s, 0.42);
@@ -1613,6 +1733,79 @@ class WorldScene extends Phaser.Scene {
       img.setAlpha(alpha);
       img.setBlendMode(pt.additive === false ? Phaser.BlendModes.NORMAL : Phaser.BlendModes.ADD);
       img.setDepth(26000);
+    }
+  }
+
+  private renderBiomeWeather(time: number, scrollX: number, scrollY: number): void {
+    const mapId = worldState.activeMapId;
+    const vw = Math.max(320, viewport.viewW);
+    const vh = Math.max(240, viewport.viewH);
+    const count = mapId === 'bang_phong' ? 36 : 26;
+
+    for (let i = 0; i < count; i++) {
+      const seedA = (i * 0.61803398875) % 1;
+      const seedB = ((i * 1.32471795724) % 1);
+      const speedVar = 0.65 + (i % 5) * 0.16;
+
+      let sx = 0;
+      let sy = 0;
+      let col = 0xffffff;
+      let sz = 8;
+      let alpha = 0.65;
+      let blend = Phaser.BlendModes.ADD;
+
+      if (mapId === 'bang_phong') {
+        // Gentle diagonal drifting snowflakes
+        sx = ((seedA * vw + time * 26 * speedVar + Math.sin(time * 1.4 + i) * 18) % vw + vw) % vw;
+        sy = ((seedB * vh + time * 52 * speedVar) % vh + vh) % vh;
+        col = i % 3 === 0 ? 0xbae6fd : 0xffffff;
+        sz = 5 + (i % 4) * 2.2;
+        alpha = 0.72;
+      } else if (mapId === 'tang_kiem') {
+        // Falling autumn crimson & golden maple leaves
+        sx = ((seedA * vw - time * 30 * speedVar + Math.sin(time * 2.1 + i * 1.7) * 24) % vw + vw) % vw;
+        sy = ((seedB * vh + time * 34 * speedVar) % vh + vh) % vh;
+        col = i % 3 === 0 ? 0xfacc15 : i % 2 === 0 ? 0xef4444 : 0xf97316;
+        sz = 8 + (i % 3) * 2.5;
+        alpha = 0.68;
+        blend = Phaser.BlendModes.NORMAL;
+      } else if (mapId === 'xich_diem') {
+        // Rising glowing volcanic embers
+        sx = ((seedA * vw + Math.sin(time * 2.2 + i) * 22) % vw + vw) % vw;
+        sy = ((seedB * vh - time * 42 * speedVar) % vh + vh) % vh;
+        col = i % 2 === 0 ? 0xfb923c : 0xfde047;
+        sz = 6 + (i % 4) * 2;
+        alpha = 0.55 + Math.sin(time * 5 + i) * 0.25;
+      } else if (mapId === 'huyet_nguc') {
+        // Eerie floating violet & crimson ghostfire wisps
+        sx = ((seedA * vw + Math.sin(time * 1.1 + i * 2.3) * 32) % vw + vw) % vw;
+        sy = ((seedB * vh - time * 18 * speedVar + Math.cos(time * 1.4 + i) * 16) % vh + vh) % vh;
+        col = i % 3 === 0 ? 0xf43f5e : 0xc084fc;
+        sz = 11 + (i % 4) * 3;
+        alpha = 0.36 + Math.sin(time * 3.5 + i) * 0.2;
+      } else if (mapId === 'thien_ma') {
+        // Swirling crimson hellfire cinders
+        sx = ((seedA * vw + time * 24 * speedVar + Math.sin(time * 3 + i) * 24) % vw + vw) % vw;
+        sy = ((seedB * vh - time * 50 * speedVar) % vh + vh) % vh;
+        col = i % 3 === 0 ? 0xfbbf24 : 0xef4444;
+        sz = 7 + (i % 4) * 2.2;
+        alpha = 0.6 + Math.sin(time * 6 + i) * 0.25;
+      } else {
+        // Mộc Khê Trấn: drifting soft cherry blossom petals & warm golden sun motes
+        sx = ((seedA * vw + time * 18 * speedVar + Math.sin(time * 1.5 + i) * 20) % vw + vw) % vw;
+        sy = ((seedB * vh + time * 20 * speedVar) % vh + vh) % vh;
+        col = i % 3 === 0 ? 0xfef08a : 0xfbcfe8;
+        sz = 7 + (i % 3) * 2;
+        alpha = 0.52 + Math.sin(time * 2.5 + i) * 0.18;
+      }
+
+      const img = this.particlePool.acquire('fx_glow_orb');
+      img.setPosition(scrollX + sx, scrollY + sy);
+      img.setDisplaySize(sz, sz);
+      img.setTint(col);
+      img.setAlpha(clamp(alpha, 0.1, 0.92));
+      img.setBlendMode(blend);
+      img.setDepth(26500);
     }
   }
 }

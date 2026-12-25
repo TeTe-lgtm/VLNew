@@ -105,13 +105,20 @@ export function generateMap(): void {
       props.push({ kind: 'fence', wx: fx, wy: fy, angle: ang + Math.PI * 0.5, radius: 0.42 });
     }
   }
-  const isFireMap = activeMapId === 'xich_diem' || activeMapId === 'huyet_nguc' || activeMapId === 'thien_ma';
+  const isFireMap = activeMapId === 'xich_diem' || activeMapId === 'thien_ma';
+  const lanternKind =
+    activeMapId === 'huyet_nguc'
+      ? 'ghostLantern'
+      : activeMapId === 'bang_phong'
+        ? 'iceLantern'
+        : 'lantern';
+
   [
     [-5.0, -4.6], [5.0, -1.0], [-3.8, 3.2], [3.8, 3.2],
     [2.4, -6.9], [5.9, -4.7],
   ].forEach(([dx, dy], i) => {
     props.push({
-      kind: 'lantern',
+      kind: lanternKind,
       wx: tc.wx + dx,
       wy: tc.wy + dy,
       phase: i * 1.3,
@@ -122,29 +129,83 @@ export function generateMap(): void {
   props.push({ kind: 'apothecaryStall', wx: tc.wx - 4.6, wy: tc.wy - 2.0, radius: 1.25 });
   props.push({ kind: 'forgeStation', wx: tc.wx + 4.1, wy: tc.wy - 4.4, radius: 1.25 });
 
+  // Signature Safe-Zone Landmarks per VLTK 2 Biome
   if (activeMapId === 'moc_khe') {
+    // Wuxia village archway at north-east town gate + serene lotus pond & wildflower meadows
+    props.push({ kind: 'paifang', wx: tc.wx + 4.2, wy: tc.wy - 8.2, radius: 0 });
+    props.push({ kind: 'pond', wx: tc.wx - 8.2, wy: tc.wy + 3.2, radius: 1.8 });
+    props.push({ kind: 'pond', wx: 23.2, wy: 36.0, radius: 1.8 });
+    [
+      [15.4, 43.2], [25.0, 44.5], [22.4, 54.6], [14.8, 52.0], [27.5, 36.2], [18.2, 33.4], [34.0, 29.0],
+    ].forEach(([wx, wy], i) => {
+      props.push({ kind: 'flowerPatch', wx, wy, phase: i, radius: 0 });
+    });
     [
       [13.4, 45.2, 1.15], [14.2, 54.4, 1.12], [26.8, 53.6, 1.18],
       [26.2, 41.2, 1.05], [11.0, 49.6, 1.2], [20.5, 56.8, 1.1],
     ].forEach(([wx, wy, scale], idx) => {
       props.push({ kind: 'tree', wx, wy, scale, phase: idx * 0.9, radius: 0.72 });
     });
-  } else if (isFireMap) {
+  } else if (activeMapId === 'xich_diem') {
+    // Volcanic lava pools, charred dead trunks & magma crags
+    props.push({ kind: 'lavaPool', wx: tc.wx - 8.4, wy: tc.wy + 2.4, radius: 1.7 });
+    props.push({ kind: 'lavaPool', wx: 24.5, wy: 35.2, radius: 1.7 });
+    props.push({ kind: 'lavaPool', wx: 35.8, wy: 24.4, radius: 1.7 });
+    props.push({ kind: 'lavaPool', wx: 18.8, wy: 25.0, radius: 1.7 });
+    [
+      [11.2, 44.5, 1.22], [11.8, 53.5, 1.18], [25.6, 52.8, 1.24], [24.5, 41.0, 1.15],
+    ].forEach(([wx, wy, scale], idx) => {
+      props.push({ kind: idx % 2 === 0 ? 'cliff' : 'deadTree', wx, wy, scale, phase: idx * 1.1, radius: 0.8 });
+    });
+  } else if (activeMapId === 'tang_kiem') {
+    // Kim Lôi Sơn Trang — Imperial archway, crimson maple grove & golden lightning sword pillars
+    props.push({ kind: 'paifang', wx: tc.wx + 4.2, wy: tc.wy - 8.2, radius: 0 });
+    props.push({ kind: 'swordPillar', wx: tc.wx - 5.2, wy: tc.wy - 7.4, radius: 0.55 });
+    props.push({ kind: 'swordPillar', wx: tc.wx + 7.2, wy: tc.wy - 3.6, radius: 0.55 });
+    props.push({ kind: 'swordPillar', wx: 27.6, wy: 27.6, radius: 0.55 });
+    props.push({ kind: 'swordPillar', wx: 32.4, wy: 32.4, radius: 0.55 });
+    [
+      [12.4, 44.4, 1.16], [26.0, 52.8, 1.14], [13.2, 54.2, 1.12], [25.8, 41.4, 1.1],
+    ].forEach(([wx, wy, scale], idx) => {
+      props.push({ kind: 'mapleTree', wx, wy, scale, phase: idx * 1.1, radius: 0.72 });
+    });
+  } else if (activeMapId === 'huyet_nguc') {
+    // Huyết Ngục Thâm Uyên — Cursed violet soul pools, glowing amethyst crystals & withered trees
+    props.push({ kind: 'bloodPool', wx: tc.wx - 8.2, wy: tc.wy + 2.8, radius: 1.7 });
+    props.push({ kind: 'bloodPool', wx: 24.4, wy: 34.8, radius: 1.7 });
+    props.push({ kind: 'bloodPool', wx: 35.4, wy: 24.2, radius: 1.7 });
+    [
+      [11.4, 44.5, 1.15], [25.6, 52.4, 1.12], [12.0, 53.5, 1.18], [24.6, 41.2, 1.1],
+    ].forEach(([wx, wy, scale], idx) => {
+      props.push({ kind: idx % 2 === 0 ? 'soulCrystal' : 'deadTree', wx, wy, scale, phase: idx * 1.3, radius: 0.75 });
+    });
+  } else if (activeMapId === 'bang_phong') {
+    // Hàn Băng Tuyết Lĩnh — Snow-capped pines, glacier ice crystals & frozen ancient swords
+    props.push({ kind: 'iceSword', wx: tc.wx - 4.8, wy: tc.wy - 7.6, radius: 0.5 });
+    props.push({ kind: 'iceSword', wx: tc.wx + 7.0, wy: tc.wy - 3.6, radius: 0.5 });
+    props.push({ kind: 'iceSword', wx: 27.4, wy: 28.0, radius: 0.5 });
+    props.push({ kind: 'iceSword', wx: 32.8, wy: 32.2, radius: 0.5 });
+    [
+      [12.4, 44.4, 1.16], [26.0, 52.8, 1.14], [13.2, 54.2, 1.12], [25.8, 41.2, 1.08],
+    ].forEach(([wx, wy, scale], idx) => {
+      props.push({ kind: idx % 3 === 0 ? 'iceCrystal' : 'snowPine', wx, wy, scale, phase: idx * 1.1, radius: 0.72 });
+    });
+  } else {
+    // Thiên Ma Cấm Đỉnh — Demon obelisks, abyssal lava rifts & obsidian crags
+    props.push({ kind: 'lavaPool', wx: tc.wx - 8.4, wy: tc.wy + 2.6, radius: 1.7 });
+    props.push({ kind: 'lavaPool', wx: 24.8, wy: 35.4, radius: 1.7 });
+    props.push({ kind: 'lavaPool', wx: 36.2, wy: 24.0, radius: 1.7 });
+    props.push({ kind: 'demonObelisk', wx: tc.wx - 4.8, wy: tc.wy - 7.4, radius: 0.55 });
+    props.push({ kind: 'demonObelisk', wx: tc.wx + 6.8, wy: tc.wy - 3.8, radius: 0.55 });
     [
       [11.2, 44.5, 1.22], [11.8, 53.5, 1.18], [25.6, 52.8, 1.24], [24.5, 41.0, 1.15],
     ].forEach(([wx, wy, scale]) => {
       props.push({ kind: 'cliff', wx, wy, scale, radius: 0.85 });
     });
-  } else {
-    [
-      [12.4, 44.4, 1.14], [26.0, 52.8, 1.12], [13.2, 54.2, 1.1],
-    ].forEach(([wx, wy, scale], idx) => {
-      props.push({ kind: 'tree', wx, wy, scale, phase: idx * 1.1, radius: 0.72 });
-    });
   }
   props.push({ kind: 'stele', wx: tc.wx + 2.8, wy: tc.wy - 5.8, label: md.safeName, radius: 0.4 });
 
-  // 2. Mid training zone props
+  // 2. Mid training zone scenic props (unique composition per map)
   const midSpots = [
     [11.2, 36.4, 1.14], [14.5, 24.8, 1.18], [9.4, 28.2, 1.12], [19.2, 18.6, 1.15],
     [23.5, 29.4, 1.02], [24.8, 15.2, 1.16], [30.8, 19.6, 1.05], [36.2, 27.4, 1.08],
@@ -154,13 +215,28 @@ export function generateMap(): void {
   ];
   midSpots.forEach(([wx, wy, scale], idx) => {
     if (!isClearForProp(wx, wy, 1.8)) return;
-    if (isFireMap) {
-      if (idx % 3 === 0) props.push({ kind: 'lantern', wx, wy, phase: idx * 1.2, fire: true, radius: 0.35 });
+    if (activeMapId === 'xich_diem') {
+      if (idx % 4 === 0) props.push({ kind: 'lantern', wx, wy, phase: idx * 1.2, fire: true, radius: 0.35 });
+      else if (idx % 4 === 1) props.push({ kind: 'deadTree', wx, wy, scale, phase: idx * 1.1, radius: 0.72 });
       else props.push({ kind: 'cliff', wx, wy, scale: scale * 1.05, radius: 0.82 });
-    } else if (activeMapId === 'tang_kiem' || activeMapId === 'bang_phong') {
-      if (idx % 3 === 0) props.push({ kind: 'lantern', wx, wy, phase: idx * 1.1, fire: false, radius: 0.35 });
-      else if (idx % 3 === 1) props.push({ kind: 'tree', wx, wy, scale, phase: idx * 1.15, radius: 0.72 });
-      else props.push({ kind: 'rock', wx, wy, scale: scale * 0.95, radius: 0.55 });
+    } else if (activeMapId === 'tang_kiem') {
+      if (idx % 4 === 0) props.push({ kind: 'swordPillar', wx, wy, phase: idx * 1.1, radius: 0.55 });
+      else if (idx % 4 === 1) props.push({ kind: 'lantern', wx, wy, phase: idx * 1.1, fire: false, radius: 0.35 });
+      else props.push({ kind: 'mapleTree', wx, wy, scale, phase: idx * 1.15, radius: 0.72 });
+    } else if (activeMapId === 'huyet_nguc') {
+      if (idx % 4 === 0) props.push({ kind: 'ghostLantern', wx, wy, phase: idx * 1.2, radius: 0.35 });
+      else if (idx % 4 === 1) props.push({ kind: 'soulCrystal', wx, wy, scale: scale * 1.05, phase: idx * 1.1, radius: 0.65 });
+      else if (idx % 4 === 2) props.push({ kind: 'deadTree', wx, wy, scale, phase: idx * 1.1, radius: 0.72 });
+      else props.push({ kind: 'cliff', wx, wy, scale, radius: 0.82 });
+    } else if (activeMapId === 'bang_phong') {
+      if (idx % 4 === 0) props.push({ kind: 'iceLantern', wx, wy, phase: idx * 1.1, radius: 0.35 });
+      else if (idx % 4 === 1) props.push({ kind: 'iceCrystal', wx, wy, scale, phase: idx * 1.2, radius: 0.65 });
+      else if (idx % 4 === 2) props.push({ kind: 'iceSword', wx, wy, scale: 0.95, phase: idx, radius: 0.5 });
+      else props.push({ kind: 'snowPine', wx, wy, scale, phase: idx * 1.15, radius: 0.72 });
+    } else if (activeMapId === 'thien_ma') {
+      if (idx % 4 === 0) props.push({ kind: 'demonObelisk', wx, wy, phase: idx * 1.2, radius: 0.55 });
+      else if (idx % 4 === 1) props.push({ kind: 'lantern', wx, wy, phase: idx * 1.2, fire: true, radius: 0.35 });
+      else props.push({ kind: 'cliff', wx, wy, scale: scale * 1.1, radius: 0.85 });
     } else {
       props.push({ kind: 'tree', wx, wy, scale, phase: idx * 1.15 + 0.4, radius: 0.72 });
     }
@@ -171,22 +247,38 @@ export function generateMap(): void {
     [38.5, 23.4, 1.0], [21.8, 21.4, 0.92], [32.2, 38.6, 0.95],
     [13.8, 29.6, 1.0], [44.2, 35.4, 1.08],
   ];
-  meadowRocks.forEach(([wx, wy, scale]) => {
-    props.push({ kind: isFireMap ? 'cliff' : 'rock', wx, wy, scale, radius: 0.55 });
+  meadowRocks.forEach(([wx, wy, scale], idx) => {
+    const rockKind =
+      activeMapId === 'bang_phong'
+        ? idx % 2 === 0 ? 'iceCrystal' : 'rock'
+        : activeMapId === 'huyet_nguc'
+          ? idx % 2 === 0 ? 'soulCrystal' : 'cliff'
+          : isFireMap
+            ? 'cliff'
+            : 'rock';
+    props.push({ kind: rockKind, wx, wy, scale, phase: idx, radius: 0.55 });
   });
   [[28.2, 28.2], [31.8, 31.8]].forEach(([wx, wy], i) => {
-    props.push({ kind: 'lantern', wx, wy, phase: i * 1.9, fire: isFireMap, radius: 0.35 });
+    props.push({ kind: lanternKind, wx, wy, phase: i * 1.9, fire: isFireMap, radius: 0.35 });
   });
   props.push({ kind: 'stele', wx: 28.4, wy: 31.6, label: md.midName, radius: 0.4 });
 
-  // 3. Boss arena perimeter
+  // 3. Boss arena perimeter (themed per biome)
   for (let i = 0; i < 26; i++) {
     const ang = (i / 26) * Math.PI * 2;
     const rx = cc.wx + Math.cos(ang) * 11.4;
     const ry = cc.wy + Math.sin(ang) * 11.4;
     if (distToSeg(rx, ry, 36, 21, cc.wx, cc.wy) < 2.8) continue;
     if (rx > 1.8 && ry > 1.8 && rx < MAP_SIZE - 1.8 && ry < MAP_SIZE - 1.8) {
-      if (isFireMap || i % 2 === 0) {
+      if (activeMapId === 'bang_phong') {
+        props.push({ kind: i % 2 === 0 ? 'iceCrystal' : 'snowPine', wx: rx, wy: ry, scale: 1.12 + (i % 3) * 0.1, phase: i * 0.7, radius: 0.75 });
+      } else if (activeMapId === 'tang_kiem') {
+        props.push({ kind: i % 3 === 0 ? 'swordPillar' : 'mapleTree', wx: rx, wy: ry, scale: 1.12 + (i % 3) * 0.1, phase: i * 0.7, radius: 0.72 });
+      } else if (activeMapId === 'huyet_nguc') {
+        props.push({ kind: i % 2 === 0 ? 'soulCrystal' : 'cliff', wx: rx, wy: ry, scale: 1.15 + (i % 3) * 0.14, phase: i * 0.7, radius: 0.82 });
+      } else if (activeMapId === 'thien_ma') {
+        props.push({ kind: i % 3 === 0 ? 'demonObelisk' : 'cliff', wx: rx, wy: ry, scale: 1.16 + (i % 3) * 0.15, phase: i * 0.7, radius: 0.85 });
+      } else if (isFireMap || i % 2 === 0) {
         props.push({ kind: 'cliff', wx: rx, wy: ry, scale: 1.15 + (i % 3) * 0.16, radius: 0.85 });
       } else {
         props.push({ kind: 'tree', wx: rx, wy: ry, scale: 1.12 + (i % 3) * 0.1, phase: i * 0.7, radius: 0.72 });
@@ -196,7 +288,13 @@ export function generateMap(): void {
   [
     [-4.2, 2.4], [-1.4, 5.2], [-2.8, -2.8], [3.2, -2.8], [3.2, 3.2], [-5.8, 6.6],
   ].forEach(([dx, dy], i) => {
-    props.push({ kind: 'lantern', wx: cc.wx + dx, wy: cc.wy + dy, phase: i * 1.6, fire: true, radius: 0.35 });
+    const bossLampKind =
+      activeMapId === 'bang_phong'
+        ? 'iceLantern'
+        : activeMapId === 'huyet_nguc'
+          ? 'ghostLantern'
+          : 'lantern';
+    props.push({ kind: bossLampKind, wx: cc.wx + dx, wy: cc.wy + dy, phase: i * 1.6, fire: bossLampKind === 'lantern', radius: 0.35 });
   });
   props.push({ kind: 'stele', wx: cc.wx - 5.4, wy: cc.wy + 5.4, label: md.bossName, radius: 0.4 });
 }

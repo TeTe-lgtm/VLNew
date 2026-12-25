@@ -9,6 +9,7 @@ import {
   vfxSprites,
 } from '../engine/runtime';
 import { SpriteSlot } from './assetManager';
+import { bakeVltk2BiomeTextures } from './biomeTextures';
 
 export interface TextureSyncState {
   townPatchRef: HTMLCanvasElement | null;
@@ -335,6 +336,9 @@ export function bakeProceduralPhaserTextures(scene: Phaser.Scene): void {
     g.restore();
     addCanvasTex(scene, 'npc_story_elder', c);
   }
+
+  // 11. VLTK 2 distinct biome ground tiles & 15 scenic landmarks/props
+  bakeVltk2BiomeTextures(scene);
 }
 
 function registerSpriteSlot(scene: Phaser.Scene, key: string, slot: SpriteSlot): boolean {

@@ -277,7 +277,7 @@ export function pushLog(msg: string, cls = ''): void {
   div.className = 'log-entry' + (cls ? ' ' + cls : '');
   div.textContent = msg;
   logEl.appendChild(div);
-  while (logEl.children.length > 5) {
+  while (logEl.children.length > 3) {
     logEl.removeChild(logEl.firstChild!);
   }
   setTimeout(() => {
@@ -285,8 +285,8 @@ export function pushLog(msg: string, cls = ''): void {
     div.classList.add('log-fading');
     setTimeout(() => {
       if (div.parentNode) div.parentNode.removeChild(div);
-    }, 900);
-  }, 5000);
+    }, 700);
+  }, 3500);
 }
 
 export function addFloatingText(
