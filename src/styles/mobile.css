@@ -1,0 +1,471 @@
+/* =========================================================================
+   MOBILE-FIRST TOUCH CONTROLS & LANDSCAPE RESPONSIVE HUD (PHASE 1A)
+   ========================================================================= */
+
+#game-canvas,
+#minimap-canvas {
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#game-wrap {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+}
+
+#btn-mobile-mode.active-mobile {
+  border-color: #f5cd6a;
+  color: #fde68a;
+  background: rgba(180, 83, 9, 0.45);
+  box-shadow: 0 0 10px rgba(245, 205, 106, 0.35);
+}
+
+/* Mobile Controls Overlay (Hidden on desktop until Mobile mode is enabled) */
+#mobile-controls-layer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 26;
+}
+
+body.mobile-ui #mobile-controls-layer {
+  display: block;
+}
+
+/* Hide bulky desktop dock & log when Mobile HUD is active */
+body.mobile-ui #hud-bottom {
+  display: none !important;
+}
+
+body.mobile-ui #combat-log {
+  display: none !important;
+}
+
+body.mobile-ui #active-buffs {
+  bottom: 92px;
+}
+
+/* Compact top-left HP/MP + move Quest Trackers to Left Side (VLTK Mobile style) so Right Skill Pad has 0 overlap */
+body.mobile-ui #hud-top-left {
+  top: 6px;
+  left: 8px;
+  padding: 4px 7px;
+  transform: scale(0.9);
+  transform-origin: top left;
+}
+
+body.mobile-ui #hud-top-right {
+  top: 6px;
+  right: 8px;
+}
+
+body.mobile-ui #btn-worldmap,
+body.mobile-ui #btn-export-html {
+  display: none;
+}
+
+body.mobile-ui #story-panel {
+  position: fixed;
+  left: max(8px, env(safe-area-inset-left, 8px));
+  top: 64px;
+  width: 184px;
+  margin-top: 0;
+  padding: 4px 7px;
+  font-size: 9.5px;
+  line-height: 1.2;
+  z-index: 24;
+}
+
+body.mobile-ui #bounty-panel {
+  position: fixed;
+  left: max(8px, env(safe-area-inset-left, 8px));
+  top: 122px;
+  width: 184px;
+  margin-top: 0;
+  padding: 4px 7px;
+  font-size: 9.5px;
+  line-height: 1.2;
+  z-index: 24;
+}
+
+body.mobile-ui #story-panel .bounty-head,
+body.mobile-ui #bounty-panel .bounty-head {
+  gap: 4px;
+  margin-bottom: 2px;
+  white-space: nowrap;
+}
+
+body.mobile-ui #story-panel .bounty-title,
+body.mobile-ui #bounty-panel .bounty-title {
+  font-size: 9.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.mobile-ui #story-panel .story-chapter-tag,
+body.mobile-ui #bounty-panel .bounty-round {
+  font-size: 8.5px;
+  padding: 1px 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+body.mobile-ui #story-panel .story-obj-line,
+body.mobile-ui #bounty-panel .bounty-task {
+  font-size: 9.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.mobile-ui #story-panel .bounty-hint,
+body.mobile-ui #bounty-panel .bounty-reward,
+body.mobile-ui #bounty-panel .bounty-hint {
+  display: none;
+}
+
+body.mobile-ui #hud-top-right .minimap-box {
+  width: 146px;
+  padding: 3px 5px 5px;
+}
+
+body.mobile-ui #minimap-canvas {
+  width: 134px;
+  height: 82px;
+}
+
+body.mobile-ui #hud-top-right .top-util-row {
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+body.mobile-ui .audio-vol-slider {
+  width: 36px;
+}
+
+/* LEFT VIRTUAL JOYSTICK */
+#mobile-joy-zone {
+  position: fixed;
+  left: max(18px, env(safe-area-inset-left, 18px));
+  bottom: max(22px, env(safe-area-inset-bottom, 22px));
+  width: 146px;
+  height: 146px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.m-joy-base {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(24, 18, 12, 0.35) 0%, rgba(16, 12, 8, 0.68) 100%);
+  border: 2px solid rgba(201, 161, 82, 0.52);
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.55), inset 0 0 16px rgba(201, 161, 82, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.m-joy-base.active {
+  border-color: #f5cd6a;
+  box-shadow: 0 0 22px rgba(245, 205, 106, 0.34), inset 0 0 18px rgba(245, 205, 106, 0.2);
+}
+
+.m-joy-cross {
+  position: absolute;
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  border: 1px dashed rgba(201, 161, 82, 0.25);
+  pointer-events: none;
+}
+
+.m-joy-knob {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #fef08a 0%, #c98a2e 48%, #5c3712 100%);
+  border: 2px solid #fde68a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65), 0 0 12px rgba(251, 191, 36, 0.4);
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* RIGHT WUXIA ARC SKILL & ATTACK CLUSTER */
+#mobile-action-pad {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right, 16px));
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  width: 214px;
+  height: 204px;
+  pointer-events: none;
+}
+
+.m-act-btn {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(201, 161, 82, 0.8);
+  background: radial-gradient(circle at 35% 30%, rgba(48, 34, 20, 0.92), rgba(18, 12, 8, 0.96));
+  color: #f5ead6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: pointer;
+  overflow: hidden;
+  padding: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65), inset 0 0 8px rgba(245, 205, 106, 0.16);
+  transition: transform 0.08s ease, border-color 0.12s ease;
+}
+
+.m-act-btn:active,
+.m-act-btn.pressed {
+  transform: scale(0.92);
+  border-color: #fef08a;
+}
+
+.m-primary-btn {
+  width: 74px;
+  height: 74px;
+  border-width: 2.5px;
+  border-color: #f59e0b;
+  background: radial-gradient(circle at 35% 28%, #dc2626 0%, #9a3412 58%, #431407 100%);
+  box-shadow: 0 0 20px rgba(234, 88, 12, 0.55), inset 0 0 12px rgba(254, 240, 138, 0.35);
+}
+
+.m-primary-title {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  color: #fef08a;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.m-primary-sub {
+  font-size: 9px;
+  color: #fed7aa;
+  margin-top: 1px;
+}
+
+.m-skill-btn {
+  width: 54px;
+  height: 54px;
+}
+
+.m-ult-btn {
+  border-color: #ef4444;
+  background: radial-gradient(circle at 35% 30%, rgba(127, 29, 29, 0.94), rgba(32, 10, 10, 0.96));
+}
+
+.m-buff-btn {
+  width: 44px;
+  height: 44px;
+  border-color: rgba(251, 191, 36, 0.65);
+}
+
+.m-buff-btn.buff-on {
+  border-color: #fb923c;
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.75);
+}
+
+.m-buff-btn.buff-on-def {
+  border-color: #38bdf8;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+}
+
+.m-act-key {
+  font-size: 10px;
+  font-weight: 800;
+  color: #f5cd6a;
+  line-height: 1;
+}
+
+.m-act-lbl {
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #f3ead8;
+  line-height: 1.1;
+  margin-top: 2px;
+  text-align: center;
+}
+
+.m-cd-mask {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0%;
+  background: rgba(6, 8, 12, 0.76);
+  color: #fef08a;
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Ergonomic Right-Thumb Arc Positions */
+.m-pos-q { right: 4px; bottom: 4px; }
+.m-pos-w { right: 86px; bottom: 6px; }
+.m-pos-e { right: 68px; bottom: 66px; }
+.m-pos-r { right: 6px; bottom: 86px; }
+.m-pos-f { right: 132px; bottom: 66px; }
+.m-pos-g { right: 122px; bottom: 118px; }
+.m-pos-interact {
+  width: 46px;
+  height: 46px;
+  right: 68px;
+  bottom: 130px;
+  border-color: #4ade80;
+  background: radial-gradient(circle at 35% 30%, rgba(22, 101, 52, 0.92), rgba(10, 32, 18, 0.95));
+}
+
+/* MOBILE POTION QUICK-STRIP */
+#mobile-potion-strip {
+  position: fixed;
+  left: 50%;
+  bottom: 42px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.m-pot-btn {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(201, 161, 82, 0.7);
+  background: rgba(18, 14, 10, 0.9);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  touch-action: manipulation;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+}
+
+.m-pot-btn.hp { border-color: #ef4444; }
+.m-pot-btn.mp { border-color: #3b82f6; }
+.m-pot-btn.rejuv { border-color: #c084fc; }
+.m-pot-btn.pill { border-color: #facc15; }
+
+.m-pot-label {
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.m-pot-cnt {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #fde68a;
+  margin-top: 2px;
+}
+
+/* COMPACT BOTTOM MENU STRIP FOR MOBILE */
+#mobile-quick-menu {
+  position: fixed;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 5px;
+  pointer-events: auto;
+  z-index: 28;
+}
+
+.m-menu-pill {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(201, 161, 82, 0.65);
+  background: rgba(18, 13, 9, 0.92);
+  color: #f3e6cc;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+
+.m-menu-pill.active {
+  border-color: #facc15;
+  background: rgba(180, 83, 9, 0.85);
+  color: #fef08a;
+}
+
+/* SLIM BOTTOM EXP BAR IN MOBILE MODE */
+#mobile-exp-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(10, 8, 6, 0.85);
+  pointer-events: none;
+}
+
+#m-exp-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #b45309, #facc15);
+  transition: width 0.2s ease;
+}
+
+/* TOUCH-FRIENDLY WINDOWS & LANDSCAPE PHONE FIT */
+body.mobile-ui .jx-window {
+  max-height: 84dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.mobile-ui .win-close {
+  width: 34px;
+  height: 34px;
+  font-size: 20px;
+}
+
+@media (max-width: 920px) {
+  #win-inventory,
+  #win-attributes,
+  #win-skills,
+  #win-forge,
+  #win-shop,
+  #win-worldmap,
+  #win-story {
+    width: min(94vw, 560px) !important;
+    left: 50% !important;
+    right: auto !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    max-height: 86dvh !important;
+    overflow-y: auto;
+  }
+}
+
+@media (pointer: coarse) {
+  .slot-btn,
+  .action-btn,
+  .util-btn,
+  .mini-btn,
+  .inv-sel-btn {
+    min-height: 36px;
+    touch-action: manipulation;
+  }
+}
