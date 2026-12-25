@@ -1,0 +1,23 @@
+/* Mobile-First Touch & Safe-Area Foundation (Phase 0 -> Phase 1) */
+#game-canvas,
+#minimap-canvas {
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#game-wrap {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+}
+
+@media (pointer: coarse) {
+  .slot-btn,
+  .action-btn,
+  .util-btn,
+  .mini-btn {
+    min-height: 40px;
+    touch-action: manipulation;
+  }
+}

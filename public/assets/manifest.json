@@ -1,0 +1,219 @@
+{
+  "tiles": {
+    "grass": {
+      "url": "/assets/tiles/grass.webp",
+      "w": 384,
+      "h": 304
+    },
+    "town": {
+      "url": "/assets/tiles/town.webp",
+      "w": 340,
+      "h": 266
+    },
+    "boss": {
+      "url": "/assets/tiles/boss.webp",
+      "w": 420,
+      "h": 336
+    },
+    "volcanic": {
+      "url": "/assets/tiles/volcanic.webp",
+      "w": 420,
+      "h": 315
+    },
+    "tangkiem": {
+      "url": "/assets/tiles/tangkiem.webp",
+      "w": 420,
+      "h": 315
+    }
+  },
+  "sprites": {
+    "hero.idle": {
+      "url": "/assets/hero/idle.webp",
+      "w": 355,
+      "h": 454,
+      "footAnchorX": 0.551,
+      "footRatioY": 0.9934,
+      "heightScale": 1.0
+    },
+    "hero.runFrontA": {
+      "url": "/assets/hero/run_front_a.webp",
+      "w": 355,
+      "h": 454,
+      "footAnchorX": 0.4672,
+      "footRatioY": 0.9934,
+      "heightScale": 1.02
+    },
+    "hero.runFrontB": {
+      "url": "/assets/hero/run_front_b.webp",
+      "w": 355,
+      "h": 454,
+      "footAnchorX": 0.4617,
+      "footRatioY": 0.9934,
+      "heightScale": 1.01
+    },
+    "hero.runBackA": {
+      "url": "/assets/hero/run_back_a.webp",
+      "w": 379,
+      "h": 447,
+      "footAnchorX": 0.4581,
+      "footRatioY": 0.9911,
+      "heightScale": 1.02
+    },
+    "hero.runBackB": {
+      "url": "/assets/hero/run_back_b.webp",
+      "w": 317,
+      "h": 453,
+      "footAnchorX": 0.559,
+      "footRatioY": 0.9934,
+      "heightScale": 1.02
+    },
+    "hero.castFront": {
+      "url": "/assets/hero/cast_front.webp",
+      "w": 344,
+      "h": 454,
+      "footAnchorX": 0.5812,
+      "footRatioY": 0.9934,
+      "heightScale": 1.06
+    },
+    "hero.castBack": {
+      "url": "/assets/hero/cast_back.webp",
+      "w": 397,
+      "h": 452,
+      "footAnchorX": 0.4152,
+      "footRatioY": 0.9934,
+      "heightScale": 1.12
+    },
+    "npc.blacksmith": {
+      "url": "/assets/npcs/blacksmith.webp",
+      "w": 264,
+      "h": 454,
+      "footAnchorX": 0.4122,
+      "footRatioY": 0.9934,
+      "heightScale": 1.0
+    },
+    "npc.apothecary": {
+      "url": "/assets/npcs/apothecary.webp",
+      "w": 251,
+      "h": 453,
+      "footAnchorX": 0.4595,
+      "footRatioY": 0.9934,
+      "heightScale": 1.0
+    },
+    "npc.forgeStation": {
+      "url": "/assets/npcs/forge_station.webp",
+      "w": 359,
+      "h": 430,
+      "footAnchorX": 0.5328,
+      "footRatioY": 0.993,
+      "heightScale": 1.0
+    },
+    "npc.apothecaryStall": {
+      "url": "/assets/npcs/apothecary_stall.webp",
+      "w": 419,
+      "h": 472,
+      "footAnchorX": 0.4481,
+      "footRatioY": 0.9936,
+      "heightScale": 1.0
+    },
+    "entity.tree": {
+      "url": "/assets/props/tree.webp",
+      "w": 467,
+      "h": 459,
+      "footAnchorX": 0.4836,
+      "footRatioY": 0.9913,
+      "heightScale": 1.0
+    },
+    "entity.boar": {
+      "url": "/assets/mobs/boar.webp",
+      "w": 370,
+      "h": 267,
+      "footAnchorX": 0.3882,
+      "footRatioY": 0.9888,
+      "heightScale": 1.0
+    },
+    "entity.bandit": {
+      "url": "/assets/mobs/bandit.webp",
+      "w": 310,
+      "h": 330,
+      "footAnchorX": 0.65,
+      "footRatioY": 0.9879,
+      "heightScale": 1.0
+    },
+    "entity.assassin": {
+      "url": "/assets/mobs/assassin.webp",
+      "w": 250,
+      "h": 354,
+      "footAnchorX": 0.65,
+      "footRatioY": 0.9887,
+      "heightScale": 1.0
+    },
+    "boss.idle": {
+      "url": "/assets/mobs/boss_idle.webp",
+      "w": 367,
+      "h": 406,
+      "footAnchorX": 0.5902,
+      "footRatioY": 0.9901,
+      "heightScale": 1.0
+    },
+    "boss.run": {
+      "url": "/assets/mobs/boss_run.webp",
+      "w": 367,
+      "h": 406,
+      "footAnchorX": 0.65,
+      "footRatioY": 0.9926,
+      "heightScale": 1.0
+    },
+    "boss.slam": {
+      "url": "/assets/mobs/boss_slam.webp",
+      "w": 360,
+      "h": 432,
+      "footAnchorX": 0.5068,
+      "footRatioY": 0.9931,
+      "heightScale": 1.0
+    },
+    "entity.flameWolf": {
+      "url": "/assets/mobs/flame_wolf.webp",
+      "w": 382,
+      "h": 304,
+      "footAnchorX": 0.3761,
+      "footRatioY": 0.9901,
+      "heightScale": 1.0
+    },
+    "entity.moltenGuard": {
+      "url": "/assets/mobs/molten_guard.webp",
+      "w": 367,
+      "h": 411,
+      "footAnchorX": 0.594,
+      "footRatioY": 0.9903,
+      "heightScale": 1.0
+    },
+    "entity.flameEmperor": {
+      "url": "/assets/mobs/flame_emperor.webp",
+      "w": 383,
+      "h": 459,
+      "footAnchorX": 0.4216,
+      "footRatioY": 0.9935,
+      "heightScale": 1.0
+    }
+  },
+  "vfx": {
+    "spamDragons": {
+      "url": "/assets/vfx/spam_dragons.webp",
+      "w": 444,
+      "h": 261
+    }
+  },
+  "icons": {
+    "weapon": "/assets/icons/weapon.webp",
+    "armor": "/assets/icons/armor.webp",
+    "helm": "/assets/icons/helm.webp",
+    "amulet": "/assets/icons/amulet.webp",
+    "pendant": "/assets/icons/pendant.webp",
+    "pot_hp": "/assets/icons/pot_hp.webp",
+    "pot_mp": "/assets/icons/pot_mp.webp",
+    "pot_rejuv": "/assets/icons/pot_rejuv.webp",
+    "pot_pill": "/assets/icons/pot_pill.webp",
+    "pants": "/assets/icons/pants.webp",
+    "horse": "/assets/icons/horse.webp"
+  }
+}
