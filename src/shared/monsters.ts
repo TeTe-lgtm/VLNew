@@ -36,6 +36,7 @@ export const MONSTER_TYPES: any[] = [
 
 export function createMonstersForMap(mapId: string): any[] {
   const md = getMapDef(mapId);
+  if (md.isCity) return [];
   const cc = md.campCenter;
   const spawns: Array<[number, number, number]> = [];
   const addPack = (cx: number, cy: number, count: number, typeIdx: number, spread = 2.1) => {

@@ -21,6 +21,9 @@ interface MobileHudRefs {
   btnAuto: HTMLButtonElement | null;
   btnF: HTMLButtonElement | null;
   btnG: HTMLButtonElement | null;
+  btnInteract: HTMLButtonElement | null;
+  btnMore: HTMLButtonElement | null;
+  moreDrawer: HTMLElement | null;
   expFill: HTMLElement | null;
 }
 
@@ -32,6 +35,9 @@ const refs: MobileHudRefs = {
   btnAuto: null,
   btnF: null,
   btnG: null,
+  btnInteract: null,
+  btnMore: null,
+  moreDrawer: null,
   expFill: null,
 };
 
@@ -45,6 +51,13 @@ function detectDefaultMobileMode(): boolean {
   return coarse || window.innerWidth <= 920;
 }
 
+function setMoreDrawerOpen(open: boolean): void {
+  if (!refs.moreDrawer || !refs.btnMore) return;
+  refs.moreDrawer.classList.toggle('open', open);
+  refs.btnMore.classList.toggle('active', open);
+  document.body.classList.toggle('mobile-drawer-open', open);
+}
+
 export function setMobileMode(enabled: boolean, persist = true): void {
   mobileInput.enabled = enabled;
   document.body.classList.toggle('mobile-ui', enabled);
@@ -54,10 +67,14 @@ export function setMobileMode(enabled: boolean, persist = true): void {
     mobileInput.joyScreenX = 0;
     mobileInput.joyScreenY = 0;
     mobileInput.attackHeld = false;
+    setMoreDrawerOpen(false);
   }
   if (refs.toggleBtn) {
     refs.toggleBtn.classList.toggle('active-mobile', enabled);
-    refs.toggleBtn.textContent = enabled ? '📱 Mobile: BẬT' : '📱 Mobile';
+    refs.toggleBtn.textContent = enabled ? '📱' : '📱 Mobile';
+    refs.toggleBtn.title = enabled
+      ? 'Đang ở chế độ Mobile — bấm để về giao diện PC'
+      : 'Bật giao diện điều khiển cảm ứng Mobile';
   }
   if (persist) {
     try {
@@ -71,7 +88,6 @@ function handleSmartInteract(): void {
   if (h.dead) return;
   Sound.init();
 
-  // 1. Check nearest NPC within interaction range
   let nearNpc: any = null;
   let bestNpcD = 3.2;
   for (const npc of npcs) {
@@ -86,7 +102,6 @@ function handleSmartInteract(): void {
     return;
   }
 
-  // 2. Otherwise pick up nearest ground loot
   const nearLoot = findNearestLoot(h.wx, h.wy, 4.5);
   if (nearLoot) {
     if (dist(h.wx, h.wy, nearLoot.wx, nearLoot.wy) <= 1.45) {
@@ -102,25 +117,60 @@ function handleSmartInteract(): void {
   pushLog('Không có vật phẩm hoặc NPC ở gần.', '');
 }
 
+function bindQuestDockControls(): void {
+  const dock = document.getElementById('quest-dock');
+  const btnStory = document.getElementById('btn-qtab-story');
+  const btnBounty = document.getElementById('btn-qtab-bounty');
+  const btnToggle = document.getElementById('btn-quest-toggle');
+  if (!dock || !btnStory || !btnBounty || !btnToggle) return;
+
+  const setTab = (tab: 'story' | 'bounty') => {
+    dock.setAttribute('data-tab', tab);
+    btnStory.classList.toggle('active', tab === 'story');
+    btnBounty.classList.toggle('active', tab === 'bounty');
+    if (dock.classList.contains('collapsed')) {
+      dock.classList.remove('collapsed');
+      btnToggle.textContent = '▾';
+    }
+  };
+
+  btnStory.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setTab('story');
+  });
+  btnBounty.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setTab('bounty');
+  });
+  btnToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const next = !dock.classList.contains('collapsed');
+    dock.classList.toggle('collapsed', next);
+    btnToggle.textContent = next ? '▸' : '▾';
+  });
+}
+
 export function initMobileControls(): void {
   const gameWrap = document.getElementById('game-wrap');
   if (!gameWrap) return;
 
-  // 1. Add Mobile Mode toggle button to top utility row so both PC & Phone users can toggle anytime
+  bindQuestDockControls();
+
+  // 1. Add Mobile Mode toggle button to top utility row
   const utilRow = document.querySelector('#hud-top-right .top-util-row');
   if (utilRow && !document.getElementById('btn-mobile-mode')) {
     const toggleBtn = document.createElement('button');
     toggleBtn.id = 'btn-mobile-mode';
     toggleBtn.className = 'util-btn';
     toggleBtn.type = 'button';
-    toggleBtn.title = 'Bật/tắt giao diện điều khiển cảm ứng điện thoại (Joystick + Nút chiêu)';
+    toggleBtn.title = 'Bật/tắt giao diện điều khiển cảm ứng Mobile';
     toggleBtn.textContent = '📱 Mobile';
     toggleBtn.addEventListener('click', () => {
       Sound.init();
       setMobileMode(!mobileInput.enabled, true);
       pushLog(
         mobileInput.enabled
-          ? 'Đã BẬT giao diện Mobile (Joystick trái + Cụm chiêu phải).'
+          ? 'Đã bật giao diện Mobile tinh gọn.'
           : 'Đã chuyển về giao diện PC.',
         'gold'
       );
@@ -129,11 +179,11 @@ export function initMobileControls(): void {
     refs.toggleBtn = toggleBtn;
   }
 
-  // 2. Build the Mobile Controls Overlay Layer
+  // 2. Build the Streamlined Mobile Controls Overlay Layer
   const layer = document.createElement('div');
   layer.id = 'mobile-controls-layer';
   layer.innerHTML = `
-    <!-- LEFT VIRTUAL JOYSTICK -->
+    <!-- LEFT TRANSLUCENT VIRTUAL JOYSTICK -->
     <div id="mobile-joy-zone" aria-label="Cần điều khiển di chuyển">
       <div id="mobile-joy-base" class="m-joy-base">
         <div class="m-joy-cross"></div>
@@ -141,64 +191,62 @@ export function initMobileControls(): void {
       </div>
     </div>
 
-    <!-- COMPACT BOTTOM MENU STRIP FOR MOBILE -->
-    <div id="mobile-quick-menu">
-      <button id="m-btn-auto" class="m-menu-pill" type="button">Auto</button>
-      <button id="m-btn-attr" class="m-menu-pill" type="button">Nhân Vật</button>
-      <button id="m-btn-inv" class="m-menu-pill" type="button">Túi Đồ</button>
-      <button id="m-btn-skills" class="m-menu-pill" type="button">Võ Công</button>
-      <button id="m-btn-map" class="m-menu-pill" type="button">Bản Đồ</button>
-    </div>
-
-    <!-- COMPACT MOBILE POTION STRIP -->
-    <div id="mobile-potion-strip">
-      <button class="m-pot-btn hp" data-mpot="hp" type="button" title="Huyết Hoàn Đan">
-        <span class="m-pot-label">HP</span>
-        <span id="m-cnt-hp" class="m-pot-cnt tabular">8</span>
+    <!-- EXPANDABLE SECONDARY DRAWER (HIDDEN BY DEFAULT) -->
+    <div id="mobile-more-drawer" aria-label="Menu mở rộng">
+      <button id="m-btn-mount" class="m-drawer-pill" type="button">🐴 Ngựa</button>
+      <button id="m-btn-attr" class="m-drawer-pill" type="button">Nhân Vật</button>
+      <button id="m-btn-skills" class="m-drawer-pill" type="button">Võ Công</button>
+      <button id="m-btn-map" class="m-drawer-pill" type="button">Bản Đồ</button>
+      <button class="m-drawer-pot rejuv" data-mpot="rejuv" type="button" title="Tử Hà Linh Lộ">
+        <span>Lộ</span><b id="m-cnt-rejuv" class="tabular">4</b>
       </button>
-      <button class="m-pot-btn mp" data-mpot="mp" type="button" title="Linh Tuyền Đan">
-        <span class="m-pot-label">MP</span>
-        <span id="m-cnt-mp" class="m-pot-cnt tabular">8</span>
-      </button>
-      <button class="m-pot-btn rejuv" data-mpot="rejuv" type="button" title="Tử Hà Linh Lộ">
-        <span class="m-pot-label">Lộ</span>
-        <span id="m-cnt-rejuv" class="m-pot-cnt tabular">4</span>
-      </button>
-      <button class="m-pot-btn pill" data-mpot="pill" type="button" title="Kim Đan Dược">
-        <span class="m-pot-label">Đan</span>
-        <span id="m-cnt-pill" class="m-pot-cnt tabular">3</span>
+      <button class="m-drawer-pot pill" data-mpot="pill" type="button" title="Kim Đan Dược">
+        <span>Đan</span><b id="m-cnt-pill" class="tabular">3</b>
       </button>
     </div>
 
-    <!-- RIGHT WUXIA ARC SKILL & ATTACK CLUSTER -->
+    <!-- ULTRA-SLIM SINGLE-ROW BOTTOM BAR -->
+    <div id="mobile-bottom-bar">
+      <button id="m-btn-auto" class="m-bar-btn" type="button">Auto</button>
+      <button class="m-bar-pot hp" data-mpot="hp" type="button" title="Huyết Hoàn Đan">
+        <span class="m-bar-pot-lbl">HP</span><b id="m-cnt-hp" class="tabular">8</b>
+      </button>
+      <button class="m-bar-pot mp" data-mpot="mp" type="button" title="Linh Tuyền Đan">
+        <span class="m-bar-pot-lbl">MP</span><b id="m-cnt-mp" class="tabular">8</b>
+      </button>
+      <button id="m-btn-inv" class="m-bar-btn" type="button">Túi</button>
+      <button id="m-btn-more" class="m-bar-btn m-bar-more" type="button" title="Mở thêm Nhân Vật, Võ Công, Bản Đồ & Đan Dược">☰</button>
+    </div>
+
+    <!-- RIGHT COMPACT WUXIA ARC SKILL CLUSTER -->
     <div id="mobile-action-pad" aria-label="Cụm nút chiến đấu">
       <button id="m-btn-interact" class="m-act-btn m-pos-interact" type="button">
         <span class="m-act-lbl">Nhặt</span>
       </button>
       <button id="m-btn-f" class="m-act-btn m-buff-btn m-pos-f" data-mskill="f" type="button">
         <span class="m-act-key">F</span>
-        <span class="m-act-lbl">Hỏa Mạch</span>
+        <span class="m-act-lbl">Mạch</span>
         <div id="m-cd-f" class="m-cd-mask"></div>
       </button>
       <button id="m-btn-g" class="m-act-btn m-buff-btn m-pos-g" data-mskill="g" type="button">
         <span class="m-act-key">G</span>
-        <span class="m-act-lbl">Hộ Thể</span>
+        <span class="m-act-lbl">Hộ</span>
         <div id="m-cd-g" class="m-cd-mask"></div>
       </button>
 
       <button class="m-act-btn m-skill-btn m-pos-w" data-mskill="w" type="button">
         <span class="m-act-key">W</span>
-        <span class="m-act-lbl">Phần Long</span>
+        <span class="m-act-lbl">Long</span>
         <div id="m-cd-w" class="m-cd-mask"></div>
       </button>
       <button class="m-act-btn m-skill-btn m-pos-e" data-mskill="e" type="button">
         <span class="m-act-key">E</span>
-        <span class="m-act-lbl">Liên Diễm</span>
+        <span class="m-act-lbl">Diễm</span>
         <div id="m-cd-e" class="m-cd-mask"></div>
       </button>
       <button class="m-act-btn m-skill-btn m-ult-btn m-pos-r" data-mskill="r" type="button">
         <span class="m-act-key">R</span>
-        <span class="m-act-lbl">Giáng Thế</span>
+        <span class="m-act-lbl">Giáng</span>
         <div id="m-cd-r" class="m-cd-mask"></div>
       </button>
 
@@ -215,7 +263,6 @@ export function initMobileControls(): void {
   gameWrap.appendChild(layer);
   refs.layer = layer;
 
-  // Cache mobile HUD elements
   for (const k of ['q', 'w', 'e', 'r', 'f', 'g']) {
     refs.cd[k] = document.getElementById(`m-cd-${k}`);
   }
@@ -225,13 +272,16 @@ export function initMobileControls(): void {
   refs.btnAuto = document.getElementById('m-btn-auto') as HTMLButtonElement | null;
   refs.btnF = document.getElementById('m-btn-f') as HTMLButtonElement | null;
   refs.btnG = document.getElementById('m-btn-g') as HTMLButtonElement | null;
+  refs.btnInteract = document.getElementById('m-btn-interact') as HTMLButtonElement | null;
+  refs.btnMore = document.getElementById('m-btn-more') as HTMLButtonElement | null;
+  refs.moreDrawer = document.getElementById('mobile-more-drawer');
   refs.expFill = document.getElementById('m-exp-fill');
 
   // 3. Multi-touch Virtual Joystick (Pointer Capture)
   const joyZone = document.getElementById('mobile-joy-zone')!;
   const joyBase = document.getElementById('mobile-joy-base')!;
   const joyKnob = document.getElementById('mobile-joy-knob')!;
-  const maxRadius = 46;
+  const maxRadius = 38;
   let activePointerId: number | null = null;
   let originX = 0;
   let originY = 0;
@@ -267,6 +317,7 @@ export function initMobileControls(): void {
     e.preventDefault();
     e.stopPropagation();
     Sound.init();
+    setMoreDrawerOpen(false);
     activePointerId = e.pointerId;
     try {
       joyZone.setPointerCapture(e.pointerId);
@@ -322,37 +373,66 @@ export function initMobileControls(): void {
   });
 
   // 6. Smart Interact / Pickup button
-  document.getElementById('m-btn-interact')?.addEventListener('pointerdown', (e) => {
+  refs.btnInteract?.addEventListener('pointerdown', (e) => {
     e.preventDefault();
     e.stopPropagation();
     handleSmartInteract();
   });
 
-  // 7. Mobile Potion Buttons
+  // 7. Mobile Potion Buttons (inline HP/MP + drawer Lộ/Đan)
   layer.querySelectorAll<HTMLButtonElement>('[data-mpot]').forEach((btn) => {
     const kind = btn.getAttribute('data-mpot')!;
     btn.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       e.stopPropagation();
       drinkPotion(kind);
+      if (kind === 'rejuv' || kind === 'pill') setMoreDrawerOpen(false);
     });
   });
 
-  // 8. Mobile Quick-Menu Bar
+  // 8. Slim Bottom Bar & Expandable Drawer
   refs.btnAuto?.addEventListener('click', () => {
     document.getElementById('btn-auto')?.click();
   });
-  document.getElementById('m-btn-attr')?.addEventListener('click', () => {
-    hooks.toggleWindow('win-attributes', 'btn-attr', renderCharacterPanel);
-  });
   document.getElementById('m-btn-inv')?.addEventListener('click', () => {
+    setMoreDrawerOpen(false);
     hooks.toggleWindow('win-inventory', 'btn-inv', renderInventory);
   });
+  refs.btnMore?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = refs.moreDrawer?.classList.contains('open') ?? false;
+    setMoreDrawerOpen(!isOpen);
+  });
+  document.getElementById('m-btn-mount')?.addEventListener('click', () => {
+    setMoreDrawerOpen(false);
+    if (state.hero.equipped && state.hero.equipped.horse) {
+      const nextMounted = state.hero.mounted === false;
+      state.hero.mounted = nextMounted;
+      Sound.buff();
+      pushLog(
+        nextMounted ? `Đã lên ngựa [${state.hero.equipped.horse.name}]!` : 'Đã xuống ngựa đi bộ.',
+        'gold'
+      );
+    } else {
+      pushLog('Chưa trang bị Chiến Mã trong ô Ngựa.', 'warn');
+    }
+  });
+  document.getElementById('m-btn-attr')?.addEventListener('click', () => {
+    setMoreDrawerOpen(false);
+    hooks.toggleWindow('win-attributes', 'btn-attr', renderCharacterPanel);
+  });
   document.getElementById('m-btn-skills')?.addEventListener('click', () => {
+    setMoreDrawerOpen(false);
     hooks.toggleWindow('win-skills', 'btn-skills', renderSkills);
   });
   document.getElementById('m-btn-map')?.addEventListener('click', () => {
+    setMoreDrawerOpen(false);
     openWorldMapModal();
+  });
+
+  // Auto-collapse drawer when tapping game world
+  document.getElementById('game-canvas')?.addEventListener('pointerdown', () => {
+    if (refs.moreDrawer?.classList.contains('open')) setMoreDrawerOpen(false);
   });
 
   setMobileMode(detectDefaultMobileMode(), false);
@@ -388,10 +468,25 @@ export function syncMobileHUD(): void {
 
   if (refs.btnAuto) {
     refs.btnAuto.classList.toggle('active', !!state.autoTrain);
-    refs.btnAuto.textContent = state.autoTrain ? 'Auto: BẬT' : 'Auto';
+    refs.btnAuto.textContent = state.autoTrain ? 'Auto ●' : 'Auto';
   }
   if (refs.btnF) refs.btnF.classList.toggle('buff-on', !!(h.buffs && h.buffs.f > 0));
   if (refs.btnG) refs.btnG.classList.toggle('buff-on-def', !!(h.buffs && h.buffs.g > 0));
+
+  // Highlight smart interact button only when an NPC or loot is nearby
+  if (refs.btnInteract) {
+    let hasNear = !!findNearestLoot(h.wx, h.wy, 4.5);
+    if (!hasNear) {
+      for (const npc of npcs) {
+        if (dist(h.wx, h.wy, npc.wx, npc.wy) < 3.2) {
+          hasNear = true;
+          break;
+        }
+      }
+    }
+    refs.btnInteract.classList.toggle('ready', hasNear);
+  }
+
   if (refs.expFill) {
     refs.expFill.style.width = `${clamp((h.exp / h.expNext) * 100, 0, 100)}%`;
   }

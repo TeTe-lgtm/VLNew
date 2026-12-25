@@ -46,6 +46,7 @@ import {
   viewport,
   worldState,
 } from '../engine/runtime';
+import { openCityNpcModal } from './cityNpcs';
 
 export function ensureHeroStory() {
   if (!state.hero.story || typeof state.hero.story.chapter !== 'number') {
@@ -1499,7 +1500,7 @@ let activeForgeTab = 'refine';
 let selectedSocketGemId = 'fire';
 
 export function closeNpcWindows() {
-  ['win-shop', 'win-forge', 'win-worldmap', 'win-story'].forEach(id => {
+  ['win-shop', 'win-forge', 'win-worldmap', 'win-story', 'win-city-npc'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.classList.remove('open');
   });
@@ -1513,7 +1514,7 @@ export function renderWorldMapModal() {
   if (locEl) locEl.textContent = `${curDef.name} (${curDef.recLevel})`;
 
   gridEl.innerHTML = '';
-  for (const mapId of ['moc_khe', 'xich_diem', 'tang_kiem', 'huyet_nguc', 'bang_phong', 'thien_ma']) {
+  for (const mapId of ['thien_do', 'moc_khe', 'xich_diem', 'tang_kiem', 'huyet_nguc', 'bang_phong', 'thien_ma']) {
     const m = WORLD_MAPS[mapId];
     const isCur = worldState.activeMapId === mapId;
     const travelCost = m.travelCost || 0;
@@ -1526,7 +1527,7 @@ export function renderWorldMapModal() {
         <strong style="color:#fde047;">${m.recLevel}</strong> · ${m.safeName}<br/>
         ${m.desc}
       </div>
-      <div class="map-card-drops">✦ Rơi: ${m.dropsText}</div>
+      <div class="map-card-drops">✦ ${m.isCity ? 'Tiện ích' : 'Rơi'}: ${m.dropsText}</div>
       <button type="button" class="map-card-btn" ${isCur ? 'disabled' : ''}>
         ${isCur ? '✓ Đang ở bản đồ này' : `Xa Phu Dịch Chuyển (${travelCost > 0 ? travelCost + ' Bạc' : 'Miễn phí'})`}
       </button>
@@ -1632,6 +1633,8 @@ export function openNpcWindow(kind) {
     openWorldMapModal();
   } else if (kind === 'story_elder') {
     openStoryModal();
+  } else if (kind === 'warehouse' || kind === 'innkeeper' || kind === 'sect_master' || kind === 'arena_master') {
+    openCityNpcModal(kind);
   }
 }
 

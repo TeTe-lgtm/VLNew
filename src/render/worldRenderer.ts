@@ -2252,6 +2252,243 @@ export function renderScene(time) {
   }
 }
 
+/**
+ * Lightweight transparent overlay pass rendered above the Phaser 3 WebGL world canvas.
+ * Draws ONLY crisp Vietnamese typography & small vector plates (steles, NPC titles/quest marks,
+ * Hero name, Monster/Boss HP bars & names, non-overlapping Ground Loot plates, Floating Combat Texts)
+ * so WebGL handles 100% of world sprites/terrain/VFX with zero dynamic text texture churn.
+ */
+export function renderWorldOverlay(time: number): void {
+  ctx.clearRect(0, 0, viewport.viewW, viewport.viewH);
+
+  // 1. Stele signboards
+  for (const pr of props) {
+    if (pr.kind !== 'stele') continue;
+    if (!isOnScreen(pr.wx, pr.wy, 120, 120)) continue;
+    drawStele(pr);
+  }
+
+  // 2. NPC titles, badges & storyline ?/! markers
+  for (const npc of npcs) {
+    if (!isOnScreen(npc.wx, npc.wy, 140, 180)) continue;
+    const p = worldToCanvas(npc.wx, npc.wy);
+    const isApothecary = npc.kind === 'apothecary';
+    const isBlacksmith = npc.kind === 'blacksmith';
+    const isXaPhu = npc.kind === 'xaphu';
+    const isStoryElder = npc.kind === 'story_elder';
+    const isSectMaster = npc.kind === 'sect_master';
+    const isWarehouse = npc.kind === 'warehouse';
+    const isInnkeeper = npc.kind === 'innkeeper';
+    const isArenaMaster = npc.kind === 'arena_master';
+    const phaseOff = isApothecary ? 0 : isBlacksmith ? 1.7 : isXaPhu ? 3.1 : 4.5;
+    const bob = Math.sin(time * 2.4 + phaseOff) * 1.1;
+    const npcH = isArenaMaster ? 100 : isXaPhu ? 96 : isBlacksmith || isSectMaster ? 95 : isStoryElder ? 94 : 90;
+
+    ctx.save();
+    if (isStoryElder) {
+      const st = hooks.ensureHeroStory();
+      if (!st.completed && st.chapter < STORY_CHAPTERS.length) {
+        const prog = hooks.getStoryChapterStatus(st.chapter);
+        const qMark = prog.done ? '?' : '!';
+        const qY = p.y - npcH - 42 + Math.sin(time * 5.2) * 3.5;
+        ctx.font = 'bold 20px "Georgia", serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = prog.done ? '#4ade80' : '#fde047';
+        ctx.strokeStyle = 'rgba(0,0,0,0.85)';
+        ctx.lineWidth = 3;
+        ctx.strokeText(qMark, p.x, qY);
+        ctx.fillText(qMark, p.x, qY);
+      }
+    }
+
+    const borderColor = isApothecary
+      ? '#34d399'
+      : isXaPhu
+        ? '#38bdf8'
+        : isStoryElder
+          ? '#facc15'
+          : isSectMaster
+            ? '#60a5fa'
+            : isWarehouse
+              ? '#f59e0b'
+              : isInnkeeper
+                ? '#fb7185'
+                : isArenaMaster
+                  ? '#ef4444'
+                  : '#fbbf24';
+    const textColor = isApothecary
+      ? '#6ee7b7'
+      : isXaPhu
+        ? '#7dd3fc'
+        : isStoryElder
+          ? '#fef08a'
+          : isSectMaster
+            ? '#93c5fd'
+            : isWarehouse
+              ? '#fcd34d'
+              : isInnkeeper
+                ? '#fda4af'
+                : isArenaMaster
+                  ? '#fca5a5'
+                  : '#fde047';
+
+    const label = `[NPC] ${npc.name}`;
+    ctx.font = 'bold 11px "Segoe UI", Tahoma, sans-serif';
+    const tw = ctx.measureText(label).width;
+    const bx = p.x - tw * 0.5 - 6;
+    const by = p.y - npcH - 24 + bob * 0.4;
+    ctx.fillStyle = 'rgba(12, 18, 22, 0.78)';
+    ctx.fillRect(bx, by, tw + 12, 18);
+    ctx.strokeStyle = borderColor;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(bx, by, tw + 12, 18);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = textColor;
+    ctx.fillText(label, p.x, by + 12.5);
+
+    if (dist(state.hero.wx, state.hero.wy, npc.wx, npc.wy) <= 4.2) {
+      ctx.font = '10px "Segoe UI", Tahoma, sans-serif';
+      ctx.fillStyle = 'rgba(226, 232, 240, 0.88)';
+      ctx.fillText(npc.title, p.x, by - 4);
+    }
+    ctx.restore();
+  }
+
+  // 3. Monster & Boss overhead HP bars & titles
+  for (const mob of monsters) {
+    if (!mob.alive) continue;
+    if (!isOnScreen(mob.wx, mob.wy, 150, 200)) continue;
+    const isBoss = mob.kind === 'boss' || !!mob.isBoss;
+    const isElite = !!mob.isElite && !isBoss;
+    const isTargeted = state.targetMonsterId === mob.id;
+    const isHovered = state.hoveredMonsterId === mob.id;
+    const isDamaged = mob.hp < mob.maxHp;
+    const showHpBar = isBoss || isElite || isDamaged || isTargeted || isHovered;
+    const showName = isBoss || isElite || isTargeted || isHovered;
+    if (!showHpBar && !showName) continue;
+
+    const p = worldToCanvas(mob.wx, mob.wy);
+    const isBoar = mob.kind === 'boar';
+    const isAssassin = mob.kind === 'bandit';
+    const skey = mob.spriteKey || mob.kind;
+    const baseTargetH = isBoss
+      ? 128
+      : skey === 'moltenGuard'
+        ? 88
+        : skey === 'flameWolf'
+          ? 74
+          : isAssassin
+            ? 82
+            : isBoar
+              ? 68
+              : 76;
+    const targetH = isElite ? Math.round(baseTargetH * 1.12) : baseTargetH;
+    const barW = isBoss ? 86 : isElite ? 54 : isAssassin ? 42 : 36;
+    const barH = isBoss ? 7 : isElite ? 5 : isTargeted ? 4.5 : 3.5;
+    const barY = p.y - targetH - (isBoss ? 18 : 13);
+    const pct = clamp(mob.hp / mob.maxHp, 0, 1);
+
+    ctx.save();
+    if (showHpBar) {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.82)';
+      ctx.fillRect(p.x - barW / 2 - 1, barY - 1, barW + 2, barH + 2);
+      if (isBoss) {
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 1.3;
+        ctx.strokeRect(p.x - barW / 2 - 1.5, barY - 1.5, barW + 3, barH + 3);
+        const bossBarGrad = ctx.createLinearGradient(p.x - barW / 2, barY, p.x + barW / 2, barY);
+        bossBarGrad.addColorStop(0, '#d97706');
+        bossBarGrad.addColorStop(0.55, '#fbbf24');
+        bossBarGrad.addColorStop(1, '#fef08a');
+        ctx.fillStyle = bossBarGrad;
+      } else if (isElite) {
+        ctx.strokeStyle = '#e879f9';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(p.x - barW / 2 - 1, barY - 1, barW + 2, barH + 2);
+        ctx.fillStyle = '#c026d3';
+      } else {
+        ctx.fillStyle = isTargeted ? '#ef4444' : '#dc2626';
+      }
+      ctx.fillRect(p.x - barW / 2, barY, barW * pct, barH);
+    }
+
+    if (showName) {
+      ctx.font = isBoss
+        ? '800 12px "Segoe UI", Tahoma, sans-serif'
+        : 'bold 11px "Segoe UI", Tahoma, sans-serif';
+      ctx.textAlign = 'center';
+      const mobTitle = isBoss
+        ? `★ [BOSS] ${mob.name} (Cấp ${mob.level})`
+        : isElite
+          ? `◆ [Tinh Anh] ${mob.name} (Cấp ${mob.level})`
+          : `${mob.name} (Cấp ${mob.level})`;
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.92)';
+      ctx.fillText(mobTitle, p.x + 1, barY - 6);
+      ctx.fillStyle = isBoss ? '#ffd43b' : isElite ? '#f0abfc' : isTargeted ? '#fde047' : '#f1f5f9';
+      ctx.fillText(mobTitle, p.x, barY - 7);
+    }
+    ctx.restore();
+  }
+
+  // 4. Hero overhead nameplate (lifts cleanly above mounted Warhorse!)
+  {
+    const h = state.hero;
+    const p = worldToCanvas(h.wx, h.wy);
+    const isCastPose = (h.castPoseTimer || 0) > 0;
+    const isMounted = !!h.equipped?.horse && h.mounted !== false && !isCastPose && !h.dead && (heroPoses.mountFront.ready || heroPoses.mountBack.ready);
+    const gaitWave = Math.abs(Math.sin((h.walkCycle || 0) * (isMounted ? 1.15 : 1)));
+    const bob = h.isMoving ? Math.pow(gaitWave, 0.72) * (isMounted ? 5.2 : h.isRunning ? 3.8 : 2.0) : 0;
+    const nameY = p.y - bob - (isMounted ? 136 : 108);
+    ctx.save();
+    if (h.dead) ctx.globalAlpha = 0.55;
+    ctx.font = 'bold 11px "Segoe UI", Tahoma, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#000';
+    ctx.fillText('Hỏa Long Đại Hiệp', p.x + 1, nameY + 1);
+    ctx.fillStyle = '#fef08a';
+    ctx.fillText('Hỏa Long Đại Hiệp', p.x, nameY);
+    ctx.restore();
+  }
+
+  // 5. Sync groundPos for on-screen loot & render non-overlapping loot nameplates
+  for (const loot of groundLoots) {
+    if (!isOnScreen(loot.wx, loot.wy, 110, 130)) {
+      loot.groundPos = null;
+      loot.screenBox = null;
+      continue;
+    }
+    loot.groundPos = worldToCanvas(loot.wx, loot.wy);
+  }
+  drawGroundLootLabels();
+
+  // 6. Floating Combat Texts
+  for (const ft of floatingTexts) {
+    const p = worldToCanvas(ft.wx, ft.wy, ft.z);
+    if (p.x < -120 || p.x > viewport.viewW + 120 || p.y < -60 || p.y > viewport.viewH + 60) continue;
+    const alpha = clamp(ft.life / (ft.maxLife * 0.45), 0, 1);
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.textAlign = 'center';
+    const fontSize = Math.round(15 * ft.scale);
+    ctx.font = `800 ${fontSize}px "Segoe UI", Tahoma, sans-serif`;
+    ctx.lineWidth = 3.2;
+    ctx.strokeStyle = 'rgba(0, 0, 0, 0.92)';
+    ctx.strokeText(ft.text, p.x, p.y);
+    ctx.fillStyle = ft.color;
+    ctx.fillText(ft.text, p.x, p.y);
+
+    if (ft.subText) {
+      ctx.font = 'bold 10.5px "Segoe UI", Tahoma, sans-serif';
+      ctx.lineWidth = 2.6;
+      ctx.strokeText(ft.subText, p.x, p.y - fontSize + 1);
+      ctx.fillStyle = '#fef08a';
+      ctx.fillText(ft.subText, p.x, p.y - fontSize + 1);
+    }
+    ctx.restore();
+  }
+}
+
 /* =========================================================================
    11. PROCEDURAL HERO AVATAR & MINIMAP RENDERING
 ========================================================================= */

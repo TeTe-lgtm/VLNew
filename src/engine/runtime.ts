@@ -24,7 +24,7 @@ export function createDefaultEquipped(): Record<string, any> {
 }
 
 export function createDefaultState(): any {
-  const tc = getMapDef('moc_khe').townCenter;
+  const tc = getMapDef('thien_do').townCenter;
   return {
     hero: {
       wx: tc.wx,
@@ -48,7 +48,7 @@ export function createDefaultState(): any {
       lingShi: { fire: 1, iron: 0, wind: 0, pen: 0 },
       secretBook: { level: 1, exp: 0, maxLevel: 10, precept: 'q' },
       story: { chapter: 0, killsA: 0, killsB: 0, scrolls: 0, refined3: false, completed: false, fragments: 0 },
-      currentMap: 'moc_khe',
+      currentMap: 'thien_do',
       hpPotions: 8,
       mpPotions: 8,
       rejuvPotions: 4,
@@ -66,6 +66,9 @@ export function createDefaultState(): any {
       },
       equipped: createDefaultEquipped(),
       bag: [],
+      stash: [],
+      claimedAchievements: [],
+      sectGiftClaimed: false,
       autoSellMode: 'power',
       pdHidden: false,
       dead: false,
@@ -173,6 +176,8 @@ export const heroPoses: Record<string, SpriteSlot> = {
   runBackB: makeSpriteSlot(),
   castFront: makeSpriteSlot(),
   castBack: makeSpriteSlot(),
+  mountFront: makeSpriteSlot(),
+  mountBack: makeSpriteSlot(),
 };
 
 export const bossPoses: Record<string, SpriteSlot> = {
@@ -194,6 +199,7 @@ export const heroAnim = {
 
 export const entitySprites: Record<string, SpriteSlot> = {
   tree: makeSpriteSlot(),
+  palace: makeSpriteSlot(),
   boar: makeSpriteSlot(),
   bandit: makeSpriteSlot(),
   assassin: makeSpriteSlot(),
@@ -206,6 +212,12 @@ export const entitySprites: Record<string, SpriteSlot> = {
 export const npcSprites: Record<string, SpriteSlot> = {
   blacksmith: makeSpriteSlot(),
   apothecary: makeSpriteSlot(),
+  xaphu: makeSpriteSlot(),
+  storyElder: makeSpriteSlot(),
+  sectMaster: makeSpriteSlot(),
+  warehouse: makeSpriteSlot(),
+  innkeeper: makeSpriteSlot(),
+  arenaMaster: makeSpriteSlot(),
   forgeStation: makeSpriteSlot(),
   apothecaryStall: makeSpriteSlot(),
 };
@@ -277,7 +289,7 @@ export function pushLog(msg: string, cls = ''): void {
   div.className = 'log-entry' + (cls ? ' ' + cls : '');
   div.textContent = msg;
   logEl.appendChild(div);
-  while (logEl.children.length > 5) {
+  while (logEl.children.length > 3) {
     logEl.removeChild(logEl.firstChild!);
   }
   setTimeout(() => {
@@ -285,8 +297,8 @@ export function pushLog(msg: string, cls = ''): void {
     div.classList.add('log-fading');
     setTimeout(() => {
       if (div.parentNode) div.parentNode.removeChild(div);
-    }, 900);
-  }, 5000);
+    }, 700);
+  }, 3500);
 }
 
 export function addFloatingText(
