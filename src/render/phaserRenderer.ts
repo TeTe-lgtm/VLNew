@@ -866,12 +866,28 @@ class WorldScene extends Phaser.Scene {
           scaleY: 1 + breathe,
         });
       } else if (isXaPhu) {
-        const img = this.spritePool.acquire('npc_xaphu');
-        img.setOrigin(0.5, 0.94).setPosition(p.x, p.y + bob * 0.7).setDepth(depth);
+        if (npcSprites.xaphu.ready && this.textures.exists('npc_xaphu_art')) {
+          this.placeSpriteFromSlot('npc_xaphu_art', npcSprites.xaphu, p.x, p.y + 4, 96, depth, {
+            scaleX: 1 - breathe * 0.35,
+            scaleY: 1 + breathe,
+          });
+          this.drawGlow(p.x - 24, p.y - 76, 15, 15, 0x38bdf8, 0.48 + pulse * 0.28, depth + 1);
+        } else {
+          const img = this.spritePool.acquire('npc_xaphu');
+          img.setOrigin(0.5, 0.94).setPosition(p.x, p.y + bob * 0.7).setDepth(depth);
+        }
       } else if (isStoryElder) {
-        const img = this.spritePool.acquire('npc_story_elder');
-        img.setOrigin(0.5, 0.94).setPosition(p.x, p.y + bob * 0.7).setDepth(depth);
-        this.drawGlow(p.x + 16, p.y - 32 + bob * 0.7, 14, 14, 0xfde047, 0.38, depth + 1);
+        if (npcSprites.storyElder.ready && this.textures.exists('npc_story_elder_art')) {
+          this.placeSpriteFromSlot('npc_story_elder_art', npcSprites.storyElder, p.x, p.y + 4, 94, depth, {
+            scaleX: 1 - breathe * 0.35,
+            scaleY: 1 + breathe,
+          });
+          this.drawGlow(p.x + 22, p.y - 54, 15, 15, 0xfde047, 0.46 + pulse * 0.25, depth + 1);
+        } else {
+          const img = this.spritePool.acquire('npc_story_elder');
+          img.setOrigin(0.5, 0.94).setPosition(p.x, p.y + bob * 0.7).setDepth(depth);
+          this.drawGlow(p.x + 16, p.y - 32 + bob * 0.7, 14, 14, 0xfde047, 0.38, depth + 1);
+        }
       }
     }
   }
@@ -1235,7 +1251,25 @@ class WorldScene extends Phaser.Scene {
     const castSnap = isCasting ? Math.sin(castProg * Math.PI) : 0;
     const heroAlpha = h.dead ? 0.45 : 1;
 
-    this.drawShadow(p.x, p.y + 3, 24, 11.5, 0.56 * heroAlpha);
+    const baseHeroH = 90;
+    const isCastPose = (h.castPoseTimer || 0) > 0;
+    const isMounted =
+      !!h.equipped?.horse &&
+      h.mounted !== false &&
+      !isCastPose &&
+      !h.dead &&
+      ((isFacingBack && heroPoses.mountBack.ready && this.textures.exists('hero_mountBack')) ||
+        (heroPoses.mountFront.ready && this.textures.exists('hero_mountFront')));
+
+    this.drawShadow(p.x, p.y + 3, isMounted ? 38 : 24, isMounted ? 17 : 11.5, (isMounted ? 0.6 : 0.56) * heroAlpha);
+
+    // Subtle fiery warhorse hoof glow when riding a Warhorse
+    if (isMounted) {
+      const horseRarity = h.equipped.horse.rarity || 'blue';
+      const hoofCol = horseRarity === 'mythic' ? 0xf97316 : horseRarity === 'gold' ? 0xffd43b : 0xfb923c;
+      const hPulse = 0.72 + Math.sin(time * (h.isMoving ? 10 : 4)) * 0.22;
+      this.drawGlow(p.x, p.y + 2, 42 * hPulse, 18 * hPulse, hoofCol, 0.24 * hPulse, 34);
+    }
 
     // Golden / Refine +7/+10 aura ring
     const wRef = (h.equipped.weapon && h.equipped.weapon.refine) || 0;
@@ -1245,7 +1279,7 @@ class WorldScene extends Phaser.Scene {
     if (hasGoldWeapon) {
       const isRef10 = wRef >= 10;
       const isRef7 = wRef >= 7;
-      const r = isRef10 ? 32 : 28;
+      const r = (isRef10 ? 32 : 28) + (isMounted ? 10 : 0);
       const rot = time * (isRef10 ? 2.7 : 1.9);
       this.drawDashedEllipse(
         gGround,
@@ -1274,30 +1308,38 @@ class WorldScene extends Phaser.Scene {
     // Auto-Train / Cast fire ring
     if (state.autoTrain || isCasting) {
       const pulse = 1 + Math.sin(time * 7) * 0.08 + castSnap * 0.14;
+      const rScale = isMounted ? 1.3 : 1;
       gGround.lineStyle(isCasting ? 2.4 : 2, isCasting ? 0xfde047 : 0xea580c, isCasting ? 0.92 : 0.65);
-      gGround.strokeEllipse(p.x, p.y + 2, 44 * pulse, 22 * pulse);
+      gGround.strokeEllipse(p.x, p.y + 2, 44 * pulse * rScale, 22 * pulse * rScale);
     }
 
     // Buff F (Hỏa Mạch Phần Tâm)
     if (h.buffs && h.buffs.f > 0) {
       const pulseF = 1 + Math.sin(time * 9) * 0.09;
       gGround.lineStyle(2.4, 0xf97316, 0.92);
-      gGround.strokeEllipse(p.x, p.y + 2, 50 * pulseF, 25 * pulseF);
+      gGround.strokeEllipse(p.x, p.y + 2, (isMounted ? 64 : 50) * pulseF, (isMounted ? 31 : 25) * pulseF);
       this.drawGlow(p.x, p.y - 30, 42, 42, 0xfb923c, 0.34, depth - 1);
       for (let k = 0; k < 3; k++) {
         const oa = time * 4.2 + (k * Math.PI * 2) / 3;
-        this.drawGlow(p.x + Math.cos(oa) * 26, p.y - 26 + Math.sin(oa) * 11, 7, 7, 0xfde047, 0.95, depth + 2);
+        this.drawGlow(p.x + Math.cos(oa) * 28, p.y - 26 + Math.sin(oa) * 12, 7, 7, 0xfde047, 0.95, depth + 2);
       }
     }
 
     // Pick Hero Pose & Texture Key
-    const baseHeroH = 90;
-    const isCastPose = (h.castPoseTimer || 0) > 0;
     let activeHeroSp = heroPoses.idle;
     let texKey = 'hero_idle';
     let flipScale = dirRight;
 
-    if (isCastPose) {
+    if (isMounted) {
+      if (isFacingBack && heroPoses.mountBack.ready && this.textures.exists('hero_mountBack')) {
+        activeHeroSp = heroPoses.mountBack;
+        texKey = 'hero_mountBack';
+      } else {
+        activeHeroSp = heroPoses.mountFront;
+        texKey = 'hero_mountFront';
+      }
+      flipScale = dirRight;
+    } else if (isCastPose) {
       if (isFacingBack && heroPoses.castBack.ready) {
         activeHeroSp = heroPoses.castBack;
         texKey = 'hero_castBack';
@@ -1341,13 +1383,20 @@ class WorldScene extends Phaser.Scene {
       texKey = 'hero_runBackB';
     }
 
-    const gaitWave = Math.abs(Math.sin(h.walkCycle || 0));
-    const bob = h.isMoving ? Math.pow(gaitWave, 0.72) * (isRunning ? 3.8 : 2.0) : 0;
-    const breathe = !h.isMoving && !isCastPose ? Math.sin(time * 2.8) * 0.015 : 0;
+    const cycleFreq = isMounted ? 1.15 : 1.0;
+    const gaitWave = Math.abs(Math.sin((h.walkCycle || 0) * cycleFreq));
+    const bob = h.isMoving ? Math.pow(gaitWave, 0.72) * (isMounted ? 5.2 : isRunning ? 3.8 : 2.0) : 0;
+    const breathe = !h.isMoving && !isCastPose ? Math.sin(time * (isMounted ? 2.4 : 2.8)) * 0.015 : 0;
     const castEase = isCastPose ? Math.sin(clamp(1 - h.castPoseTimer / 0.22, 0, 1) * Math.PI) : 0;
     const lungeX = isCastPose ? dirRight * castEase * 6.0 : 0;
     const lungeY = isCastPose ? (isFacingBack ? -castEase * 2.8 : castEase * 2.2) : 0;
-    const tilt = isCastPose ? dirRight * castEase * 0.045 : h.isMoving ? dirRight * (isRunning ? 0.032 : 0.014) : 0;
+    const tilt = isCastPose
+      ? dirRight * castEase * 0.045
+      : isMounted && h.isMoving
+        ? Math.cos((h.walkCycle || 0) * cycleFreq) * 0.042 + dirRight * 0.032
+        : h.isMoving
+          ? dirRight * (isRunning ? 0.032 : 0.014)
+          : 0;
     const targetH = baseHeroH * (activeHeroSp.heightScale || 1.0);
     const flipX = flipScale < 0;
 

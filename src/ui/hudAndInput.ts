@@ -909,6 +909,20 @@ export function bindAllInputs(): void {
       drinkPotion('rejuv');
     } else if (key === '4') {
       drinkPotion('pill');
+    } else if (key === 'x') {
+      if (state.hero.equipped && state.hero.equipped.horse) {
+        const nextMounted = state.hero.mounted === false;
+        state.hero.mounted = nextMounted;
+        Sound.buff();
+        pushLog(
+          nextMounted
+            ? `Đã lên ngựa [${state.hero.equipped.horse.name}]!`
+            : 'Đã xuống ngựa đi bộ.',
+          'gold'
+        );
+      } else {
+        pushLog('Chưa trang bị Chiến Mã trong ô Ngựa (Phím C).', 'warn');
+      }
     } else if (e.code === 'Space') {
       e.preventDefault();
       const near = findNearestLoot(state.hero.wx, state.hero.wy, 3.2);

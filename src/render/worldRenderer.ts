@@ -2396,13 +2396,15 @@ export function renderWorldOverlay(time: number): void {
     ctx.restore();
   }
 
-  // 4. Hero overhead nameplate
+  // 4. Hero overhead nameplate (lifts cleanly above mounted Warhorse!)
   {
     const h = state.hero;
     const p = worldToCanvas(h.wx, h.wy);
-    const gaitWave = Math.abs(Math.sin(h.walkCycle || 0));
-    const bob = h.isMoving ? Math.pow(gaitWave, 0.72) * (h.isRunning ? 3.8 : 2.0) : 0;
-    const nameY = p.y - bob - 108;
+    const isCastPose = (h.castPoseTimer || 0) > 0;
+    const isMounted = !!h.equipped?.horse && h.mounted !== false && !isCastPose && !h.dead && (heroPoses.mountFront.ready || heroPoses.mountBack.ready);
+    const gaitWave = Math.abs(Math.sin((h.walkCycle || 0) * (isMounted ? 1.15 : 1)));
+    const bob = h.isMoving ? Math.pow(gaitWave, 0.72) * (isMounted ? 5.2 : h.isRunning ? 3.8 : 2.0) : 0;
+    const nameY = p.y - bob - (isMounted ? 136 : 108);
     ctx.save();
     if (h.dead) ctx.globalAlpha = 0.55;
     ctx.font = 'bold 11px "Segoe UI", Tahoma, sans-serif';

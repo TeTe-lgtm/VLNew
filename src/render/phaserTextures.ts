@@ -383,6 +383,8 @@ export function syncRuntimeTexturesToPhaser(scene: Phaser.Scene, sync: TextureSy
   registerSpriteSlot(scene, 'hero_runBackB', heroPoses.runBackB);
   registerSpriteSlot(scene, 'hero_castFront', heroPoses.castFront);
   registerSpriteSlot(scene, 'hero_castBack', heroPoses.castBack);
+  registerSpriteSlot(scene, 'hero_mountFront', heroPoses.mountFront);
+  registerSpriteSlot(scene, 'hero_mountBack', heroPoses.mountBack);
 
   // Boss & Monster sprites
   registerSpriteSlot(scene, 'boss_idle', bossPoses.idle);
@@ -399,6 +401,8 @@ export function syncRuntimeTexturesToPhaser(scene: Phaser.Scene, sync: TextureSy
   // NPCs & town stations
   registerSpriteSlot(scene, 'npc_blacksmith', npcSprites.blacksmith);
   registerSpriteSlot(scene, 'npc_apothecary', npcSprites.apothecary);
+  registerSpriteSlot(scene, 'npc_xaphu_art', npcSprites.xaphu);
+  registerSpriteSlot(scene, 'npc_story_elder_art', npcSprites.storyElder);
   registerSpriteSlot(scene, 'npc_forgeStation', npcSprites.forgeStation);
   registerSpriteSlot(scene, 'npc_apothecaryStall', npcSprites.apothecaryStall);
 

@@ -567,9 +567,13 @@ export async function loadAllPrebakedAssets(): Promise<void> {
   loadPrebakedSprite(heroPoses.runBackB, sp['hero.runBackB']);
   loadPrebakedSprite(heroPoses.castFront, sp['hero.castFront']);
   loadPrebakedSprite(heroPoses.castBack, sp['hero.castBack']);
+  if (sp['hero.mountFront']) loadPrebakedSprite(heroPoses.mountFront, sp['hero.mountFront']);
+  if (sp['hero.mountBack']) loadPrebakedSprite(heroPoses.mountBack, sp['hero.mountBack']);
 
   loadPrebakedSprite(npcSprites.blacksmith, sp['npc.blacksmith']);
   loadPrebakedSprite(npcSprites.apothecary, sp['npc.apothecary']);
+  if (sp['npc.xaphu']) loadPrebakedSprite(npcSprites.xaphu, sp['npc.xaphu']);
+  if (sp['npc.storyElder']) loadPrebakedSprite(npcSprites.storyElder, sp['npc.storyElder']);
   loadPrebakedSprite(npcSprites.forgeStation, sp['npc.forgeStation']);
   loadPrebakedSprite(npcSprites.apothecaryStall, sp['npc.apothecaryStall']);
 

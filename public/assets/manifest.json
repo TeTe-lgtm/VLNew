@@ -194,6 +194,38 @@
       "footAnchorX": 0.4216,
       "footRatioY": 0.9935,
       "heightScale": 1.0
+    },
+    "npc.xaphu": {
+      "url": "/assets/npcs/xaphu.webp",
+      "w": 257,
+      "h": 456,
+      "footAnchorX": 0.6285,
+      "footRatioY": 0.9934,
+      "heightScale": 1.0
+    },
+    "npc.storyElder": {
+      "url": "/assets/npcs/elder.webp",
+      "w": 258,
+      "h": 463,
+      "footAnchorX": 0.4254,
+      "footRatioY": 0.9935,
+      "heightScale": 1.0
+    },
+    "hero.mountFront": {
+      "url": "/assets/hero/mount_front.webp",
+      "w": 451,
+      "h": 468,
+      "footAnchorX": 0.65,
+      "footRatioY": 0.9936,
+      "heightScale": 1.38
+    },
+    "hero.mountBack": {
+      "url": "/assets/hero/mount_back.webp",
+      "w": 506,
+      "h": 475,
+      "footAnchorX": 0.35,
+      "footRatioY": 0.9937,
+      "heightScale": 1.38
     }
   },
   "vfx": {

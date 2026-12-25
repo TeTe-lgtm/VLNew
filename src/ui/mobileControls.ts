@@ -193,6 +193,7 @@ export function initMobileControls(): void {
 
     <!-- EXPANDABLE SECONDARY DRAWER (HIDDEN BY DEFAULT) -->
     <div id="mobile-more-drawer" aria-label="Menu mở rộng">
+      <button id="m-btn-mount" class="m-drawer-pill" type="button">🐴 Ngựa</button>
       <button id="m-btn-attr" class="m-drawer-pill" type="button">Nhân Vật</button>
       <button id="m-btn-skills" class="m-drawer-pill" type="button">Võ Công</button>
       <button id="m-btn-map" class="m-drawer-pill" type="button">Bản Đồ</button>
@@ -401,6 +402,20 @@ export function initMobileControls(): void {
     e.stopPropagation();
     const isOpen = refs.moreDrawer?.classList.contains('open') ?? false;
     setMoreDrawerOpen(!isOpen);
+  });
+  document.getElementById('m-btn-mount')?.addEventListener('click', () => {
+    setMoreDrawerOpen(false);
+    if (state.hero.equipped && state.hero.equipped.horse) {
+      const nextMounted = state.hero.mounted === false;
+      state.hero.mounted = nextMounted;
+      Sound.buff();
+      pushLog(
+        nextMounted ? `Đã lên ngựa [${state.hero.equipped.horse.name}]!` : 'Đã xuống ngựa đi bộ.',
+        'gold'
+      );
+    } else {
+      pushLog('Chưa trang bị Chiến Mã trong ô Ngựa.', 'warn');
+    }
   });
   document.getElementById('m-btn-attr')?.addEventListener('click', () => {
     setMoreDrawerOpen(false);

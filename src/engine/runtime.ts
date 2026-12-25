@@ -173,6 +173,8 @@ export const heroPoses: Record<string, SpriteSlot> = {
   runBackB: makeSpriteSlot(),
   castFront: makeSpriteSlot(),
   castBack: makeSpriteSlot(),
+  mountFront: makeSpriteSlot(),
+  mountBack: makeSpriteSlot(),
 };
 
 export const bossPoses: Record<string, SpriteSlot> = {
@@ -206,6 +208,8 @@ export const entitySprites: Record<string, SpriteSlot> = {
 export const npcSprites: Record<string, SpriteSlot> = {
   blacksmith: makeSpriteSlot(),
   apothecary: makeSpriteSlot(),
+  xaphu: makeSpriteSlot(),
+  storyElder: makeSpriteSlot(),
   forgeStation: makeSpriteSlot(),
   apothecaryStall: makeSpriteSlot(),
 };
