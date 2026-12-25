@@ -56,6 +56,7 @@ import {
   tooltipAnchorMode,
   unequipItem,
 } from './panels';
+import { syncMobileHUD } from './mobileControls';
 
 // Cached HUD element references (eliminates 25+ document.getElementById lookups every 80ms)
 const hudEls = {
@@ -209,6 +210,8 @@ export function updateHUD(): void {
       hudEls.targetHud.classList.remove('visible');
     }
   }
+
+  syncMobileHUD();
 }
 
 export function updateAutoButton() {
@@ -216,6 +219,7 @@ export function updateAutoButton() {
   const lbl = document.getElementById('auto-label');
   btn.classList.toggle('auto-on', state.autoTrain);
   lbl.textContent = state.autoTrain ? 'Auto: BẬT' : 'Auto: TẮT';
+  syncMobileHUD();
 }
 
 export function setActiveSkill(key, isManual = true) {

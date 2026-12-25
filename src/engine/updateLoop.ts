@@ -25,6 +25,7 @@ import {
   invalidateStats,
   isCampZone,
   isSafeZone,
+  mobileInput,
   monsters,
   npcs,
   particles,
@@ -241,9 +242,31 @@ export function updateGame(dt) {
     }
   }
 
-  // HERO MOVEMENT & ACTIONS (Walk & Run momentum)
+  // HERO MOVEMENT & ACTIONS (Virtual Joystick + Walk/Run momentum)
   if (!h.dead) {
-    if (state.targetNpcId) {
+    // Hold-to-attack on Mobile primary Q button (can cast while moving!)
+    if (mobileInput.attackHeld && state.skillCd.q <= 0) {
+      const lockedMob = monsters.find((m) => m.id === state.targetMonsterId && m.alive);
+      const nearMob = lockedMob || findNearestLivingMonster(h.wx, h.wy);
+      const inRangeMob =
+        nearMob && dist(h.wx, h.wy, nearMob.wx, nearMob.wy) <= SKILLS.q.range + 0.9 ? nearMob : null;
+      if (inRangeMob) state.targetMonsterId = inRangeMob.id;
+      castSkill('q', inRangeMob, true);
+    }
+
+    if (mobileInput.joyActive && mobileInput.joyMag > 0.12) {
+      // Manual joystick immediately overrides auto-walk / NPC / loot walk
+      state.moveTarget = null;
+      state.targetNpcId = null;
+      state.targetLootId = null;
+      const isoVec = screenToIso(mobileInput.joyScreenX * 2, mobileInput.joyScreenY * 2);
+      const vLen = Math.hypot(isoVec.wx, isoVec.wy) || 1;
+      const dirWx = isoVec.wx / vLen;
+      const dirWy = isoVec.wy / vLen;
+      const runMode = mobileInput.joyMag > 0.45;
+      const effSpeed = stats.moveSpeed * (0.48 + 0.52 * mobileInput.joyMag);
+      moveTowards(h, h.wx + dirWx * 2.2, h.wy + dirWy * 2.2, effSpeed, dt, runMode);
+    } else if (state.targetNpcId) {
       const npc = npcs.find(n => n.id === state.targetNpcId);
       if (!npc) {
         state.targetNpcId = null;

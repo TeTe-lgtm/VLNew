@@ -110,6 +110,15 @@ export const worldState = {
   lastPointerWorld: null as { wx: number; wy: number } | null,
 };
 
+export const mobileInput = {
+  enabled: false,
+  joyActive: false,
+  joyScreenX: 0,
+  joyScreenY: 0,
+  joyMag: 0,
+  attackHeld: false,
+};
+
 export const tiles: any[][] = [];
 export const props: any[] = [];
 export const npcs: any[] = [

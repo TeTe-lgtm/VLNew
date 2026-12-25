@@ -6,7 +6,8 @@ import { snapCameraToHero, triggerCameraShake, updateCamera, updateGame } from '
 import { loadAllPrebakedAssets, switchMap } from './engine/world';
 import { renderHeroAvatar, renderMinimap, renderScene } from './render/worldRenderer';
 import { ensureClassicStarterSet, giveStarterGift, loadGame, saveGame, spawnShowcaseHoangKim } from './storage/saveManager';
-import { bindAllInputs, setActiveSkill, updateAutoButton, updateHUD } from './ui/hudAndInput';
+import { bindAllInputs, setActiveSkill, toggleWindow, updateAutoButton, updateHUD } from './ui/hudAndInput';
+import { initMobileControls } from './ui/mobileControls';
 import {
   applyPotionArtIcons,
   closeNpcWindows,
@@ -34,6 +35,7 @@ Object.assign(hooks, {
   updateHUD,
   updateAutoButton,
   setActiveSkill,
+  toggleWindow,
   ensureHeroStory,
   getStoryChapterStatus,
   renderPaperdoll,
@@ -63,6 +65,7 @@ Object.assign(hooks, {
 
 window.addEventListener('resize', resizeCanvas);
 bindAllInputs();
+initMobileControls();
 
 // Boot sequence
 const loaded = loadGame();
