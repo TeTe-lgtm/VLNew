@@ -2,9 +2,10 @@ import './styles/game.css';
 import './styles/mobile.css';
 
 import { getCurrentMapDef, hooks, pushLog, resizeCanvas, state, worldState } from './engine/runtime';
-import { snapCameraToHero, triggerCameraShake, updateCamera, updateGame } from './engine/updateLoop';
+import { snapCameraToHero, triggerCameraShake } from './engine/updateLoop';
 import { loadAllPrebakedAssets, switchMap } from './engine/world';
-import { renderHeroAvatar, renderMinimap, renderScene } from './render/worldRenderer';
+import { startPhaserEngine } from './render/phaserRenderer';
+import { renderHeroAvatar, renderMinimap, renderWorldOverlay } from './render/worldRenderer';
 import { ensureClassicStarterSet, giveStarterGift, loadGame, saveGame, spawnShowcaseHoangKim } from './storage/saveManager';
 import { bindAllInputs, setActiveSkill, toggleWindow, updateAutoButton, updateHUD } from './ui/hudAndInput';
 import { initMobileControls } from './ui/mobileControls';
@@ -100,33 +101,19 @@ pushLog(
   `Chào mừng tới ${getCurrentMapDef().name}! [J] Cốt Truyện Sơn Hà · [M] Bản Đồ Xa Phu · [F2/K] Kỹ Năng & Mật Tịch · [F3] Hành Trang.`,
   'gold'
 );
-pushLog('✦ Cường Hóa Thiên Thạch (+12), Khảm Linh Thạch và Bộ Kim Lôi Chiến Giáp đã sẵn sàng!', 'mythic');
+pushLog('✦ Engine đồ họa Phaser 4 (WebGL) đã kích hoạt — tối ưu mượt mà 60 FPS trên Web & Mobile!', 'mythic');
 if (worldState.pendingMigrationNotice) {
   pushLog(worldState.pendingMigrationNotice, 'gold');
   worldState.pendingMigrationNotice = '';
 }
 
-// Main 60 FPS animation loop
-let lastTs = performance.now();
-let hudTick = 0;
-
-function frame(ts: number): void {
-  const dt = Math.min(0.05, (ts - lastTs) / 1000);
-  lastTs = ts;
-  const time = ts / 1000;
-
-  updateGame(dt);
-  updateCamera(dt);
-  renderScene(time);
-
-  hudTick += dt;
-  if (hudTick >= 0.08) {
-    hudTick = 0;
+// Start Phaser 3 WebGL Isometric Engine (owns main 60 FPS loop)
+startPhaserEngine({
+  renderOverlay: (timeSec) => {
+    renderWorldOverlay(timeSec);
+  },
+  updateHudAndMinimap: () => {
     updateHUD();
     renderMinimap();
-  }
-
-  requestAnimationFrame(frame);
-}
-
-requestAnimationFrame(frame);
+  },
+});
